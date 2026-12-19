@@ -1,0 +1,58 @@
+package palette
+
+import (
+	"testing"
+)
+
+var expectedAnchors = map[string]string{
+	"oceano-azul":       "#2c4f6e",
+	"oceano-profundo":   "#1b354d",
+	"oceano-claro":      "#3b668d",
+	"oceano-brisa":      "#6496c2",
+	"por-do-sol-farol":  "#d3a859",
+	"por-do-sol-hover":  "#b88d42",
+	"areia-fina":        "#e8d4b8",
+	"areia-suave":       "#f7efe4",
+	"espuma-da-onda":    "#dce5e8",
+	"espuma-suave":      "#edf3f5",
+	"crista-da-onda":    "#f5f4f0",
+	"renda":             "#ffffff",
+	"noite-salvador":    "#1a2a3a",
+	"noite-profunda":    "#121e2a",
+	"noite-elevada":     "#223446",
+	"entardecer-ondina": "#4a5568",
+	"chuva-em-salvador": "#718096",
+	"luz-da-lua":        "#f5f8fa",
+	"brisa-cinza":       "#cbd5e1",
+	"nevoa-marinha":     "#8ea3b5",
+	"areia-noite":       "#d5bfa1",
+}
+
+func TestAnchorsAndVariants(t *testing.T) {
+	p, err := LoadDefault()
+	if err != nil {
+		t.Fatalf("LoadDefault() erro: %v", err)
+	}
+	if len(p.Variants) != 4 {
+		t.Fatalf("esperado 4 variantes, obtido %d", len(p.Variants))
+	}
+	for k, want := range expectedAnchors {
+		if got := p.Anchors[k]; got != want {
+			t.Fatalf("âncora %q = %q; esperado %q", k, got, want)
+		}
+	}
+}
+
+func TestAuditPasses52(t *testing.T) {
+	p, err := LoadDefault()
+	if err != nil {
+		t.Fatalf("LoadDefault() erro: %v", err)
+	}
+	ok, results := AuditPalette(p)
+	if len(results) != 52 {
+		t.Fatalf("esperado 52 verificações, obtido %d", len(results))
+	}
+	if !ok {
+		t.Fatalf("auditoria falhou:\n%s", FormatReport(results))
+	}
+}
