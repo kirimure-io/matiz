@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Matiz Noite — Noite — Oceano profundo Noite Profunda -->
+<plist version="1.0">
+<dict>
+	<key>name</key>
+	<string>Matiz Noite</string>
+	<key>ProfileCurrentVersion</key>
+	<real>2.07</real>
+	<key>type</key>
+	<string>Window Settings</string>
+	<key>BackgroundColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#121e2a</string>
+		<key>Red</key>
+		<string>18</string>
+		<key>Green</key>
+		<string>30</string>
+		<key>Blue</key>
+		<string>42</string>
+	</dict>
+	<key>TextColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#d2dde5</string>
+		<key>Red</key>
+		<string>210</string>
+		<key>Green</key>
+		<string>221</string>
+		<key>Blue</key>
+		<string>229</string>
+	</dict>
+	<key>TextBoldColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#f5f8fa</string>
+		<key>Red</key>
+		<string>245</string>
+		<key>Green</key>
+		<string>248</string>
+		<key>Blue</key>
+		<string>250</string>
+	</dict>
+	<key>CursorColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#d3a859</string>
+		<key>Red</key>
+		<string>211</string>
+		<key>Green</key>
+		<string>168</string>
+		<key>Blue</key>
+		<string>89</string>
+	</dict>
+	<key>SelectionColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#263c52</string>
+		<key>Red</key>
+		<string>38</string>
+		<key>Green</key>
+		<string>60</string>
+		<key>Blue</key>
+		<string>82</string>
+	</dict>
+	<key>ANSIBlackColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#0d1722</string>
+		<key>Red</key>
+		<string>13</string>
+		<key>Green</key>
+		<string>23</string>
+		<key>Blue</key>
+		<string>34</string>
+	</dict>
+	<key>ANSIRedColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#df7c7e</string>
+		<key>Red</key>
+		<string>223</string>
+		<key>Green</key>
+		<string>124</string>
+		<key>Blue</key>
+		<string>126</string>
+	</dict>
+	<key>ANSIGreenColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#74b886</string>
+		<key>Red</key>
+		<string>116</string>
+		<key>Green</key>
+		<string>184</string>
+		<key>Blue</key>
+		<string>134</string>
+	</dict>
+	<key>ANSIYellowColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#d3a859</string>
+		<key>Red</key>
+		<string>211</string>
+		<key>Green</key>
+		<string>168</string>
+		<key>Blue</key>
+		<string>89</string>
+	</dict>
+	<key>ANSIBlueColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#6496c2</string>
+		<key>Red</key>
+		<string>100</string>
+		<key>Green</key>
+		<string>150</string>
+		<key>Blue</key>
+		<string>194</string>
+	</dict>
+	<key>ANSIMagentaColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#cf82ab</string>
+		<key>Red</key>
+		<string>207</string>
+		<key>Green</key>
+		<string>130</string>
+		<key>Blue</key>
+		<string>171</string>
+	</dict>
+	<key>ANSICyanColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#56b6b2</string>
+		<key>Red</key>
+		<string>86</string>
+		<key>Green</key>
+		<string>182</string>
+		<key>Blue</key>
+		<string>178</string>
+	</dict>
+	<key>ANSIWhiteColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#cbd5e1</string>
+		<key>Red</key>
+		<string>203</string>
+		<key>Green</key>
+		<string>213</string>
+		<key>Blue</key>
+		<string>225</string>
+	</dict>
+	<key>ANSIBrightBlackColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#6d8498</string>
+		<key>Red</key>
+		<string>109</string>
+		<key>Green</key>
+		<string>132</string>
+		<key>Blue</key>
+		<string>152</string>
+	</dict>
+	<key>ANSIBrightRedColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#e89597</string>
+		<key>Red</key>
+		<string>232</string>
+		<key>Green</key>
+		<string>149</string>
+		<key>Blue</key>
+		<string>151</string>
+	</dict>
+	<key>ANSIBrightGreenColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#8dc89c</string>
+		<key>Red</key>
+		<string>141</string>
+		<key>Green</key>
+		<string>200</string>
+		<key>Blue</key>
+		<string>156</string>
+	</dict>
+	<key>ANSIBrightYellowColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#dfba74</string>
+		<key>Red</key>
+		<string>223</string>
+		<key>Green</key>
+		<string>186</string>
+		<key>Blue</key>
+		<string>116</string>
+	</dict>
+	<key>ANSIBrightBlueColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#7eb0da</string>
+		<key>Red</key>
+		<string>126</string>
+		<key>Green</key>
+		<string>176</string>
+		<key>Blue</key>
+		<string>218</string>
+	</dict>
+	<key>ANSIBrightMagentaColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#db9bbc</string>
+		<key>Red</key>
+		<string>219</string>
+		<key>Green</key>
+		<string>155</string>
+		<key>Blue</key>
+		<string>188</string>
+	</dict>
+	<key>ANSIBrightCyanColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#72c7c3</string>
+		<key>Red</key>
+		<string>114</string>
+		<key>Green</key>
+		<string>199</string>
+		<key>Blue</key>
+		<string>195</string>
+	</dict>
+	<key>ANSIBrightWhiteColor</key>
+	<dict>
+		<key>Color Space</key>
+		<string>sRGB</string>
+		<key>Hex</key>
+		<string>#f5f8fa</string>
+		<key>Red</key>
+		<string>245</string>
+		<key>Green</key>
+		<string>248</string>
+		<key>Blue</key>
+		<string>250</string>
+	</dict>
+</dict>
+</plist>

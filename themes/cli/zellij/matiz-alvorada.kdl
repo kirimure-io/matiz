@@ -1,0 +1,17 @@
+// Matiz Alvorada — Nascer do Sol e Manhã — Areia Suave quente
+// Horário: 05:30–09:30 | Tema costeiro para Zellij
+themes {
+    matiz-alvorada {
+        fg "#233340"
+        bg "#f7efe4"
+        black "#233340"
+        red "#a33e47"
+        green "#2e6945"
+        yellow "#825b18"
+        blue "#2c4f6e"
+        magenta "#913e68"
+        cyan "#11696d"
+        white "#e8d4b8"
+        orange "#a34c24"
+    }
+}

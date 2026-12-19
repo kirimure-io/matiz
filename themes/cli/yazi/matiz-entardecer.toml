@@ -1,0 +1,52 @@
+# Matiz Entardecer — Final de Tarde e Pôr do Sol — Ardósia crepuscular quente
+# Horário: 16:30–20:00 | Tema para Yazi
+
+[manager]
+cwd = { fg = "#56b6b2" }
+hovered = { fg = "#efe7da", bg = "#394856", bold = true }
+preview_hovered = { underline = true, bg = "#2d3945" }
+find_keyword = { fg = "#d3a859", bold = true, italic = true }
+find_position = { fg = "#dc8a5b", bg = "reset", bold = true }
+marker_copied = { fg = "#74b886", bg = "#74b886" }
+marker_cut = { fg = "#df7c7e", bg = "#df7c7e" }
+marker_selected = { fg = "#d3a859", bg = "#d3a859" }
+tab_active = { fg = "#202830", bg = "#72a2cc", bold = true }
+tab_inactive = { fg = "#bcb2a2", bg = "#28323c" }
+border_style = { fg = "#3d4a57" }
+
+[status]
+separator_style = { fg = "#3d4a57", bg = "#28323c" }
+mode_normal = { fg = "#202830", bg = "#72a2cc", bold = true }
+mode_select = { fg = "#202830", bg = "#74b886", bold = true }
+mode_unset = { fg = "#202830", bg = "#dc8a5b", bold = true }
+progress_label = { fg = "#e0d6c6", bold = true }
+progress_normal = { fg = "#72a2cc", bg = "#28323c" }
+progress_error = { fg = "#df7c7e", bg = "#28323c" }
+permissions_t = { fg = "#72a2cc" }
+permissions_r = { fg = "#d3a859" }
+permissions_w = { fg = "#df7c7e" }
+permissions_x = { fg = "#74b886" }
+permissions_s = { fg = "#8c949d" }
+
+[select]
+border = { fg = "#72a2cc" }
+active = { fg = "#efe7da", bg = "#394856", bold = true }
+inactive = { fg = "#e0d6c6" }
+
+[input]
+border = { fg = "#72a2cc" }
+title = { fg = "#72a2cc", bold = true }
+value = { fg = "#e0d6c6" }
+selected = { bg = "#394856" }
+
+[completion]
+border = { fg = "#3d4a57" }
+active = { fg = "#efe7da", bg = "#394856", bold = true }
+inactive = { fg = "#bcb2a2" }
+
+[help]
+on = { fg = "#56b6b2" }
+run = { fg = "#cf82ab" }
+desc = { fg = "#bcb2a2" }
+hovered = { bg = "#394856", bold = true }
+footer = { fg = "#8c949d", bg = "#28323c" }

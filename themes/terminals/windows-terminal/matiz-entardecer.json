@@ -1,0 +1,23 @@
+{
+  "background": "#202830",
+  "black": "#171e24",
+  "blue": "#72a2cc",
+  "brightBlack": "#7a8591",
+  "brightBlue": "#89b4d9",
+  "brightCyan": "#72c7c3",
+  "brightGreen": "#8dc89c",
+  "brightPurple": "#db9bbc",
+  "brightRed": "#e89597",
+  "brightWhite": "#efe7da",
+  "brightYellow": "#dfba74",
+  "cursorColor": "#d3a859",
+  "cyan": "#56b6b2",
+  "foreground": "#e0d6c6",
+  "green": "#74b886",
+  "name": "Matiz Entardecer",
+  "purple": "#cf82ab",
+  "red": "#df7c7e",
+  "selectionBackground": "#394856",
+  "white": "#d5c9b6",
+  "yellow": "#d3a859"
+}

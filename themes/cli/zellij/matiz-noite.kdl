@@ -1,0 +1,17 @@
+// Matiz Noite — Noite — Oceano profundo Noite Profunda
+// Horário: 20:00–05:30 | Tema costeiro para Zellij
+themes {
+    matiz-noite {
+        fg "#d2dde5"
+        bg "#121e2a"
+        black "#0d1722"
+        red "#df7c7e"
+        green "#74b886"
+        yellow "#d3a859"
+        blue "#6496c2"
+        magenta "#cf82ab"
+        cyan "#56b6b2"
+        white "#cbd5e1"
+        orange "#dc8a5b"
+    }
+}

@@ -1,0 +1,52 @@
+# Matiz Alvorada — Nascer do Sol e Manhã — Areia Suave quente
+# Horário: 05:30–09:30 | Tema para Yazi
+
+[manager]
+cwd = { fg = "#11696d" }
+hovered = { fg = "#1a2a3a", bg = "#dfd2bf", bold = true }
+preview_hovered = { underline = true, bg = "#e8d4b8" }
+find_keyword = { fg = "#825b18", bold = true, italic = true }
+find_position = { fg = "#a34c24", bg = "reset", bold = true }
+marker_copied = { fg = "#2e6945", bg = "#2e6945" }
+marker_cut = { fg = "#a33e47", bg = "#a33e47" }
+marker_selected = { fg = "#825b18", bg = "#825b18" }
+tab_active = { fg = "#f7efe4", bg = "#2c4f6e", bold = true }
+tab_inactive = { fg = "#4a5568", bg = "#efe4d4" }
+border_style = { fg = "#d5c6b1" }
+
+[status]
+separator_style = { fg = "#d5c6b1", bg = "#efe4d4" }
+mode_normal = { fg = "#f7efe4", bg = "#2c4f6e", bold = true }
+mode_select = { fg = "#f7efe4", bg = "#2e6945", bold = true }
+mode_unset = { fg = "#f7efe4", bg = "#a34c24", bold = true }
+progress_label = { fg = "#233340", bold = true }
+progress_normal = { fg = "#2c4f6e", bg = "#efe4d4" }
+progress_error = { fg = "#a33e47", bg = "#efe4d4" }
+permissions_t = { fg = "#2c4f6e" }
+permissions_r = { fg = "#825b18" }
+permissions_w = { fg = "#a33e47" }
+permissions_x = { fg = "#2e6945" }
+permissions_s = { fg = "#606e7d" }
+
+[select]
+border = { fg = "#2c4f6e" }
+active = { fg = "#1a2a3a", bg = "#dfd2bf", bold = true }
+inactive = { fg = "#233340" }
+
+[input]
+border = { fg = "#2c4f6e" }
+title = { fg = "#2c4f6e", bold = true }
+value = { fg = "#233340" }
+selected = { bg = "#dfd2bf" }
+
+[completion]
+border = { fg = "#d5c6b1" }
+active = { fg = "#1a2a3a", bg = "#dfd2bf", bold = true }
+inactive = { fg = "#4a5568" }
+
+[help]
+on = { fg = "#11696d" }
+run = { fg = "#913e68" }
+desc = { fg = "#4a5568" }
+hovered = { bg = "#dfd2bf", bold = true }
+footer = { fg = "#606e7d", bg = "#efe4d4" }

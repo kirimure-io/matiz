@@ -1,0 +1,23 @@
+{
+  "background": "#121e2a",
+  "black": "#0d1722",
+  "blue": "#6496c2",
+  "brightBlack": "#6d8498",
+  "brightBlue": "#7eb0da",
+  "brightCyan": "#72c7c3",
+  "brightGreen": "#8dc89c",
+  "brightPurple": "#db9bbc",
+  "brightRed": "#e89597",
+  "brightWhite": "#f5f8fa",
+  "brightYellow": "#dfba74",
+  "cursorColor": "#d3a859",
+  "cyan": "#56b6b2",
+  "foreground": "#d2dde5",
+  "green": "#74b886",
+  "name": "Matiz Noite",
+  "purple": "#cf82ab",
+  "red": "#df7c7e",
+  "selectionBackground": "#263c52",
+  "white": "#cbd5e1",
+  "yellow": "#d3a859"
+}

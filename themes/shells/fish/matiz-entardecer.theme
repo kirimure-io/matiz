@@ -1,0 +1,30 @@
+# Matiz Entardecer — Final de Tarde e Pôr do Sol — Ardósia crepuscular quente
+# Horário: 16:30–20:00 | Tema de sintaxe para Fish shell
+fish_color_normal e0d6c6
+fish_color_command 72a2cc
+fish_color_keyword cf82ab
+fish_color_quote 74b886
+fish_color_redirection 56b6b2
+fish_color_end d3a859
+fish_color_error df7c7e
+fish_color_param e0d6c6
+fish_color_option 56b6b2
+fish_color_comment 8c949d
+fish_color_selection --background=394856
+fish_color_operator 56b6b2
+fish_color_escape dc8a5b
+fish_color_autosuggestion 8c949d
+fish_color_cancel df7c7e --reverse
+fish_color_search_match --background=2d3945
+fish_color_valid_path --underline
+fish_color_cwd 72a2cc
+fish_color_cwd_root df7c7e
+fish_color_user 74b886
+fish_color_host d3a859
+fish_color_host_remote dc8a5b
+fish_color_status df7c7e
+fish_pager_color_progress bcb2a2 --background=28323c
+fish_pager_color_prefix 56b6b2 --bold --underline
+fish_pager_color_completion e0d6c6
+fish_pager_color_description 8c949d
+fish_pager_color_selected_background --background=394856

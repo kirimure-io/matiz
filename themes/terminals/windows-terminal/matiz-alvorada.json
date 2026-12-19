@@ -1,0 +1,23 @@
+{
+  "background": "#f7efe4",
+  "black": "#233340",
+  "blue": "#2c4f6e",
+  "brightBlack": "#606e7d",
+  "brightBlue": "#3b668d",
+  "brightCyan": "#197e83",
+  "brightGreen": "#3a7d55",
+  "brightPurple": "#a54d7a",
+  "brightRed": "#b54b54",
+  "brightWhite": "#fcf8f2",
+  "brightYellow": "#9c6f22",
+  "cursorColor": "#2c4f6e",
+  "cyan": "#11696d",
+  "foreground": "#233340",
+  "green": "#2e6945",
+  "name": "Matiz Alvorada",
+  "purple": "#913e68",
+  "red": "#a33e47",
+  "selectionBackground": "#dfd2bf",
+  "white": "#e8d4b8",
+  "yellow": "#825b18"
+}

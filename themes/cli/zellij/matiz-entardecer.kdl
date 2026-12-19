@@ -1,0 +1,17 @@
+// Matiz Entardecer — Final de Tarde e Pôr do Sol — Ardósia crepuscular quente
+// Horário: 16:30–20:00 | Tema costeiro para Zellij
+themes {
+    matiz-entardecer {
+        fg "#e0d6c6"
+        bg "#202830"
+        black "#171e24"
+        red "#df7c7e"
+        green "#74b886"
+        yellow "#d3a859"
+        blue "#72a2cc"
+        magenta "#cf82ab"
+        cyan "#56b6b2"
+        white "#d5c9b6"
+        orange "#dc8a5b"
+    }
+}

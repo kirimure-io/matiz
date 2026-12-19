@@ -1,0 +1,17 @@
+// Matiz Dia — Luz Plena do Dia — Crista da Onda nítida
+// Horário: 09:30–16:30 | Tema costeiro para Zellij
+themes {
+    matiz-dia {
+        fg "#1a2a3a"
+        bg "#f5f4f0"
+        black "#1a2a3a"
+        red "#a33e47"
+        green "#2e6945"
+        yellow "#825b18"
+        blue "#2c4f6e"
+        magenta "#913e68"
+        cyan "#11696d"
+        white "#dce5e8"
+        orange "#a34c24"
+    }
+}

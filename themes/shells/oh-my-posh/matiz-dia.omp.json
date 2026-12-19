@@ -1,0 +1,58 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "foreground": "p:oceano",
+          "properties": {
+            "style": "folder"
+          },
+          "style": "plain",
+          "template": "{{ .Path }} ",
+          "type": "path"
+        },
+        {
+          "foreground": "p:lagoa",
+          "properties": {
+            "fetch_status": true
+          },
+          "style": "plain",
+          "template": "({{ .HEAD }}{{ if .Working.Changed }} *{{ end }}) ",
+          "type": "git"
+        },
+        {
+          "foreground": "p:farol",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}p:pitanga{{ end }}"
+          ],
+          "style": "plain",
+          "template": "❯",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "console_title_template": "{{ .Folder }}",
+  "final_space": true,
+  "palette": {
+    "bg": "#f5f4f0",
+    "bg_alt": "#edf3f5",
+    "bg_visual": "#cddae0",
+    "coqueiro": "#2e6945",
+    "cursor_text": "#f5f4f0",
+    "dende": "#a34c24",
+    "farol": "#825b18",
+    "fg": "#1a2a3a",
+    "fg_muted": "#4a5568",
+    "fg_subtle": "#5e6d7d",
+    "hibisco": "#913e68",
+    "jacaranda": "#5d4d91",
+    "lagoa": "#11696d",
+    "oceano": "#2c4f6e",
+    "pitanga": "#a33e47"
+  },
+  "version": 3
+}
