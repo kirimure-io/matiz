@@ -162,6 +162,38 @@ Copie `themes/cli/agy/matiz-*.json` para `~/.gemini/antigravity-cli/themes/` e, 
 
 ---
 
+## Autocomplete no Shell (`matiz completion`)
+
+O binário `matiz` gera scripts de autocompletar para subcomandos, flags, variantes e formatos:
+
+### Bash
+```bash
+source <(matiz completion bash)
+# ou salve de forma permanente:
+matiz completion bash | sudo tee /etc/bash_completion.d/matiz > /dev/null
+```
+
+### Zsh
+```zsh
+source <(matiz completion zsh)
+# ou salve no seu fpath (ex.: ~/.zsh/completions/_matiz):
+matiz completion zsh > ~/.zsh/completions/_matiz
+```
+
+### Fish
+```fish
+matiz completion fish | source
+# ou permanente:
+matiz completion fish > ~/.config/fish/completions/matiz.fish
+```
+
+### PowerShell
+```powershell
+matiz completion powershell | Out-String | Invoke-Expression
+```
+
+---
+
 ## Web e Design Tokens
 
 ### CSS puro

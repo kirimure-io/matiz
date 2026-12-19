@@ -8,6 +8,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/kirimure/matiz/internal/completion"
 	"github.com/kirimure/matiz/internal/config"
 	"github.com/kirimure/matiz/internal/generators"
 	"github.com/kirimure/matiz/internal/notify"
@@ -35,6 +36,8 @@ func main() {
 		err = cmdBuild(os.Args[2:])
 	case "export":
 		err = cmdExport(os.Args[2:])
+	case "completion":
+		err = cmdCompletion(os.Args[2:])
 	case "install":
 		err = cmdInstall(os.Args[2:])
 	case "solar":
@@ -69,8 +72,9 @@ Comandos:
   audit     Executa as 52 verificações de WCAG 2.1, OKLCH e ergonomia OLED
   build     Gera os 246 arquivos em themes/ e docs/ (index.html, ciencia.html e favicon.svg)
             Opções: --out <diretório> (padrão: .)
-  export    Exporta um formato/variante específico para stdout
-            Opções: --format <ferramenta> --variant <alvorada|dia|entardecer|noite>
+  export      Exporta um formato/variante específico para stdout
+              Opções: --format <ferramenta> --variant <alvorada|dia|entardecer|noite>
+  completion  Gera script de autocomplete para o shell (bash|zsh|fish|powershell)
   version   Exibe a versão do binário
   help      Exibe esta ajuda`)
 }
@@ -128,6 +132,18 @@ func cmdExport(args []string) error {
 		return err
 	}
 	fmt.Print(out)
+	return nil
+}
+
+func cmdCompletion(args []string) error {
+	if len(args) == 0 {
+		return fmt.Errorf("informe o shell: matiz completion <bash|zsh|fish|powershell>")
+	}
+	script, err := completion.Generate(args[0])
+	if err != nil {
+		return err
+	}
+	fmt.Print(script)
 	return nil
 }
 
