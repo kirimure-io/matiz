@@ -18,7 +18,8 @@ import (
 	"github.com/kirimure/matiz/internal/tui"
 )
 
-const version = "0.1.0"
+// version é injetada via -ldflags "-X main.version=..." durante builds de release.
+var version = "dev"
 
 func main() {
 	if len(os.Args) < 2 {
