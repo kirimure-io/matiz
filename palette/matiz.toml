@@ -1,0 +1,359 @@
+# =============================================================================
+# MATIZ — Fonte Única de Verdade
+# =============================================================================
+# Inspirada no equilíbrio perceptual do Solarized, ancorada em kirimure.io/style.css
+# e ajustada para conforto em monitores OLED em 4 variantes circadianas:
+#   - alvorada   (Nascer do Sol / Manhã)   — Areia Suave quente e leve
+#   - dia        (Luz Plena do Dia)        — Crista da Onda nítida
+#   - entardecer (Final de Tarde / Pôr)    — Ardósia crepuscular suave
+#   - noite      (Noite)                   — Oceano profundo Noite Profunda
+# =============================================================================
+
+[meta]
+name = "Matiz"
+slug = "matiz"
+version = "0.1.0"
+author = "kirimure.io"
+license = "MIT"
+url = "https://matiz.kirimure.io"
+description = "Família de esquemas de cores costeira circadiana inspirada em Salvador, Bahia e otimizada para monitores OLED."
+
+# Âncoras literais preservadas de https://kirimure.io/style.css
+[anchors]
+oceano-azul = "#2c4f6e"
+oceano-profundo = "#1b354d"
+oceano-claro = "#3b668d"
+oceano-brisa = "#6496c2"
+por-do-sol-farol = "#d3a859"
+por-do-sol-hover = "#b88d42"
+areia-fina = "#e8d4b8"
+areia-suave = "#f7efe4"
+espuma-da-onda = "#dce5e8"
+espuma-suave = "#edf3f5"
+crista-da-onda = "#f5f4f0"
+renda = "#ffffff"
+noite-salvador = "#1a2a3a"
+noite-profunda = "#121e2a"
+noite-elevada = "#223446"
+entardecer-ondina = "#4a5568"
+chuva-em-salvador = "#718096"
+luz-da-lua = "#f5f8fa"
+brisa-cinza = "#cbd5e1"
+nevoa-marinha = "#8ea3b5"
+areia-noite = "#d5bfa1"
+
+# -----------------------------------------------------------------------------
+# Variante 1: ALVORADA (Nascer do Sol / Manhã — Clara, Quente)
+# -----------------------------------------------------------------------------
+[variants.alvorada]
+label = "Alvorada"
+subtitle = "Nascer do Sol e Manhã — Areia Suave quente"
+time_of_day = "05:30–09:30"
+appearance = "light"
+description = "Base de areia quente matinal com redução suave de luz azul para olhos que acabaram de acordar."
+
+[variants.alvorada.surfaces]
+bg = "#f7efe4"          # Areia Suave (âncora kirimure.io)
+bg_alt = "#efe4d4"      # Superfície de areia aquecida
+bg_elevated = "#fcf8f2" # Cartão de névoa matinal
+bg_hl = "#e8d4b8"       # Areia Fina (âncora kirimure.io)
+bg_visual = "#dfd2bf"   # Destaque de seleção
+border = "#d5c6b1"
+border_accent = "#c79e54"
+
+[variants.alvorada.text]
+fg = "#233340"          # Tinta ardósia costeira (CR 11.4:1)
+fg_muted = "#4a5568"    # Entardecer Ondina (âncora kirimure.io)
+fg_subtle = "#606e7d"   # Comentários legíveis e metadados secundários
+fg_bright = "#1a2a3a"   # Noite Salvador (âncora kirimure.io)
+cursor = "#2c4f6e"      # Oceano Azul
+cursor_text = "#f7efe4"
+
+[variants.alvorada.ui]
+accent = "#2c4f6e"      # Oceano Azul
+accent_warm = "#d3a859" # Pôr do Sol Farol (destaque decorativo de interface)
+
+[variants.alvorada.accents]
+oceano = "#2c4f6e"      # Azul: Baía de Todos-os-Santos (kirimure.io)
+lagoa = "#11696d"       # Ciano: Mar de Itapuã / Piscinas Naturais
+coqueiro = "#2e6945"    # Verde: Coqueiros da Orla e Mata Atlântica
+farol = "#825b18"       # Amarelo: Pôr do Sol no Farol da Barra (texto AA)
+dende = "#a34c24"       # Laranja: Azeite de Dendê / Caju
+pitanga = "#a33e47"     # Vermelho: Pitanga / Recifes de Coral
+hibisco = "#913e68"     # Magenta: Hibisco e Buganvília do Carmo
+jacaranda = "#5d4d91"   # Violeta: Flor de Jacarandá / Açaí
+
+[variants.alvorada.accents_bright]
+oceano = "#3b668d"      # Oceano Claro (kirimure.io)
+lagoa = "#197e83"
+coqueiro = "#3a7d55"
+farol = "#9c6f22"
+dende = "#b85b2f"
+pitanga = "#b54b54"
+hibisco = "#a54d7a"
+jacaranda = "#6f5ea5"
+
+[variants.alvorada.semantic]
+error = "#a33e47"
+warn = "#825b18"
+info = "#2c4f6e"
+hint = "#11696d"
+ok = "#2e6945"
+diff_add = "#2e6945"
+diff_change = "#825b18"
+diff_delete = "#a33e47"
+
+[variants.alvorada.ansi]
+black = "#233340"
+red = "#a33e47"
+green = "#2e6945"
+yellow = "#825b18"
+blue = "#2c4f6e"
+magenta = "#913e68"
+cyan = "#11696d"
+white = "#e8d4b8"
+bright_black = "#606e7d"
+bright_red = "#b54b54"
+bright_green = "#3a7d55"
+bright_yellow = "#9c6f22"
+bright_blue = "#3b668d"
+bright_magenta = "#a54d7a"
+bright_cyan = "#197e83"
+bright_white = "#fcf8f2"
+
+# -----------------------------------------------------------------------------
+# Variante 2: DIA (Luz Plena do Dia — Clara, Nítida)
+# -----------------------------------------------------------------------------
+[variants.dia]
+label = "Dia"
+subtitle = "Luz Plena do Dia — Crista da Onda nítida"
+time_of_day = "09:30–16:30"
+appearance = "light"
+description = "Luz costeira nítida fiel ao modo claro de kirimure.io com brancos suaves seguros para OLED."
+
+[variants.dia.surfaces]
+bg = "#f5f4f0"          # Crista da Onda (âncora kirimure.io)
+bg_alt = "#edf3f5"      # Espuma Suave (âncora kirimure.io)
+bg_elevated = "#ffffff" # Renda (âncora kirimure.io, apenas cartões pequenos)
+bg_hl = "#dce5e8"       # Espuma da Onda (âncora kirimure.io)
+bg_visual = "#cddae0"   # Destaque de seleção
+border = "#cbd7dc"
+border_accent = "#c79e54"
+
+[variants.dia.text]
+fg = "#1a2a3a"          # Noite Salvador (âncora kirimure.io, CR 13.3:1)
+fg_muted = "#4a5568"    # Entardecer Ondina (âncora kirimure.io)
+fg_subtle = "#5e6d7d"   # Comentários legíveis e metadados secundários
+fg_bright = "#121e2a"   # Noite Profunda (âncora kirimure.io)
+cursor = "#2c4f6e"      # Oceano Azul
+cursor_text = "#f5f4f0"
+
+[variants.dia.ui]
+accent = "#2c4f6e"      # Oceano Azul
+accent_warm = "#d3a859" # Pôr do Sol Farol (destaque decorativo de interface)
+
+[variants.dia.accents]
+oceano = "#2c4f6e"      # Azul: Baía de Todos-os-Santos (kirimure.io)
+lagoa = "#11696d"       # Ciano: Mar de Itapuã / Piscinas Naturais
+coqueiro = "#2e6945"    # Verde: Coqueiros da Orla e Mata Atlântica
+farol = "#825b18"       # Amarelo: Pôr do Sol no Farol da Barra (texto AA)
+dende = "#a34c24"       # Laranja: Azeite de Dendê / Caju
+pitanga = "#a33e47"     # Vermelho: Pitanga / Recifes de Coral
+hibisco = "#913e68"     # Magenta: Hibisco e Buganvília do Carmo
+jacaranda = "#5d4d91"   # Violeta: Flor de Jacarandá / Açaí
+
+[variants.dia.accents_bright]
+oceano = "#3b668d"      # Oceano Claro (kirimure.io)
+lagoa = "#197e83"
+coqueiro = "#3a7d55"
+farol = "#9c6f22"
+dende = "#b85b2f"
+pitanga = "#b54b54"
+hibisco = "#a54d7a"
+jacaranda = "#6f5ea5"
+
+[variants.dia.semantic]
+error = "#a33e47"
+warn = "#825b18"
+info = "#2c4f6e"
+hint = "#11696d"
+ok = "#2e6945"
+diff_add = "#2e6945"
+diff_change = "#825b18"
+diff_delete = "#a33e47"
+
+[variants.dia.ansi]
+black = "#1a2a3a"
+red = "#a33e47"
+green = "#2e6945"
+yellow = "#825b18"
+blue = "#2c4f6e"
+magenta = "#913e68"
+cyan = "#11696d"
+white = "#dce5e8"
+bright_black = "#5e6d7d"
+bright_red = "#b54b54"
+bright_green = "#3a7d55"
+bright_yellow = "#9c6f22"
+bright_blue = "#3b668d"
+bright_magenta = "#a54d7a"
+bright_cyan = "#197e83"
+bright_white = "#ffffff"
+
+# -----------------------------------------------------------------------------
+# Variante 3: ENTARDECER (Final de Tarde / Pôr do Sol — Escura, Quente)
+# -----------------------------------------------------------------------------
+[variants.entardecer]
+label = "Entardecer"
+subtitle = "Final de Tarde e Pôr do Sol — Ardósia crepuscular quente"
+time_of_day = "16:30–20:00"
+appearance = "dark"
+description = "Base crepuscular suave com tinta areia clara para aliviar o cansaço visual no fim da tarde."
+
+[variants.entardecer.surfaces]
+bg = "#202830"          # Baía ao crepúsculo
+bg_alt = "#28323c"      # Superfície do horizonte ao entardecer
+bg_elevated = "#313d49" # Painel ardósia elevado
+bg_hl = "#2d3945"       # Linha do cursor / destaque ativo
+bg_visual = "#394856"   # Destaque de seleção
+border = "#3d4a57"
+border_accent = "#b88d42"
+
+[variants.entardecer.text]
+fg = "#e0d6c6"          # Tinta creme-areia quente (CR 10.4:1, segura para OLED)
+fg_muted = "#bcb2a2"    # Areia suave
+fg_subtle = "#8c949d"   # Névoa do entardecer para comentários
+fg_bright = "#efe7da"   # Tinta clara de destaque
+cursor = "#d3a859"      # Pôr do Sol Farol
+cursor_text = "#202830"
+
+[variants.entardecer.ui]
+accent = "#72a2cc"      # Oceano Brisa elevado (AA em bg e bg_alt)
+accent_warm = "#d3a859" # Pôr do Sol Farol (âncora kirimure.io)
+
+[variants.entardecer.accents]
+oceano = "#72a2cc"      # Azul: Baía de Todos-os-Santos (AA em bg e bg_alt)
+lagoa = "#56b6b2"       # Ciano: Mar de Itapuã luminoso
+coqueiro = "#74b886"    # Verde: Coqueiros ao entardecer
+farol = "#d3a859"       # Amarelo: Pôr do Sol Farol (kirimure.io)
+dende = "#dc8a5b"       # Laranja: Azeite de Dendê / Entardecer
+pitanga = "#df7c7e"     # Vermelho: Pitanga / Coral suave
+hibisco = "#cf82ab"     # Magenta: Hibisco e Buganvília suave
+jacaranda = "#a395d6"   # Violeta: Jacarandá / Crepúsculo
+
+[variants.entardecer.accents_bright]
+oceano = "#89b4d9"
+lagoa = "#72c7c3"
+coqueiro = "#8dc89c"
+farol = "#dfba74"
+dende = "#e5a077"
+pitanga = "#e89597"
+hibisco = "#db9bbc"
+jacaranda = "#b8ace2"
+
+[variants.entardecer.semantic]
+error = "#df7c7e"
+warn = "#d3a859"
+info = "#72a2cc"
+hint = "#56b6b2"
+ok = "#74b886"
+diff_add = "#74b886"
+diff_change = "#d3a859"
+diff_delete = "#df7c7e"
+
+[variants.entardecer.ansi]
+black = "#171e24"
+red = "#df7c7e"
+green = "#74b886"
+yellow = "#d3a859"
+blue = "#72a2cc"
+magenta = "#cf82ab"
+cyan = "#56b6b2"
+white = "#d5c9b6"
+bright_black = "#7a8591"
+bright_red = "#e89597"
+bright_green = "#8dc89c"
+bright_yellow = "#dfba74"
+bright_blue = "#89b4d9"
+bright_magenta = "#db9bbc"
+bright_cyan = "#72c7c3"
+bright_white = "#efe7da"
+
+# -----------------------------------------------------------------------------
+# Variante 4: NOITE (Noite — Escura, Oceano Profundo)
+# -----------------------------------------------------------------------------
+[variants.noite]
+label = "Noite"
+subtitle = "Noite — Oceano profundo Noite Profunda"
+time_of_day = "20:00–05:30"
+appearance = "dark"
+description = "Oceano profundo fiel ao modo escuro de kirimure.io, ajustado para eliminar halation em OLED."
+
+[variants.noite.surfaces]
+bg = "#121e2a"          # Noite Profunda (âncora kirimure.io)
+bg_alt = "#1a2a3a"      # Noite Salvador (âncora kirimure.io)
+bg_elevated = "#223446" # Superfície noturna elevada (âncora kirimure.io)
+bg_hl = "#1c2d3e"       # Linha do cursor / destaque ativo
+bg_visual = "#263c52"   # Destaque de seleção
+border = "#2d4459"
+border_accent = "#b88d42"
+
+[variants.noite.text]
+fg = "#d2dde5"          # Tinta luar suave (CR 12.2:1, sem halation OLED)
+fg_muted = "#a8bac8"    # Bruma costeira serena
+fg_subtle = "#7e95a8"   # Comentários legíveis e metadados secundários
+fg_bright = "#f5f8fa"   # Luz da Lua (âncora kirimure.io)
+cursor = "#d3a859"      # Pôr do Sol Farol
+cursor_text = "#121e2a"
+
+[variants.noite.ui]
+accent = "#6496c2"      # Oceano Brisa (âncora kirimure.io)
+accent_warm = "#d3a859" # Pôr do Sol Farol (âncora kirimure.io)
+
+[variants.noite.accents]
+oceano = "#6496c2"      # Azul: Oceano Brisa (kirimure.io)
+lagoa = "#56b6b2"       # Ciano: Mar de Itapuã sob a lua
+coqueiro = "#74b886"    # Verde: Coqueiros da Orla
+farol = "#d3a859"       # Amarelo: Farol da Barra (kirimure.io)
+dende = "#dc8a5b"       # Laranja: Azeite de Dendê / Caju
+pitanga = "#df7c7e"     # Vermelho: Pitanga / Coral suave
+hibisco = "#cf82ab"     # Magenta: Hibisco e Buganvília
+jacaranda = "#a395d6"   # Violeta: Jacarandá / Açaí
+
+[variants.noite.accents_bright]
+oceano = "#7eb0da"
+lagoa = "#72c7c3"
+coqueiro = "#8dc89c"
+farol = "#dfba74"
+dende = "#e5a077"
+pitanga = "#e89597"
+hibisco = "#db9bbc"
+jacaranda = "#b8ace2"
+
+[variants.noite.semantic]
+error = "#df7c7e"
+warn = "#d3a859"
+info = "#6496c2"
+hint = "#56b6b2"
+ok = "#74b886"
+diff_add = "#74b886"
+diff_change = "#d3a859"
+diff_delete = "#df7c7e"
+
+[variants.noite.ansi]
+black = "#0d1722"
+red = "#df7c7e"
+green = "#74b886"
+yellow = "#d3a859"
+blue = "#6496c2"
+magenta = "#cf82ab"
+cyan = "#56b6b2"
+white = "#cbd5e1"
+bright_black = "#6d8498"
+bright_red = "#e89597"
+bright_green = "#8dc89c"
+bright_yellow = "#dfba74"
+bright_blue = "#7eb0da"
+bright_magenta = "#db9bbc"
+bright_cyan = "#72c7c3"
+bright_white = "#f5f8fa"
