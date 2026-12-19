@@ -1,29 +1,30 @@
 # Contribuindo com o Matiz
 
-Obrigado pelo interesse em contribuir! Toda a família **Matiz** é gerada de forma determinística a partir de uma única fonte de verdade (`palette/matiz.toml`), usando apenas a biblioteca padrão do Python 3.13.
+Obrigado pelo interesse em contribuir! Toda a família **Matiz** é construída em **Go puro (`100% stdlib`, zero dependências externas)** a partir de uma única fonte de verdade (`palette/matiz.toml`).
 
 ## Regras Gerais
-- **Nunca edite manualmente** os arquivos dentro de `themes/` ou `docs/index.html`: eles são gerados automaticamente.
-- **Mantenha zero dependências externas** no runtime e no build do Python.
-- **Preserve as âncoras de `kirimure.io`** listadas em `[anchors]` no `palette/matiz.toml`.
+- **Nunca edite manualmente** os arquivos dentro de `themes/`, `docs/index.html` ou `docs/ciencia.html`: eles são gerados automaticamente.
+- **Mantenha zero dependências externas** no `go.mod`.
+- **Preserve as 21 cores-mãe de `kirimure.io`** listadas em `[anchors]` no `palette/matiz.toml`.
 - **Qualquer ajuste de cor precisa passar na auditoria** (WCAG 2.1, harmonia OKLCH e limites OLED).
 
 ## Fluxo de Desenvolvimento
 
-1. **Edite** a fonte de verdade (`palette/matiz.toml`) ou adicione/ajuste um gerador em `src/matiz/generators/`.
-2. **Execute a auditoria** de contraste, OKLCH e ergonomia OLED:
+1. **Edite** `palette/matiz.toml` ou os pacotes em `internal/`.
+2. **Execute `go vet` e os testes**:
    ```bash
-   PYTHONPATH=src uv run --no-project python3 -m matiz.cli audit
+   go vet ./...
+   go test -v ./...
    ```
-3. **Regere todos os temas** e a vitrine HTML:
+3. **Execute a auditoria** de contraste, OKLCH e ergonomia OLED:
    ```bash
-   PYTHONPATH=src uv run --no-project python3 -m matiz.cli build
+   go run ./cmd/matiz audit
    ```
-4. **Execute a suíte de testes**:
+4. **Regere todos os temas** e as páginas HTML:
    ```bash
-   PYTHONPATH=src uv run --no-project python3 -m unittest discover -s tests -v
+   go run ./cmd/matiz build
    ```
-5. **Abra `docs/index.html`** no navegador para inspecionar visualmente as 4 variantes (*Alvorada*, *Dia*, *Entardecer*, *Noite*).
+5. **Abra `docs/index.html` e `docs/ciencia.html`** no navegador para inspecionar visualmente as 4 variantes.
 
 ## Quer adicionar uma nova ferramenta?
 Consulte o guia passo a passo em [`docs/ADICIONAR-FERRAMENTA.md`](docs/ADICIONAR-FERRAMENTA.md).

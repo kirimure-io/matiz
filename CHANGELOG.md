@@ -7,16 +7,10 @@ e este projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 ## [0.1.0] — 2026-12-19
 
 ### Adicionado
-- Fonte única de verdade em [`palette/matiz.toml`](palette/matiz.toml) com **21 cores-mãe** trazidas da identidade visual da [`kirimure.io`](https://kirimure.io).
-- Família circadiana com **4 variantes** otimizadas para monitores OLED:
-  - **Alvorada** (`05:30–09:30`) — base *Areia Suave* quente (`#f7efe4`).
-  - **Dia** (`09:30–16:30`) — base *Crista da Onda* nítida (`#f5f4f0`).
-  - **Entardecer** (`16:30–20:00`) — ardósia crepuscular suave (`#202830`).
-  - **Noite** (`20:00–05:30`) — oceano *Noite Profunda* (`#121e2a`) sem halation em OLED.
-- Roda de 8 destaques tropicais harmonizados em OKLCH: `oceano`, `lagoa`, `coqueiro`, `farol`, `dende`, `pitanga`, `hibisco` e `jacaranda`.
-- Pipeline Python 3.13 / `uv` **sem dependências externas** com:
-  - Auditoria automática de WCAG 2.1, OKLCH e ergonomia OLED (`matiz.cli audit`).
-  - Geradores determinísticos para **75 arquivos** em terminais, editores, CLI/TUI, web, Base16 e Base24.
-  - Vitrine interativa em [`docs/index.html`](docs/index.html) publicada em [`matiz.kirimure.io`](https://matiz.kirimure.io).
-- Suíte de testes automatizados em `tests/test_palette.py` validando âncoras, métricas de contraste e sintaxe de todos os arquivos estruturados (TOML, JSON, XML).
-- Documentação completa em português brasileiro (`README.md`, `CONTRIBUTING.md`, `docs/CONCEITOS.md`, `docs/ACESSIBILIDADE.md`, `docs/INSTALACAO.md`, `docs/ADICIONAR-FERRAMENTA.md`).
+- **Binário único em Go (`100% stdlib`, zero dependências externas)** com `palette/matiz.toml` embutido via `//go:embed`.
+- **`matiz install`**: instalador interativo TUI em 6 etapas com consentimento antes da detecção automática, seleção múltipla das 17 ferramentas, escolha entre cópia ou symlink das 4 variantes, edição segura opcional (backup `.bak` + blocos `# >>> matiz >>>`), escolha de localidade, `--dry-run` e `--uninstall`.
+- **`matiz solar`**: ajuste circadiano 100% offline com equações astronômicas NOAA, agendamento nativo sem processo residente (`systemd --user`, `launchd`, `schtasks`), notificação gentil de hidratação com botões **OK** / **Pular**, arquivo `~/.config/matiz/current`, recarga *best-effort* de apps e hook opcional `on_switch`.
+- **`matiz audit` e `matiz build`**: auditoria automática de WCAG 2.1 / OKLCH / OLED (`52/52`) e geração determinística dos **76 arquivos** em `themes/`, `docs/index.html` e `docs/ciencia.html`.
+- Fonte única de verdade em [`palette/matiz.toml`](palette/matiz.toml) com **21 cores-mãe** trazidas da identidade visual da [`kirimure.io`](https://kirimure.io) e 4 variantes circadianas (**Alvorada**, **Dia**, **Entardecer**, **Noite**).
+- Vitrine interativa em [`docs/index.html`](docs/index.html) e página de fundamentos técnicos em [`docs/ciencia.html`](docs/ciencia.html) (incluindo seção sobre telas não-OLED) em [`matiz.kirimure.io`](https://matiz.kirimure.io).
+- Pipeline de CI em Go (`.github/workflows/ci.yml`) com `go vet`, `go test`, `audit`, `build` e compilação cruzada para Linux, macOS e Windows.

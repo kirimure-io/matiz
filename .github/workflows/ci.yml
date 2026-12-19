@@ -11,33 +11,40 @@ permissions:
 
 jobs:
   verificar:
-    name: Auditoria, Build e Testes
+    name: Vet, Testes, Auditoria, Build e Cross-compile
     runs-on: ubuntu-latest
-    env:
-      PYTHONPATH: src
 
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
 
-      - name: Configurar uv e Python 3.13
-        uses: astral-sh/setup-uv@v6
+      - name: Configurar Go 1.24
+        uses: actions/setup-go@v5
         with:
-          python-version: "3.13"
+          go-version: "1.24"
+
+      - name: Executar go vet
+        run: go vet ./...
+
+      - name: Executar suíte de testes
+        run: go test -v ./...
 
       - name: Executar auditoria WCAG, OKLCH e OLED
-        run: uv run --no-project python3 -m matiz.cli audit
+        run: go run ./cmd/matiz audit
 
       - name: Regerar todos os temas e vitrine HTML
-        run: uv run --no-project python3 -m matiz.cli build
+        run: go run ./cmd/matiz build
 
       - name: Verificar se os arquivos gerados estão atualizados
         run: |
-          if [ -n "$(git status --porcelain themes docs/index.html)" ]; then
-            echo "::error::Arquivos em themes/ ou docs/index.html estão desatualizados. Execute 'build' localmente e faça commit das alterações."
-            git status --short themes docs/index.html
+          if [ -n "$(git status --porcelain themes docs/index.html docs/ciencia.html)" ]; then
+            echo "::error::Arquivos em themes/ ou docs/ estão desatualizados. Execute 'go run ./cmd/matiz build' localmente e faça commit das alterações."
+            git status --short themes docs/index.html docs/ciencia.html
             exit 1
           fi
 
-      - name: Executar suíte de testes
-        run: uv run --no-project python3 -m unittest discover -s tests -v
+      - name: Validar compilação cruzada (Linux, macOS e Windows)
+        run: |
+          GOOS=linux GOARCH=amd64 go build -o /tmp/matiz-linux-amd64 ./cmd/matiz
+          GOOS=darwin GOARCH=arm64 go build -o /tmp/matiz-darwin-arm64 ./cmd/matiz
+          GOOS=windows GOARCH=amd64 go build -o /tmp/matiz-windows-amd64.exe ./cmd/matiz

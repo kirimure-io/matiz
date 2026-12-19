@@ -62,4 +62,4 @@ Cada um dos 8 acentos semânticos ocupa uma região distinta do círculo cromát
 
 ## 5. Arquitetura de Fonte Única
 
-Todas as 75 saídas (terminais, editores, CLI/TUI, web, Base16/Base24 e vitrine HTML) são geradas a partir de [`palette/matiz.toml`](../palette/matiz.toml) por um motor Python 3.13 sem dependências externas. Isso garante consistência total entre todas as suas ferramentas.
+Todas as 76 saídas (terminais, editores, CLI/TUI, web, Base16/Base24, `index.html` e `ciencia.html`) são geradas a partir de [`palette/matiz.toml`](../palette/matiz.toml) por um binário único em Go, sem dependências externas. Isso garante consistência total entre todas as suas ferramentas.

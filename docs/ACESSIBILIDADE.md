@@ -5,7 +5,7 @@ Todas as 4 variantes do **Matiz** passam por verificação automática de contra
 Você pode reproduzir o relatório completo a qualquer momento com:
 
 ```bash
-PYTHONPATH=src uv run --no-project python3 -m matiz.cli audit
+go run ./cmd/matiz audit
 ```
 
 ---

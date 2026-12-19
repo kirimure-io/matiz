@@ -4,18 +4,18 @@ Uma **família de esquemas de cores costeira e circadiana**, inspirada no equil�
 
 Vitrine interativa: **[matiz.kirimure.io](https://matiz.kirimure.io)**
 
-Projetada a partir de uma única fonte de verdade em TOML (`palette/matiz.toml`) e gerada com um **pipeline Python 3.13 (`uv`) sem dependências externas**, com verificação automática de contraste WCAG 2.1, harmonia OKLCH e ergonomia OLED.
+Tudo vive em um **binário único em Go (`100% stdlib`, zero dependências externas)** com a fonte única da paleta (`palette/matiz.toml`) embutida: instalador interativo TUI, ajuste solar 100% offline com pausa para hidratação, auditoria WCAG 2.1 / OKLCH / OLED e geração determinística de 76 arquivos para terminais, editores, CLI e web.
 
 ---
 
 ## As 4 Variantes Circadianas
 
-| Variante | Horário | Base (`bg` / `bg_alt`) | Tinta Principal (`fg`) | Contraste | Personalidade |
+| Variante | Janela solar | Base (`bg` / `bg_alt`) | Tinta Principal (`fg`) | Contraste | Personalidade |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Alvorada** | 05:30–09:30 | `#f7efe4` / `#efe4d4` | `#233340` | 11.4:1 | Névoa matinal *Areia Suave* quente — suave para olhos que acabaram de acordar |
-| **Dia** | 09:30–16:30 | `#f5f4f0` / `#edf3f5` | `#1a2a3a` | 13.3:1 | Luz costeira nítida *Crista da Onda* (modo claro de `kirimure.io`) |
-| **Entardecer** | 16:30–20:00 | `#202830` / `#28323c` | `#e0d6c6` | 10.4:1 | Crepúsculo suave com tinta creme-areia para aliviar o cansaço no fim da tarde |
-| **Noite** | 20:00–05:30 | `#121e2a` / `#1a2a3a` | `#d2dde5` | 12.2:1 | Oceano *Noite Profunda* (modo escuro de `kirimure.io`), sem halation em OLED |
+| **Alvorada** | nascer −30m → +90m | `#f7efe4` / `#efe4d4` | `#233340` | 11.4:1 | Névoa matinal *Areia Suave* quente — suave para olhos que acabaram de acordar |
+| **Dia** | nascer +90m → pôr −90m | `#f5f4f0` / `#edf3f5` | `#1a2a3a` | 13.3:1 | Luz costeira nítida *Crista da Onda* (modo claro de `kirimure.io`) |
+| **Entardecer** | pôr −90m → +45m | `#202830` / `#28323c` | `#e0d6c6` | 10.4:1 | Crepúsculo suave com tinta creme-areia para aliviar o cansaço no fim da tarde |
+| **Noite** | pôr +45m → nascer −30m | `#121e2a` / `#1a2a3a` | `#d2dde5` | 12.2:1 | Oceano *Noite Profunda* (modo escuro de `kirimure.io`), sem halation em OLED |
 
 ---
 
@@ -34,81 +34,45 @@ Projetada a partir de uma única fonte de verdade em TOML (`palette/matiz.toml`)
 
 ---
 
-## Gerar, Auditar e Testar
+## Início Rápido (Binário Único em Go)
 
 ```bash
-# Verificar contraste WCAG 2.1, harmonia OKLCH e ergonomia OLED (sem dependências, funciona offline)
-PYTHONPATH=src uv run --no-project python3 -m matiz.cli audit
+# Compilar o binário único (zero dependências externas)
+go build -o matiz ./cmd/matiz
 
-# Regerar todos os temas e a página interativa em HTML
-PYTHONPATH=src uv run --no-project python3 -m matiz.cli build
+# Abrir o instalador interativo TUI (4 variantes + localidade + timer solar)
+./matiz install
 
-# Executar testes unitários e validação dos arquivos gerados
-PYTHONPATH=src uv run --no-project python3 -m unittest discover -s tests -v
+# Simular a instalação sem alterar nenhum arquivo
+./matiz install --dry-run
+
+# Ver nascer/pôr do sol de hoje e a variante recomendada
+./matiz solar --status
+
+# Forçar uma variante específica
+./matiz solar --apply noite
+
+# Desinstalar temas, blocos demarcados e timer (preservando backups .bak)
+./matiz install --uninstall
 ```
 
-Abra [`docs/index.html`](docs/index.html) no navegador para alternar entre as 4 variantes, conferir os índices de contraste e clicar em qualquer cor para copiar o código hexadecimal.
+### Desenvolvimento, Auditoria e Testes
+
+```bash
+go vet ./...
+go test -v ./...
+./matiz audit
+./matiz build
+```
 
 ---
 
-## Ferramentas Suportadas
+## Ferramentas Suportadas (17)
 
-Todas as 4 variantes (`alvorada`, `dia`, `entardecer`, `noite`) são geradas em `themes/`:
-
-- **Terminais** (`themes/terminals/`): Ghostty, Kitty, Alacritty, WezTerm, Foot, GNOME Terminal (scripts `dconf`), Konsole
-- **Editores** (`themes/editors/`): Neovim (`colors/matiz-*.lua`), extensão VS Code, Helix, Zed
-- **CLI / TUI** (`themes/cli/`): tmux, fzf, bat (`.tmTheme`), delta (`.gitconfig`), lazygit, Starship
-- **Web e Padrões** (`themes/web/`, `themes/base16/`, `themes/base24/`): variáveis CSS (`[data-theme]`), Tailwind CSS v4 (`@theme`), W3C DTCG `tokens.json`, Base16, Base24 e `docs/index.html`
-
----
-
-## Exemplos Rápidos de Instalação
-
-### Ghostty
-```ini
-theme = /caminho/para/themes/terminals/ghostty/matiz-noite
-```
-
-### Kitty
-```ini
-include /caminho/para/themes/terminals/kitty/matiz-noite.conf
-```
-
-### Alacritty
-```toml
-[general]
-import = ["/caminho/para/themes/terminals/alacritty/matiz-noite.toml"]
-```
-
-### Neovim
-Adicione `themes/editors/neovim` ao seu `runtimepath` e depois use:
-```lua
-vim.cmd.colorscheme("matiz-noite") -- ou matiz-alvorada / matiz-dia / matiz-entardecer
-```
-
-### tmux
-```tmux
-source-file /caminho/para/themes/cli/tmux/matiz-noite.conf
-```
-
-### fzf
-```bash
-source /caminho/para/themes/cli/fzf/matiz-noite.sh
-```
-
-### git-delta
-```ini
-[include]
-  path = /caminho/para/themes/cli/delta/matiz.gitconfig
-[delta]
-  features = matiz-noite
-```
-
-### Web (CSS)
-```html
-<link rel="stylesheet" href="themes/web/matiz.css" />
-<html data-theme="alvorada"> <!-- ou dia / entardecer / noite -->
-```
+- **Terminais** (`themes/terminals/`): Ghostty, Kitty, Alacritty, WezTerm, Foot, GNOME Terminal, Konsole
+- **Editores** (`themes/editors/`): Neovim, VS Code, Helix, Zed
+- **CLI / TUI** (`themes/cli/`): tmux, fzf, bat (`.tmTheme`), git-delta, lazygit, Starship
+- **Web e Padrões** (`themes/web/`, `themes/base16/`, `themes/base24/`): variáveis CSS (`[data-theme]`), Tailwind CSS v4 (`@theme`), W3C DTCG `tokens.json`, Base16, Base24, `docs/index.html` e `docs/ciencia.html`
 
 ---
 
@@ -116,7 +80,7 @@ source /caminho/para/themes/cli/fzf/matiz-noite.sh
 
 - [Conceitos, Filosofia e Ciência das Cores](docs/CONCEITOS.md) — curva circadiana, ergonomia OLED, OKLCH e identidade baiana
 - [Acessibilidade e Auditoria](docs/ACESSIBILIDADE.md) — critérios WCAG 2.1, limites OLED e tabela de contrastes
-- [Guia Completo de Instalação](docs/INSTALACAO.md) — todas as ferramentas suportadas e troca automática por horário
+- [Guia Completo de Instalação](docs/INSTALACAO.md) — instalador TUI, ajuste solar e instalação manual
 - [Como Adicionar uma Nova Ferramenta](docs/ADICIONAR-FERRAMENTA.md) — guia rápido para novos geradores
 - [Contribuindo](CONTRIBUTING.md) · [Histórico de Alterações](CHANGELOG.md)
 
