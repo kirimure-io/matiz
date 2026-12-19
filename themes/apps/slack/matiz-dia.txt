@@ -1,0 +1,14 @@
+# Matiz Dia — Luz Plena do Dia — Crista da Onda nítida
+# Cole a linha abaixo em: Slack → Preferências → Temas → Criar um tema personalizado
+
+#edf3f5,#dce5e8,#2c4f6e,#f5f4f0,#cddae0,#1a2a3a,#2e6945,#d3a859
+
+# Significado de cada slot (da esquerda para a direita):
+# 1. Column BG (fundo da barra lateral):        #edf3f5
+# 2. Menu BG Hover (fundo do menu ao passar):   #dce5e8
+# 3. Active Item (canal/conversa ativa):        #2c4f6e
+# 4. Active Item Text (texto do item ativo):    #f5f4f0
+# 5. Hover Item (item sob o cursor):            #cddae0
+# 6. Text Color (texto padrão da barra):        #1a2a3a
+# 7. Active Presence (indicador online):        #2e6945
+# 8. Mention Badge (selo de menções/não lidas): #d3a859

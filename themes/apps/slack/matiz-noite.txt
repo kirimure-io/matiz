@@ -1,0 +1,14 @@
+# Matiz Noite — Noite — Oceano profundo Noite Profunda
+# Cole a linha abaixo em: Slack → Preferências → Temas → Criar um tema personalizado
+
+#1a2a3a,#1c2d3e,#6496c2,#121e2a,#263c52,#d2dde5,#74b886,#d3a859
+
+# Significado de cada slot (da esquerda para a direita):
+# 1. Column BG (fundo da barra lateral):        #1a2a3a
+# 2. Menu BG Hover (fundo do menu ao passar):   #1c2d3e
+# 3. Active Item (canal/conversa ativa):        #6496c2
+# 4. Active Item Text (texto do item ativo):    #121e2a
+# 5. Hover Item (item sob o cursor):            #263c52
+# 6. Text Color (texto padrão da barra):        #d2dde5
+# 7. Active Presence (indicador online):        #74b886
+# 8. Mention Badge (selo de menções/não lidas): #d3a859

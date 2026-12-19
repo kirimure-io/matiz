@@ -1,0 +1,14 @@
+# Matiz Alvorada — Nascer do Sol e Manhã — Areia Suave quente
+# Cole a linha abaixo em: Slack → Preferências → Temas → Criar um tema personalizado
+
+#efe4d4,#e8d4b8,#2c4f6e,#f7efe4,#dfd2bf,#233340,#2e6945,#d3a859
+
+# Significado de cada slot (da esquerda para a direita):
+# 1. Column BG (fundo da barra lateral):        #efe4d4
+# 2. Menu BG Hover (fundo do menu ao passar):   #e8d4b8
+# 3. Active Item (canal/conversa ativa):        #2c4f6e
+# 4. Active Item Text (texto do item ativo):    #f7efe4
+# 5. Hover Item (item sob o cursor):            #dfd2bf
+# 6. Text Color (texto padrão da barra):        #233340
+# 7. Active Presence (indicador online):        #2e6945
+# 8. Mention Badge (selo de menções/não lidas): #d3a859

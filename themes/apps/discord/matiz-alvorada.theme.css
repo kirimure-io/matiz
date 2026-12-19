@@ -1,0 +1,63 @@
+/**
+ * @name Matiz Alvorada
+ * @description Nascer do Sol e Manhã — Areia Suave quente — Base de areia quente matinal com redução suave de luz azul para olhos que acabaram de acordar.
+ * @author kirimure.io
+ * @version 1.0.0
+ * @source https://github.com/kirimure/matiz
+ */
+
+/* Gerado por Matiz (matiz-alvorada) — compatível com Vesktop e BetterDiscord */
+:root,
+.theme-light {
+  /* Superfícies */
+  --background-primary: #f7efe4;
+  --background-secondary: #efe4d4;
+  --background-secondary-alt: #f2e8da;
+  --background-tertiary: #f2e9dc;
+  --background-floating: #fcf8f2;
+  --background-accent: #dfd2bf;
+  --background-modifier-hover: rgba(35, 51, 64, 0.06);
+  --background-modifier-active: rgba(35, 51, 64, 0.10);
+  --background-modifier-selected: rgba(44, 79, 110, 0.16);
+  --background-modifier-accent: #d5c6b1;
+  --background-mentioned: rgba(211, 168, 89, 0.12);
+  --background-mentioned-hover: rgba(211, 168, 89, 0.18);
+  --background-message-hover: rgba(35, 51, 64, 0.04);
+  --channeltextarea-background: #e8d4b8;
+  --input-background: #e8d4b8;
+  --modal-background: #fcf8f2;
+  --modal-footer-background: #efe4d4;
+
+  /* Texto */
+  --header-primary: #1a2a3a;
+  --header-secondary: #4a5568;
+  --text-normal: #233340;
+  --text-muted: #4a5568;
+  --text-link: #2c4f6e;
+  --text-positive: #2e6945;
+  --text-warning: #825b18;
+  --text-danger: #a33e47;
+
+  /* Interação e canais */
+  --interactive-normal: #4a5568;
+  --interactive-hover: #233340;
+  --interactive-active: #1a2a3a;
+  --interactive-muted: #606e7d;
+  --channels-default: #4a5568;
+  --channel-icon: #606e7d;
+  --focus-primary: #2c4f6e;
+
+  /* Marca e destaques Matiz */
+  --brand-experiment: #2c4f6e;
+  --brand-500: #2c4f6e;
+  --brand-560: #4b6882;
+  --brand-600: #516c83;
+  --matiz-accent-warm: #d3a859;
+  --matiz-border: #d5c6b1;
+
+  /* Barras de rolagem */
+  --scrollbar-thin-thumb: #c79e54;
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-thumb: #c79e54;
+  --scrollbar-auto-track: #efe4d4;
+}

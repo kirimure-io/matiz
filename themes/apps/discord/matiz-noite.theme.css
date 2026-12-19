@@ -1,0 +1,63 @@
+/**
+ * @name Matiz Noite
+ * @description Noite — Oceano profundo Noite Profunda — Oceano profundo fiel ao modo escuro de kirimure.io, ajustado para eliminar halation em OLED.
+ * @author kirimure.io
+ * @version 1.0.0
+ * @source https://github.com/kirimure/matiz
+ */
+
+/* Gerado por Matiz (matiz-noite) — compatível com Vesktop e BetterDiscord */
+:root,
+.theme-dark {
+  /* Superfícies */
+  --background-primary: #121e2a;
+  --background-secondary: #1a2a3a;
+  --background-secondary-alt: #172634;
+  --background-tertiary: #1c2d3d;
+  --background-floating: #223446;
+  --background-accent: #263c52;
+  --background-modifier-hover: rgba(210, 221, 229, 0.06);
+  --background-modifier-active: rgba(210, 221, 229, 0.10);
+  --background-modifier-selected: rgba(100, 150, 194, 0.16);
+  --background-modifier-accent: #2d4459;
+  --background-mentioned: rgba(211, 168, 89, 0.12);
+  --background-mentioned-hover: rgba(211, 168, 89, 0.18);
+  --background-message-hover: rgba(210, 221, 229, 0.04);
+  --channeltextarea-background: #1c2d3e;
+  --input-background: #1c2d3e;
+  --modal-background: #223446;
+  --modal-footer-background: #1a2a3a;
+
+  /* Texto */
+  --header-primary: #f5f8fa;
+  --header-secondary: #a8bac8;
+  --text-normal: #d2dde5;
+  --text-muted: #a8bac8;
+  --text-link: #6496c2;
+  --text-positive: #74b886;
+  --text-warning: #d3a859;
+  --text-danger: #df7c7e;
+
+  /* Interação e canais */
+  --interactive-normal: #a8bac8;
+  --interactive-hover: #d2dde5;
+  --interactive-active: #f5f8fa;
+  --interactive-muted: #7e95a8;
+  --channels-default: #a8bac8;
+  --channel-icon: #7e95a8;
+  --focus-primary: #6496c2;
+
+  /* Marca e destaques Matiz */
+  --brand-experiment: #6496c2;
+  --brand-500: #6496c2;
+  --brand-560: #5a87af;
+  --brand-600: #5580a7;
+  --matiz-accent-warm: #d3a859;
+  --matiz-border: #2d4459;
+
+  /* Barras de rolagem */
+  --scrollbar-thin-thumb: #b88d42;
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-thumb: #b88d42;
+  --scrollbar-auto-track: #1a2a3a;
+}

@@ -1,0 +1,116 @@
+// Matiz Alvorada — Nascer do Sol e Manhã — Areia Suave quente
+// Uso no Telegram Desktop: renomeie para colors.tdesktop-theme ou envie o arquivo em qualquer chat e clique para aplicar.
+
+windowBg: #f7efe4;
+windowFg: #233340;
+windowBgOver: #e8d4b8;
+windowBgRipple: #dfd2bf;
+windowFgOver: #1a2a3a;
+windowSubTextFg: #4a5568;
+windowSubTextFgOver: #233340;
+windowBoldFg: #1a2a3a;
+windowBoldFgOver: #1a2a3a;
+windowBgActive: #2c4f6e;
+windowFgActive: #f7efe4;
+windowActiveTextFg: #2c4f6e;
+windowShadowFg: #f7efe433;
+shadowFg: #f7efe433;
+slideFadeOutBg: #f7efe43c;
+slideFadeOutShadowFg: #f7efe433;
+
+scrollBarBg: #c79e5455;
+scrollBarBgOver: #c79e5488;
+scrollBg: #efe4d4;
+scrollBgOver: #efe4d4;
+
+activeButtonBg: #2c4f6e;
+activeButtonBgOver: #4d6a83;
+activeButtonBgRipple: #556f86;
+activeButtonFg: #f7efe4;
+activeButtonFgOver: #f7efe4;
+lightButtonBg: #f7efe4;
+lightButtonBgOver: #e8d4b8;
+lightButtonBgRipple: #dfd2bf;
+lightButtonFg: #2c4f6e;
+lightButtonFgOver: #3b668d;
+attentionButtonFg: #a33e47;
+attentionButtonFgOver: #a33e47;
+attentionButtonBgOver: #a33e471f;
+attentionButtonBgRipple: #a33e4733;
+outlineButtonBg: #f7efe4;
+outlineButtonBgOver: #e8d4b8;
+outlineButtonOutlineFg: #c79e54;
+outlineButtonBgRipple: #dfd2bf;
+
+menuBg: #fcf8f2;
+menuBgOver: #e8d4b8;
+menuBgRipple: #dfd2bf;
+menuIconFg: #4a5568;
+menuIconFgOver: #1a2a3a;
+menuSubmenuArrowFg: #606e7d;
+menuFgDisabled: #606e7d;
+menuSeparatorFg: #d5c6b1;
+
+dialogsBg: #efe4d4;
+dialogsNameFg: #1a2a3a;
+dialogsChatIconFg: #4a5568;
+dialogsDateFg: #606e7d;
+dialogsTextFg: #4a5568;
+dialogsTextFgService: #2c4f6e;
+dialogsUnreadBg: #d3a859;
+dialogsUnreadBgMuted: #c79e54;
+dialogsUnreadFg: #f7efe4;
+dialogsBgOver: #e8d4b8;
+dialogsNameFgOver: #1a2a3a;
+dialogsTextFgOver: #233340;
+dialogsBgActive: #2c4f6e;
+dialogsNameFgActive: #f7efe4;
+dialogsChatIconFgActive: #f7efe4;
+dialogsDateFgActive: #f7efe4;
+dialogsTextFgActive: #f7efe4;
+dialogsUnreadBgActive: #f7efe4;
+dialogsUnreadFgActive: #2c4f6e;
+
+historyComposeAreaBg: #efe4d4;
+historyComposeAreaFg: #233340;
+historyComposeAreaFgService: #4a5568;
+historyComposeIconFg: #4a5568;
+historyComposeIconFgOver: #1a2a3a;
+historySendIconFg: #2c4f6e;
+historySendIconFgOver: #4d6a83;
+historyPinnedBg: #efe4d4;
+historyReplyBg: #efe4d4;
+
+msgInBg: #efe4d4;
+msgInBgSelected: #c4c3be;
+msgOutBg: #d7d5d1;
+msgOutBgSelected: #bec2c3;
+msgInServiceFg: #2c4f6e;
+msgOutServiceFg: #11696d;
+msgInDateFg: #606e7d;
+msgOutDateFg: #4a5568;
+msgInReplyBarColor: #2c4f6e;
+msgOutReplyBarColor: #d3a859;
+msgServiceFg: #233340;
+msgServiceBg: #fcf8f2cc;
+historyTextInFg: #233340;
+historyTextOutFg: #233340;
+historyLinkInFg: #2c4f6e;
+historyLinkOutFg: #3b668d;
+historyFileNameInFg: #1a2a3a;
+historyFileNameOutFg: #1a2a3a;
+
+profileVerifiedCheckBg: #2e6945;
+profileVerifiedCheckFg: #f7efe4;
+mainMenuBg: #efe4d4;
+mainMenuCoverBg: #2c4f6e;
+mainMenuCoverFg: #f7efe4;
+topBarBg: #efe4d4;
+titleBg: #efe4d4;
+titleBgActive: #efe4d4;
+titleButtonFg: #4a5568;
+titleButtonFgOver: #1a2a3a;
+titleButtonCloseBgOver: #a33e47;
+titleButtonCloseFgOver: #f7efe4;
+notificationBg: #fcf8f2;
+linkFg: #2c4f6e;

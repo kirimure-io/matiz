@@ -1,0 +1,63 @@
+/**
+ * @name Matiz Entardecer
+ * @description Final de Tarde e Pôr do Sol — Ardósia crepuscular quente — Base crepuscular suave com tinta areia clara para aliviar o cansaço visual no fim da tarde.
+ * @author kirimure.io
+ * @version 1.0.0
+ * @source https://github.com/kirimure/matiz
+ */
+
+/* Gerado por Matiz (matiz-entardecer) — compatível com Vesktop e BetterDiscord */
+:root,
+.theme-dark {
+  /* Superfícies */
+  --background-primary: #202830;
+  --background-secondary: #28323c;
+  --background-secondary-alt: #252f38;
+  --background-tertiary: #2a353f;
+  --background-floating: #313d49;
+  --background-accent: #394856;
+  --background-modifier-hover: rgba(224, 214, 198, 0.06);
+  --background-modifier-active: rgba(224, 214, 198, 0.10);
+  --background-modifier-selected: rgba(114, 162, 204, 0.16);
+  --background-modifier-accent: #3d4a57;
+  --background-mentioned: rgba(211, 168, 89, 0.12);
+  --background-mentioned-hover: rgba(211, 168, 89, 0.18);
+  --background-message-hover: rgba(224, 214, 198, 0.04);
+  --channeltextarea-background: #2d3945;
+  --input-background: #2d3945;
+  --modal-background: #313d49;
+  --modal-footer-background: #28323c;
+
+  /* Texto */
+  --header-primary: #efe7da;
+  --header-secondary: #bcb2a2;
+  --text-normal: #e0d6c6;
+  --text-muted: #bcb2a2;
+  --text-link: #72a2cc;
+  --text-positive: #74b886;
+  --text-warning: #d3a859;
+  --text-danger: #df7c7e;
+
+  /* Interação e canais */
+  --interactive-normal: #bcb2a2;
+  --interactive-hover: #e0d6c6;
+  --interactive-active: #efe7da;
+  --interactive-muted: #8c949d;
+  --channels-default: #bcb2a2;
+  --channel-icon: #8c949d;
+  --focus-primary: #72a2cc;
+
+  /* Marca e destaques Matiz */
+  --brand-experiment: #72a2cc;
+  --brand-500: #72a2cc;
+  --brand-560: #6893b8;
+  --brand-600: #638cb0;
+  --matiz-accent-warm: #d3a859;
+  --matiz-border: #3d4a57;
+
+  /* Barras de rolagem */
+  --scrollbar-thin-thumb: #b88d42;
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-thumb: #b88d42;
+  --scrollbar-auto-track: #28323c;
+}
