@@ -51,6 +51,9 @@ go build -o matiz ./cmd/matiz
 # Ver nascer/pôr do sol de hoje e a variante recomendada
 ./matiz solar --status
 
+# Executar reconciliação solar com log detalhado (ou configurar "log_level" no config.json)
+./matiz solar --dry-run --log-level debug
+
 # Forçar uma variante específica
 ./matiz solar --apply noite
 

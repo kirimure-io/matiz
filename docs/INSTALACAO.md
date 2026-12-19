@@ -265,6 +265,37 @@ Importe `themes/web/tailwind.css` no seu CSS principal após `@import "tailwindc
 
 ---
 
+## Configuração do Daemon Solar e Logs (`config.json`)
+
+O `matiz install` salva suas preferências em `~/.config/matiz/config.json` e ativa um timer periódico (`matiz-solar.timer` no Linux via `systemd --user`).
+
+A cada execução, o `matiz solar` opera em modo de **reconciliação declarativa**: se você editar o `config.json` (por exemplo, adicionando `"plasma6"` ou outra ferramenta) ou atualizar o binário do Matiz, o daemon detecta a mudança e reaplica o tema automaticamente.
+
+### Níveis de log (`log_level`)
+Você pode controlar a verbosidade do serviço em `~/.config/matiz/config.json` com o campo `log_level`:
+- `"info"` *(padrão)*: registra verificações, motivo da reconciliação, ações aplicadas e conclusão.
+- `"debug"`: inclui localidade, horários solares, `config_hash`, variáveis de ambiente gráfico (`DISPLAY`, `WAYLAND_DISPLAY`, `DBUS_SESSION_BUS_ADDRESS`) e `state.json`.
+- `"warn"`: apenas avisos (ex.: falha no `plasma-apply-colorscheme`) e erros.
+- `"error"`: apenas erros críticos.
+
+Exemplo de `config.json`:
+```json
+{
+  "log_level": "debug",
+  "edit_configs": true,
+  "notify_hydration": true,
+  "on_switch": ""
+}
+```
+
+Você também pode sobrescrever pontualmente pela linha de comando e inspecionar os logs do serviço:
+```bash
+matiz solar --dry-run --log-level debug
+journalctl --user -u matiz-solar.service -n 30 --no-pager
+```
+
+---
+
 ## Troca Automática por Horário do Dia (Circadiana)
 
 Um script simples em Bash retorna a variante ideal de acordo com a hora atual:
