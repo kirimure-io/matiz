@@ -1,0 +1,159 @@
+# Guia Completo de Instalação
+
+Substitua `noite` por `alvorada`, `dia` ou `entardecer` em qualquer exemplo abaixo para escolher sua variante.
+
+---
+
+## Terminais
+
+### Ghostty
+Copie os arquivos de `themes/terminals/ghostty/` para `~/.config/ghostty/themes/` e adicione ao `~/.config/ghostty/config`:
+```ini
+theme = matiz-noite
+```
+
+### Kitty
+```ini
+include /caminho/para/matiz/themes/terminals/kitty/matiz-noite.conf
+```
+
+### Alacritty
+```toml
+[general]
+import = ["/caminho/para/matiz/themes/terminals/alacritty/matiz-noite.toml"]
+```
+
+### WezTerm
+Copie os arquivos de `themes/terminals/wezterm/` para `~/.config/wezterm/colors/` e no `wezterm.lua`:
+```lua
+config.color_scheme = "Matiz Noite"
+```
+
+### Foot
+```ini
+include=/caminho/para/matiz/themes/terminals/foot/matiz-noite.ini
+```
+
+### GNOME Terminal
+Os scripts já são executáveis e idempotentes (usam `dconf`):
+```bash
+./themes/terminals/gnome-terminal/matiz-noite.sh
+```
+Depois selecione o perfil **Matiz Noite** nas preferências do GNOME Terminal.
+
+### Konsole
+Copie `themes/terminals/konsole/*.colorscheme` para `~/.local/share/konsole/` e selecione o esquema em **Configurações → Editar Perfil Atual → Aparência**.
+
+---
+
+## Editores
+
+### Neovim
+Adicione `themes/editors/neovim` ao seu `runtimepath` (ou configure pelo seu gerenciador de plugins) e ative:
+```lua
+vim.cmd.colorscheme("matiz-noite")
+-- outras opções: matiz-alvorada, matiz-dia, matiz-entardecer
+```
+
+### VS Code
+Copie ou crie um link simbólico de `themes/editors/vscode/` para `~/.vscode/extensions/matiz-0.1.0/`:
+```bash
+ln -s /caminho/para/matiz/themes/editors/vscode ~/.vscode/extensions/matiz-0.1.0
+```
+Reinicie o VS Code e selecione **Matiz Noite** (ou outra variante) em *Color Theme*.
+
+### Helix
+Copie `themes/editors/helix/*.toml` para `~/.config/helix/themes/` e no `config.toml`:
+```toml
+theme = "matiz_noite"
+```
+
+### Zed
+Copie `themes/editors/zed/matiz.json` para `~/.config/zed/themes/` e selecione uma das 4 variantes no seletor de temas do Zed.
+
+---
+
+## Ferramentas CLI / TUI
+
+### tmux
+```tmux
+source-file /caminho/para/matiz/themes/cli/tmux/matiz-noite.conf
+```
+
+### fzf
+No seu `~/.bashrc` ou `~/.zshrc`:
+```bash
+source /caminho/para/matiz/themes/cli/fzf/matiz-noite.sh
+```
+
+### bat
+Copie os `.tmTheme` de `themes/cli/bat/` para o diretório de temas do `bat` e recompile o cache:
+```bash
+mkdir -p "$(bat --config-dir)/themes"
+cp themes/cli/bat/*.tmTheme "$(bat --config-dir)/themes/"
+bat cache --build
+```
+No `~/.config/bat/config`:
+```text
+--theme="Matiz Noite"
+```
+
+### git-delta
+No `~/.gitconfig`:
+```ini
+[include]
+  path = /caminho/para/matiz/themes/cli/delta/matiz.gitconfig
+[delta]
+  features = matiz-noite
+```
+
+### lazygit
+Copie o conteúdo de `themes/cli/lazygit/matiz-noite.yml` para `~/.config/lazygit/config.yml`.
+
+### Starship
+Inclua o conteúdo de `themes/cli/starship/matiz.toml` no seu `~/.config/starship.toml` e defina:
+```toml
+palette = "matiz_noite"
+# opções: matiz_alvorada, matiz_dia, matiz_entardecer, matiz_noite
+```
+
+---
+
+## Web e Design Tokens
+
+### CSS puro
+```html
+<link rel="stylesheet" href="themes/web/matiz.css" />
+<html data-theme="alvorada"> <!-- alvorada | dia | entardecer | noite -->
+```
+Sem o atributo `data-theme`, a folha usa `dia` no modo claro e `noite` no modo escuro via `prefers-color-scheme`.
+
+### Tailwind CSS v4
+Importe `themes/web/tailwind.css` no seu CSS principal após `@import "tailwindcss";`.
+
+### W3C Design Tokens / Base16 / Base24
+- W3C DTCG JSON: `themes/web/tokens.json`
+- Base16: `themes/base16/matiz-*.yaml`
+- Base24: `themes/base24/matiz-*.yaml`
+
+---
+
+## Troca Automática por Horário do Dia (Circadiana)
+
+Um script simples em Bash retorna a variante ideal de acordo com a hora atual:
+
+```bash
+#!/usr/bin/env bash
+hora=$(date +%H%M)
+if (( 10#$hora >= 530 && 10#$hora < 930 )); then
+  echo "alvorada"
+elif (( 10#$hora >= 930 && 10#$hora < 1630 )); then
+  echo "dia"
+elif (( 10#$hora >= 1630 && 10#$hora < 2000 )); then
+  echo "entardecer"
+else
+  echo "noite"
+fi
+```
+
+Você pode chamá-lo no carregamento do shell (para `fzf`, `tmux` ou `bat`) ou agendá-lo com um `systemd --user` timer / `cron`.
