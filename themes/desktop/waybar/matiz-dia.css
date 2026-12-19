@@ -1,0 +1,58 @@
+/* Matiz Dia — tema para Waybar */
+/* Gerado por Matiz — não edite manualmente. */
+
+@define-color matiz_bg #f5f4f0;
+@define-color matiz_bg_alt #edf3f5;
+@define-color matiz_bg_elevated #ffffff;
+@define-color matiz_bg_hl #dce5e8;
+@define-color matiz_bg_visual #cddae0;
+@define-color matiz_border #cbd7dc;
+@define-color matiz_border_accent #c79e54;
+@define-color matiz_fg #1a2a3a;
+@define-color matiz_fg_muted #4a5568;
+@define-color matiz_fg_subtle #5e6d7d;
+@define-color matiz_fg_bright #121e2a;
+@define-color matiz_accent #2c4f6e;
+@define-color matiz_accent_warm #d3a859;
+@define-color matiz_oceano #2c4f6e;
+@define-color matiz_lagoa #11696d;
+@define-color matiz_coqueiro #2e6945;
+@define-color matiz_farol #825b18;
+@define-color matiz_dende #a34c24;
+@define-color matiz_pitanga #a33e47;
+@define-color matiz_hibisco #913e68;
+@define-color matiz_jacaranda #5d4d91;
+
+window#waybar {
+  background-color: @matiz_bg;
+  color: @matiz_fg;
+  border-bottom: 1px solid @matiz_border;
+}
+
+#workspaces button {
+  padding: 0 8px;
+  color: @matiz_fg_muted;
+  background-color: transparent;
+}
+
+#workspaces button.focused, #workspaces button.active {
+  color: @matiz_fg_bright;
+  background-color: @matiz_bg_hl;
+  border-bottom: 2px solid @matiz_accent_warm;
+}
+
+#workspaces button.urgent {
+  color: @matiz_pitanga;
+}
+
+#clock, #battery, #network, #pulseaudio, #tray {
+  padding: 0 10px;
+  color: @matiz_fg;
+  background-color: @matiz_bg_alt;
+  border-radius: 6px;
+  margin: 3px 2px;
+}
+
+#battery.warning { color: @matiz_farol; }
+#battery.critical { color: @matiz_pitanga; }
+#network.disconnected { color: @matiz_fg_subtle; }

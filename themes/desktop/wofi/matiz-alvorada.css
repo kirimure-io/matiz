@@ -1,0 +1,44 @@
+/* Matiz Alvorada — tema GTK CSS para Wofi */
+/* Gerado por Matiz — não edite manualmente. */
+
+window {
+  margin: 0px;
+  border: 2px solid #c79e54;
+  border-radius: 10px;
+  background-color: #f7efe4;
+  color: #233340;
+}
+
+#input {
+  margin: 10px;
+  padding: 6px 10px;
+  border: 1px solid #d5c6b1;
+  border-radius: 6px;
+  background-color: #efe4d4;
+  color: #1a2a3a;
+}
+
+#inner-box, #outer-box, #scroll {
+  margin: 4px;
+  background-color: transparent;
+}
+
+#text {
+  margin: 4px 8px;
+  color: #233340;
+}
+
+#entry {
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+#entry:selected {
+  background-color: #dfd2bf;
+  border: 1px solid #2c4f6e;
+}
+
+#entry:selected #text {
+  color: #1a2a3a;
+  font-weight: 600;
+}

@@ -1,0 +1,58 @@
+{
+  "displayName": "Matiz Entardecer",
+  "name": "matiz-entardecer",
+  "theme": {
+    "background": {
+      "danger": "#df7c7e",
+      "default": "#202830",
+      "info": "#72a2cc",
+      "notice": "#d3a859",
+      "success": "#74b886",
+      "surprise": "#a395d6",
+      "warning": "#dc8a5b"
+    },
+    "foreground": {
+      "danger": "#202830",
+      "default": "#e0d6c6",
+      "info": "#202830",
+      "notice": "#202830",
+      "success": "#202830",
+      "surprise": "#202830",
+      "warning": "#202830"
+    },
+    "highlight": {
+      "default": "#bcb2a2",
+      "lg": "#bcb2a2",
+      "md": "#8c949d",
+      "sm": "#3d4247",
+      "xl": "#efe7da",
+      "xs": "#33393f",
+      "xxs": "#2a3137"
+    },
+    "styles": {
+      "dialog": {
+        "background": {
+          "default": "#313d49"
+        }
+      },
+      "paneHeader": {
+        "background": {
+          "default": "#28323c"
+        },
+        "foreground": {
+          "default": "#bcb2a2"
+        }
+      },
+      "sidebar": {
+        "background": {
+          "default": "#28323c"
+        }
+      },
+      "transparentOverlay": {
+        "background": {
+          "default": "rgba(40, 50, 60, 0.85)"
+        }
+      }
+    }
+  }
+}

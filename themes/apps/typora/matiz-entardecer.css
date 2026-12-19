@@ -1,0 +1,112 @@
+/* Matiz Entardecer — tema para Typora */
+/* Gerado por Matiz — não edite manualmente. */
+
+:root {
+  --bg-color: #202830;
+  --side-bar-bg-color: #28323c;
+  --text-color: #e0d6c6;
+  --select-text-bg-color: #394856;
+  --select-text-font-color: #efe7da;
+  --md-char-color: #8c949d;
+  --meta-content-color: #bcb2a2;
+  --primary-color: #72a2cc;
+  --primary-btn-border-color: #b88d42;
+  --primary-btn-text-color: #202830;
+  --window-border: 1px solid #3d4a57;
+  --active-file-bg-color: #2d3945;
+  --active-file-text-color: #efe7da;
+  --item-hover-bg-color: #2d3945;
+  --matiz-elevated: #313d49;
+  --matiz-border: #3d4a57;
+  --matiz-accent: #72a2cc;
+  --matiz-accent-warm: #d3a859;
+  --matiz-oceano: #72a2cc;
+  --matiz-lagoa: #56b6b2;
+  --matiz-coqueiro: #74b886;
+  --matiz-farol: #d3a859;
+  --matiz-dende: #dc8a5b;
+  --matiz-pitanga: #df7c7e;
+  --matiz-hibisco: #cf82ab;
+  --matiz-jacaranda: #a395d6;
+  --monospace: ui-monospace, 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.3;
+}
+h1 { color: var(--matiz-oceano); border-bottom: 1px solid var(--matiz-border); padding-bottom: 0.3em; }
+h2 { color: var(--matiz-lagoa); }
+h3 { color: var(--matiz-coqueiro); }
+h4 { color: var(--matiz-farol); }
+h5 { color: var(--matiz-dende); }
+h6 { color: var(--matiz-jacaranda); }
+
+a {
+  color: var(--matiz-oceano);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--matiz-lagoa);
+  text-decoration: underline;
+}
+
+code {
+  font-family: var(--monospace);
+  background-color: #28323c;
+  color: var(--matiz-dende);
+  border: 1px solid var(--matiz-border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+pre {
+  font-family: var(--monospace);
+  background-color: #28323c;
+  color: var(--text-color);
+  border: 1px solid var(--matiz-border);
+  border-radius: 6px;
+  padding: 0.9em 1.1em;
+  overflow-x: auto;
+}
+pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+
+blockquote {
+  border-left: 4px solid var(--matiz-accent-warm);
+  background-color: #28323c;
+  color: #bcb2a2;
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  border-radius: 0 4px 4px 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+th, td {
+  border: 1px solid var(--matiz-border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+th {
+  background-color: #28323c;
+  color: #efe7da;
+  font-weight: 600;
+}
+tr:nth-child(even) {
+  background-color: #242d36;
+}

@@ -1,0 +1,80 @@
+{
+  "description": "Matiz Alvorada — tema Matiz para Chrome/Chromium (Nascer do Sol e Manhã — Areia Suave quente).",
+  "manifest_version": 3,
+  "name": "Matiz Alvorada",
+  "theme": {
+    "colors": {
+      "bookmark_text": [
+        35,
+        51,
+        64
+      ],
+      "button_background": [
+        232,
+        212,
+        184
+      ],
+      "frame": [
+        247,
+        239,
+        228
+      ],
+      "frame_inactive": [
+        243,
+        234,
+        220
+      ],
+      "ntp_background": [
+        247,
+        239,
+        228
+      ],
+      "ntp_link": [
+        44,
+        79,
+        110
+      ],
+      "ntp_text": [
+        35,
+        51,
+        64
+      ],
+      "omnibox_background": [
+        252,
+        248,
+        242
+      ],
+      "omnibox_text": [
+        26,
+        42,
+        58
+      ],
+      "tab_background_text": [
+        74,
+        85,
+        104
+      ],
+      "tab_background_text_inactive": [
+        96,
+        110,
+        125
+      ],
+      "tab_text": [
+        26,
+        42,
+        58
+      ],
+      "toolbar": [
+        239,
+        228,
+        212
+      ],
+      "toolbar_text": [
+        35,
+        51,
+        64
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

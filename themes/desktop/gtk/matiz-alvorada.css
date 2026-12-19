@@ -1,0 +1,41 @@
+/* Matiz Alvorada — variáveis semânticas para GTK 3/4 e Libadwaita */
+/* Gerado por Matiz — não edite manualmente. */
+
+@define-color accent_color #2c4f6e;
+@define-color accent_bg_color #2c4f6e;
+@define-color accent_fg_color #f7efe4;
+
+@define-color destructive_color #a33e47;
+@define-color destructive_bg_color #a33e47;
+@define-color destructive_fg_color #f7efe4;
+
+@define-color success_color #2e6945;
+@define-color success_bg_color #2e6945;
+@define-color success_fg_color #f7efe4;
+
+@define-color warning_color #825b18;
+@define-color warning_bg_color #825b18;
+@define-color warning_fg_color #f7efe4;
+
+@define-color error_color #a33e47;
+@define-color error_bg_color #a33e47;
+@define-color error_fg_color #f7efe4;
+
+@define-color window_bg_color #f7efe4;
+@define-color window_fg_color #233340;
+@define-color view_bg_color #f7efe4;
+@define-color view_fg_color #233340;
+@define-color headerbar_bg_color #efe4d4;
+@define-color headerbar_fg_color #233340;
+@define-color headerbar_border_color #d5c6b1;
+@define-color headerbar_backdrop_color #f7efe4;
+@define-color card_bg_color #fcf8f2;
+@define-color card_fg_color #233340;
+@define-color popover_bg_color #fcf8f2;
+@define-color popover_fg_color #233340;
+@define-color dialog_bg_color #fcf8f2;
+@define-color dialog_fg_color #233340;
+@define-color sidebar_bg_color #efe4d4;
+@define-color sidebar_fg_color #233340;
+@define-color shade_color rgba(213, 198, 177, 0.35);
+@define-color scrollbar_outline_color rgba(213, 198, 177, 0.50);

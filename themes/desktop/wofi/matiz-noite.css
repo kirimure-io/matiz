@@ -1,0 +1,44 @@
+/* Matiz Noite — tema GTK CSS para Wofi */
+/* Gerado por Matiz — não edite manualmente. */
+
+window {
+  margin: 0px;
+  border: 2px solid #b88d42;
+  border-radius: 10px;
+  background-color: #121e2a;
+  color: #d2dde5;
+}
+
+#input {
+  margin: 10px;
+  padding: 6px 10px;
+  border: 1px solid #2d4459;
+  border-radius: 6px;
+  background-color: #1a2a3a;
+  color: #f5f8fa;
+}
+
+#inner-box, #outer-box, #scroll {
+  margin: 4px;
+  background-color: transparent;
+}
+
+#text {
+  margin: 4px 8px;
+  color: #d2dde5;
+}
+
+#entry {
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+#entry:selected {
+  background-color: #263c52;
+  border: 1px solid #6496c2;
+}
+
+#entry:selected #text {
+  color: #f5f8fa;
+  font-weight: 600;
+}

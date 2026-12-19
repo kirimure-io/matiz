@@ -1,0 +1,64 @@
+/* Matiz Alvorada — userChrome.css para Firefox */
+/* Gerado por Matiz — não edite manualmente. */
+
+:root {
+  --matiz-bg: #f7efe4;
+  --matiz-bg-alt: #efe4d4;
+  --matiz-bg-elevated: #fcf8f2;
+  --matiz-bg-hl: #e8d4b8;
+  --matiz-bg-visual: #dfd2bf;
+  --matiz-border: #d5c6b1;
+  --matiz-border-accent: #c79e54;
+  --matiz-fg: #233340;
+  --matiz-fg-muted: #4a5568;
+  --matiz-fg-bright: #1a2a3a;
+  --matiz-accent: #2c4f6e;
+  --matiz-accent-warm: #d3a859;
+  --toolbar-bgcolor: var(--matiz-bg-alt) !important;
+  --toolbar-color: var(--matiz-fg) !important;
+  --lwt-accent-color: var(--matiz-bg) !important;
+  --lwt-text-color: var(--matiz-fg) !important;
+}
+
+/* Barra superior e abas */
+#navigator-toolbox {
+  background-color: var(--matiz-bg) !important;
+  border-bottom: 1px solid var(--matiz-border) !important;
+}
+
+#TabsToolbar {
+  background-color: var(--matiz-bg) !important;
+  color: var(--matiz-fg-muted) !important;
+}
+
+.tabbrowser-tab .tab-background[selected="true"] {
+  background-color: var(--matiz-bg-alt) !important;
+  border-top: 2px solid var(--matiz-accent-warm) !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-label {
+  color: var(--matiz-fg-bright) !important;
+}
+
+/* Barra de navegação e endereço */
+#nav-bar {
+  background-color: var(--matiz-bg-alt) !important;
+  color: var(--matiz-fg) !important;
+}
+
+#urlbar-background {
+  background-color: var(--matiz-bg-elevated) !important;
+  border: 1px solid var(--matiz-border) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+  border-color: var(--matiz-border-accent) !important;
+}
+
+#urlbar-input {
+  color: var(--matiz-fg-bright) !important;
+}
+
+toolbarbutton:hover {
+  background-color: var(--matiz-bg-hl) !important;
+}

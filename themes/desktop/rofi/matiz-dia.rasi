@@ -1,0 +1,81 @@
+/* Matiz Dia — tema para Rofi */
+/* Gerado por Matiz — não edite manualmente. */
+
+* {
+  bg: #f5f4f0;
+  bg-alt: #edf3f5;
+  bg-elevated: #ffffff;
+  bg-hl: #dce5e8;
+  bg-sel: #cddae0;
+  border-col: #cbd7dc;
+  border-accent: #c79e54;
+  fg: #1a2a3a;
+  fg-muted: #4a5568;
+  fg-subtle: #5e6d7d;
+  fg-bright: #121e2a;
+  accent: #2c4f6e;
+  accent-warm: #d3a859;
+  urgent: #a33e47;
+
+  background-color: transparent;
+  text-color: @fg;
+  margin: 0;
+  padding: 0;
+}
+
+window {
+  background-color: @bg;
+  border: 2px solid;
+  border-color: @border-accent;
+  border-radius: 10px;
+  width: 560px;
+  padding: 12px;
+}
+
+mainbox {
+  spacing: 10px;
+}
+
+inputbar {
+  background-color: @bg-alt;
+  border: 1px solid;
+  border-color: @border-col;
+  border-radius: 6px;
+  padding: 8px 12px;
+  spacing: 8px;
+}
+
+prompt {
+  text-color: @accent-warm;
+}
+
+entry {
+  text-color: @fg-bright;
+  placeholder-color: @fg-subtle;
+}
+
+listview {
+  lines: 8;
+  columns: 1;
+  spacing: 4px;
+  scrollbar: false;
+}
+
+element {
+  background-color: transparent;
+  text-color: @fg;
+  border-radius: 6px;
+  padding: 6px 10px;
+  spacing: 8px;
+}
+
+element selected {
+  background-color: @bg-sel;
+  text-color: @fg-bright;
+  border: 1px solid;
+  border-color: @accent;
+}
+
+element urgent {
+  text-color: @urgent;
+}

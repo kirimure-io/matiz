@@ -1,0 +1,58 @@
+{
+  "displayName": "Matiz Alvorada",
+  "name": "matiz-alvorada",
+  "theme": {
+    "background": {
+      "danger": "#a33e47",
+      "default": "#f7efe4",
+      "info": "#2c4f6e",
+      "notice": "#825b18",
+      "success": "#2e6945",
+      "surprise": "#5d4d91",
+      "warning": "#a34c24"
+    },
+    "foreground": {
+      "danger": "#f7efe4",
+      "default": "#233340",
+      "info": "#f7efe4",
+      "notice": "#f7efe4",
+      "success": "#f7efe4",
+      "surprise": "#f7efe4",
+      "warning": "#f7efe4"
+    },
+    "highlight": {
+      "default": "#4a5568",
+      "lg": "#4a5568",
+      "md": "#606e7d",
+      "sm": "#d7d3cb",
+      "xl": "#1a2a3a",
+      "xs": "#e2dcd4",
+      "xxs": "#ece6dc"
+    },
+    "styles": {
+      "dialog": {
+        "background": {
+          "default": "#fcf8f2"
+        }
+      },
+      "paneHeader": {
+        "background": {
+          "default": "#efe4d4"
+        },
+        "foreground": {
+          "default": "#4a5568"
+        }
+      },
+      "sidebar": {
+        "background": {
+          "default": "#efe4d4"
+        }
+      },
+      "transparentOverlay": {
+        "background": {
+          "default": "rgba(239, 228, 212, 0.85)"
+        }
+      }
+    }
+  }
+}

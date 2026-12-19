@@ -1,0 +1,80 @@
+{
+  "description": "Matiz Noite — tema Matiz para Chrome/Chromium (Noite — Oceano profundo Noite Profunda).",
+  "manifest_version": 3,
+  "name": "Matiz Noite",
+  "theme": {
+    "colors": {
+      "bookmark_text": [
+        210,
+        221,
+        229
+      ],
+      "button_background": [
+        28,
+        45,
+        62
+      ],
+      "frame": [
+        18,
+        30,
+        42
+      ],
+      "frame_inactive": [
+        22,
+        36,
+        50
+      ],
+      "ntp_background": [
+        18,
+        30,
+        42
+      ],
+      "ntp_link": [
+        100,
+        150,
+        194
+      ],
+      "ntp_text": [
+        210,
+        221,
+        229
+      ],
+      "omnibox_background": [
+        34,
+        52,
+        70
+      ],
+      "omnibox_text": [
+        245,
+        248,
+        250
+      ],
+      "tab_background_text": [
+        168,
+        186,
+        200
+      ],
+      "tab_background_text_inactive": [
+        126,
+        149,
+        168
+      ],
+      "tab_text": [
+        245,
+        248,
+        250
+      ],
+      "toolbar": [
+        26,
+        42,
+        58
+      ],
+      "toolbar_text": [
+        210,
+        221,
+        229
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

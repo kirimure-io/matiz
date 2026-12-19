@@ -1,0 +1,57 @@
+/* Matiz Noite — snippet de tema para Obsidian */
+/* Gerado por Matiz — não edite manualmente. */
+
+.theme-dark {
+  /* Superfícies — Matiz Noite (Noite — Oceano profundo Noite Profunda) */
+  --background-primary: #121e2a;
+  --background-primary-alt: #1a2a3a;
+  --background-secondary: #1a2a3a;
+  --background-secondary-alt: #223446;
+  --background-modifier-border: #2d4459;
+  --background-modifier-border-focus: #b88d42;
+  --background-modifier-hover: #1c2d3e;
+  --background-modifier-active-hover: #263c52;
+  --background-modifier-error: #df7c7e;
+  --background-modifier-success: #74b886;
+
+  /* Texto e seleção */
+  --text-normal: #d2dde5;
+  --text-muted: #a8bac8;
+  --text-faint: #7e95a8;
+  --text-accent: #6496c2;
+  --text-accent-hover: #7eb0da;
+  --text-on-accent: #121e2a;
+  --text-error: #df7c7e;
+  --text-selection: #263c52;
+  --text-highlight-bg: rgba(211, 168, 89, 0.28);
+
+  /* Interação e links */
+  --interactive-normal: #223446;
+  --interactive-hover: #1c2d3e;
+  --interactive-accent: #6496c2;
+  --interactive-accent-hover: #7eb0da;
+  --link-color: #6496c2;
+  --link-color-hover: #56b6b2;
+  --link-external-color: #56b6b2;
+
+  /* Cabeçalhos, código e citações */
+  --h1-color: #6496c2;
+  --h2-color: #56b6b2;
+  --h3-color: #74b886;
+  --h4-color: #d3a859;
+  --h5-color: #dc8a5b;
+  --h6-color: #a395d6;
+  --code-background: #1a2a3a;
+  --code-normal: #d2dde5;
+  --blockquote-border-color: #d3a859;
+
+  /* Paleta estendida do Matiz */
+  --color-red: #df7c7e;
+  --color-orange: #dc8a5b;
+  --color-yellow: #d3a859;
+  --color-green: #74b886;
+  --color-cyan: #56b6b2;
+  --color-blue: #6496c2;
+  --color-purple: #a395d6;
+  --color-pink: #cf82ab;
+}

@@ -1,0 +1,58 @@
+{
+  "displayName": "Matiz Noite",
+  "name": "matiz-noite",
+  "theme": {
+    "background": {
+      "danger": "#df7c7e",
+      "default": "#121e2a",
+      "info": "#6496c2",
+      "notice": "#d3a859",
+      "success": "#74b886",
+      "surprise": "#a395d6",
+      "warning": "#dc8a5b"
+    },
+    "foreground": {
+      "danger": "#121e2a",
+      "default": "#d2dde5",
+      "info": "#121e2a",
+      "notice": "#121e2a",
+      "success": "#121e2a",
+      "surprise": "#121e2a",
+      "warning": "#121e2a"
+    },
+    "highlight": {
+      "default": "#a8bac8",
+      "lg": "#a8bac8",
+      "md": "#7e95a8",
+      "sm": "#2f3b46",
+      "xl": "#f5f8fa",
+      "xs": "#25313d",
+      "xxs": "#1c2833"
+    },
+    "styles": {
+      "dialog": {
+        "background": {
+          "default": "#223446"
+        }
+      },
+      "paneHeader": {
+        "background": {
+          "default": "#1a2a3a"
+        },
+        "foreground": {
+          "default": "#a8bac8"
+        }
+      },
+      "sidebar": {
+        "background": {
+          "default": "#1a2a3a"
+        }
+      },
+      "transparentOverlay": {
+        "background": {
+          "default": "rgba(26, 42, 58, 0.85)"
+        }
+      }
+    }
+  }
+}

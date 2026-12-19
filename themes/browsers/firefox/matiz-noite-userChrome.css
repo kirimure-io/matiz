@@ -1,0 +1,64 @@
+/* Matiz Noite — userChrome.css para Firefox */
+/* Gerado por Matiz — não edite manualmente. */
+
+:root {
+  --matiz-bg: #121e2a;
+  --matiz-bg-alt: #1a2a3a;
+  --matiz-bg-elevated: #223446;
+  --matiz-bg-hl: #1c2d3e;
+  --matiz-bg-visual: #263c52;
+  --matiz-border: #2d4459;
+  --matiz-border-accent: #b88d42;
+  --matiz-fg: #d2dde5;
+  --matiz-fg-muted: #a8bac8;
+  --matiz-fg-bright: #f5f8fa;
+  --matiz-accent: #6496c2;
+  --matiz-accent-warm: #d3a859;
+  --toolbar-bgcolor: var(--matiz-bg-alt) !important;
+  --toolbar-color: var(--matiz-fg) !important;
+  --lwt-accent-color: var(--matiz-bg) !important;
+  --lwt-text-color: var(--matiz-fg) !important;
+}
+
+/* Barra superior e abas */
+#navigator-toolbox {
+  background-color: var(--matiz-bg) !important;
+  border-bottom: 1px solid var(--matiz-border) !important;
+}
+
+#TabsToolbar {
+  background-color: var(--matiz-bg) !important;
+  color: var(--matiz-fg-muted) !important;
+}
+
+.tabbrowser-tab .tab-background[selected="true"] {
+  background-color: var(--matiz-bg-alt) !important;
+  border-top: 2px solid var(--matiz-accent-warm) !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-label {
+  color: var(--matiz-fg-bright) !important;
+}
+
+/* Barra de navegação e endereço */
+#nav-bar {
+  background-color: var(--matiz-bg-alt) !important;
+  color: var(--matiz-fg) !important;
+}
+
+#urlbar-background {
+  background-color: var(--matiz-bg-elevated) !important;
+  border: 1px solid var(--matiz-border) !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+  border-color: var(--matiz-border-accent) !important;
+}
+
+#urlbar-input {
+  color: var(--matiz-fg-bright) !important;
+}
+
+toolbarbutton:hover {
+  background-color: var(--matiz-bg-hl) !important;
+}

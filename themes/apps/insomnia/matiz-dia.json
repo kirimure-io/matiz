@@ -1,0 +1,58 @@
+{
+  "displayName": "Matiz Dia",
+  "name": "matiz-dia",
+  "theme": {
+    "background": {
+      "danger": "#a33e47",
+      "default": "#f5f4f0",
+      "info": "#2c4f6e",
+      "notice": "#825b18",
+      "success": "#2e6945",
+      "surprise": "#5d4d91",
+      "warning": "#a34c24"
+    },
+    "foreground": {
+      "danger": "#f5f4f0",
+      "default": "#1a2a3a",
+      "info": "#f5f4f0",
+      "notice": "#f5f4f0",
+      "success": "#f5f4f0",
+      "surprise": "#f5f4f0",
+      "warning": "#f5f4f0"
+    },
+    "highlight": {
+      "default": "#4a5568",
+      "lg": "#4a5568",
+      "md": "#5e6d7d",
+      "sm": "#d4d6d5",
+      "xl": "#121e2a",
+      "xs": "#dfe0de",
+      "xxs": "#eaeae7"
+    },
+    "styles": {
+      "dialog": {
+        "background": {
+          "default": "#ffffff"
+        }
+      },
+      "paneHeader": {
+        "background": {
+          "default": "#edf3f5"
+        },
+        "foreground": {
+          "default": "#4a5568"
+        }
+      },
+      "sidebar": {
+        "background": {
+          "default": "#edf3f5"
+        }
+      },
+      "transparentOverlay": {
+        "background": {
+          "default": "rgba(237, 243, 245, 0.85)"
+        }
+      }
+    }
+  }
+}

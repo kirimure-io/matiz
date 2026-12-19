@@ -1,0 +1,112 @@
+/* Matiz — snippet combinado automático (claro: Dia / escuro: Noite) para Obsidian */
+/* Gerado por Matiz — não edite manualmente. */
+
+.theme-light {
+  /* Superfícies — Matiz Dia (Luz Plena do Dia — Crista da Onda nítida) */
+  --background-primary: #f5f4f0;
+  --background-primary-alt: #edf3f5;
+  --background-secondary: #edf3f5;
+  --background-secondary-alt: #ffffff;
+  --background-modifier-border: #cbd7dc;
+  --background-modifier-border-focus: #c79e54;
+  --background-modifier-hover: #dce5e8;
+  --background-modifier-active-hover: #cddae0;
+  --background-modifier-error: #a33e47;
+  --background-modifier-success: #2e6945;
+
+  /* Texto e seleção */
+  --text-normal: #1a2a3a;
+  --text-muted: #4a5568;
+  --text-faint: #5e6d7d;
+  --text-accent: #2c4f6e;
+  --text-accent-hover: #3b668d;
+  --text-on-accent: #f5f4f0;
+  --text-error: #a33e47;
+  --text-selection: #cddae0;
+  --text-highlight-bg: rgba(211, 168, 89, 0.28);
+
+  /* Interação e links */
+  --interactive-normal: #ffffff;
+  --interactive-hover: #dce5e8;
+  --interactive-accent: #2c4f6e;
+  --interactive-accent-hover: #3b668d;
+  --link-color: #2c4f6e;
+  --link-color-hover: #11696d;
+  --link-external-color: #11696d;
+
+  /* Cabeçalhos, código e citações */
+  --h1-color: #2c4f6e;
+  --h2-color: #11696d;
+  --h3-color: #2e6945;
+  --h4-color: #825b18;
+  --h5-color: #a34c24;
+  --h6-color: #5d4d91;
+  --code-background: #edf3f5;
+  --code-normal: #1a2a3a;
+  --blockquote-border-color: #d3a859;
+
+  /* Paleta estendida do Matiz */
+  --color-red: #a33e47;
+  --color-orange: #a34c24;
+  --color-yellow: #825b18;
+  --color-green: #2e6945;
+  --color-cyan: #11696d;
+  --color-blue: #2c4f6e;
+  --color-purple: #5d4d91;
+  --color-pink: #913e68;
+}
+
+.theme-dark {
+  /* Superfícies — Matiz Noite (Noite — Oceano profundo Noite Profunda) */
+  --background-primary: #121e2a;
+  --background-primary-alt: #1a2a3a;
+  --background-secondary: #1a2a3a;
+  --background-secondary-alt: #223446;
+  --background-modifier-border: #2d4459;
+  --background-modifier-border-focus: #b88d42;
+  --background-modifier-hover: #1c2d3e;
+  --background-modifier-active-hover: #263c52;
+  --background-modifier-error: #df7c7e;
+  --background-modifier-success: #74b886;
+
+  /* Texto e seleção */
+  --text-normal: #d2dde5;
+  --text-muted: #a8bac8;
+  --text-faint: #7e95a8;
+  --text-accent: #6496c2;
+  --text-accent-hover: #7eb0da;
+  --text-on-accent: #121e2a;
+  --text-error: #df7c7e;
+  --text-selection: #263c52;
+  --text-highlight-bg: rgba(211, 168, 89, 0.28);
+
+  /* Interação e links */
+  --interactive-normal: #223446;
+  --interactive-hover: #1c2d3e;
+  --interactive-accent: #6496c2;
+  --interactive-accent-hover: #7eb0da;
+  --link-color: #6496c2;
+  --link-color-hover: #56b6b2;
+  --link-external-color: #56b6b2;
+
+  /* Cabeçalhos, código e citações */
+  --h1-color: #6496c2;
+  --h2-color: #56b6b2;
+  --h3-color: #74b886;
+  --h4-color: #d3a859;
+  --h5-color: #dc8a5b;
+  --h6-color: #a395d6;
+  --code-background: #1a2a3a;
+  --code-normal: #d2dde5;
+  --blockquote-border-color: #d3a859;
+
+  /* Paleta estendida do Matiz */
+  --color-red: #df7c7e;
+  --color-orange: #dc8a5b;
+  --color-yellow: #d3a859;
+  --color-green: #74b886;
+  --color-cyan: #56b6b2;
+  --color-blue: #6496c2;
+  --color-purple: #a395d6;
+  --color-pink: #cf82ab;
+}

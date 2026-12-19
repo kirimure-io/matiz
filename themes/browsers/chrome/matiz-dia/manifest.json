@@ -1,0 +1,80 @@
+{
+  "description": "Matiz Dia — tema Matiz para Chrome/Chromium (Luz Plena do Dia — Crista da Onda nítida).",
+  "manifest_version": 3,
+  "name": "Matiz Dia",
+  "theme": {
+    "colors": {
+      "bookmark_text": [
+        26,
+        42,
+        58
+      ],
+      "button_background": [
+        220,
+        229,
+        232
+      ],
+      "frame": [
+        245,
+        244,
+        240
+      ],
+      "frame_inactive": [
+        241,
+        244,
+        243
+      ],
+      "ntp_background": [
+        245,
+        244,
+        240
+      ],
+      "ntp_link": [
+        44,
+        79,
+        110
+      ],
+      "ntp_text": [
+        26,
+        42,
+        58
+      ],
+      "omnibox_background": [
+        255,
+        255,
+        255
+      ],
+      "omnibox_text": [
+        18,
+        30,
+        42
+      ],
+      "tab_background_text": [
+        74,
+        85,
+        104
+      ],
+      "tab_background_text_inactive": [
+        94,
+        109,
+        125
+      ],
+      "tab_text": [
+        18,
+        30,
+        42
+      ],
+      "toolbar": [
+        237,
+        243,
+        245
+      ],
+      "toolbar_text": [
+        26,
+        42,
+        58
+      ]
+    }
+  },
+  "version": "0.1.0"
+}

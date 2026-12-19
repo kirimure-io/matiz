@@ -1,0 +1,80 @@
+{
+  "description": "Matiz Entardecer — tema Matiz para Chrome/Chromium (Final de Tarde e Pôr do Sol — Ardósia crepuscular quente).",
+  "manifest_version": 3,
+  "name": "Matiz Entardecer",
+  "theme": {
+    "colors": {
+      "bookmark_text": [
+        224,
+        214,
+        198
+      ],
+      "button_background": [
+        45,
+        57,
+        69
+      ],
+      "frame": [
+        32,
+        40,
+        48
+      ],
+      "frame_inactive": [
+        36,
+        45,
+        54
+      ],
+      "ntp_background": [
+        32,
+        40,
+        48
+      ],
+      "ntp_link": [
+        114,
+        162,
+        204
+      ],
+      "ntp_text": [
+        224,
+        214,
+        198
+      ],
+      "omnibox_background": [
+        49,
+        61,
+        73
+      ],
+      "omnibox_text": [
+        239,
+        231,
+        218
+      ],
+      "tab_background_text": [
+        188,
+        178,
+        162
+      ],
+      "tab_background_text_inactive": [
+        140,
+        148,
+        157
+      ],
+      "tab_text": [
+        239,
+        231,
+        218
+      ],
+      "toolbar": [
+        40,
+        50,
+        60
+      ],
+      "toolbar_text": [
+        224,
+        214,
+        198
+      ]
+    }
+  },
+  "version": "0.1.0"
+}
