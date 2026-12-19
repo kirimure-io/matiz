@@ -84,7 +84,7 @@ go test -v ./...
 - [Acessibilidade e Auditoria](docs/ACESSIBILIDADE.md) — critérios WCAG 2.1, limites OLED e tabela de contrastes
 - [Guia Completo de Instalação](docs/INSTALACAO.md) — instalador TUI, ajuste solar e instalação manual
 - [Como Adicionar uma Nova Ferramenta](docs/ADICIONAR-FERRAMENTA.md) — guia rápido para novos geradores
-- [Contribuindo](CONTRIBUTING.md) · [Histórico de Alterações](CHANGELOG.md)
+- [Contribuindo](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md) · [Histórico de Alterações](CHANGELOG.md)
 
 ## Licença
 
