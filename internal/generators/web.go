@@ -197,6 +197,36 @@ func showcaseDataJSON(p *palette.Palette) (string, error) {
 	return string(b), nil
 }
 
+const farolSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Matiz — Farol da Barra">
+  <title>Matiz — Farol da Barra</title>
+  <rect width="128" height="128" rx="28" fill="#121e2a"/>
+  <circle cx="64" cy="40" r="24" fill="#d3a859" opacity="0.18"/>
+  <circle cx="64" cy="40" r="14" fill="#d3a859" opacity="0.28"/>
+  <polygon points="56,36 14,24 14,44 56,42" fill="#d3a859" opacity="0.28"/>
+  <polygon points="72,36 114,24 114,44 72,42" fill="#d3a859" opacity="0.28"/>
+  <path d="M55 31 Q64 21 73 31 Z" fill="#2c4f6e"/>
+  <rect x="57" y="31" width="14" height="11" rx="2" fill="#d3a859"/>
+  <rect x="54" y="42" width="20" height="4" rx="2" fill="#1a2a3a"/>
+  <polygon points="56,46 72,46 78,94 50,94" fill="#f7efe4"/>
+  <polygon points="54.2,58 73.8,58 75.3,70 52.7,70" fill="#1a2a3a"/>
+  <polygon points="51.2,82 76.8,82 78,94 50,94" fill="#1a2a3a"/>
+  <path d="M26 96 Q48 86 64 88 Q82 86 102 96 Z" fill="#223446"/>
+  <path d="M12 96 Q38 88 64 96 T116 96 L116 116 L12 116 Z" fill="#2c4f6e"/>
+  <path d="M12 104 Q38 97 64 104 T116 104 L116 116 L12 116 Z" fill="#56b6b2" opacity="0.85"/>
+  <path d="M12 112 Q40 107 64 112 T116 112 L116 116 L12 116 Z" fill="#f7efe4" opacity="0.92"/>
+</svg>`
+
+const supportedAppsJSON = `[
+  {"cat":"Terminais","apps":["Ghostty","Kitty","Alacritty","WezTerm","Foot","GNOME Terminal","Konsole","Windows Terminal","iTerm2","Terminal.app (macOS)","Termux","Terminator"]},
+  {"cat":"Shells","apps":["Fish","Zsh (zsh-syntax-highlighting)","Oh My Posh"]},
+  {"cat":"Editores e IDEs","apps":["Neovim","Vim clássico","VS Code","Helix","Zed","JetBrains IDEs","Sublime Text","Emacs","Notepad++","Xcode","Kate / KDE","Geany"]},
+  {"cat":"CLI / TUI","apps":["tmux","fzf","bat","git-delta","lazygit","Starship","btop","glow","Antigravity CLI (agy)","Zellij","Yazi"]},
+  {"cat":"Apps e Comunicação","apps":["Obsidian","Typora","Insomnia","DBeaver","Discord (Vesktop / BetterDiscord)","Slack","Telegram Desktop"]},
+  {"cat":"Desktop Linux","apps":["Rofi","Fuzzel","Wofi","Waybar","Polybar","i3","Sway","Hyprland","Dunst","Mako","GTK 3/4"]},
+  {"cat":"Navegadores","apps":["Firefox","Google Chrome (MV3)"]},
+  {"cat":"Web e Padrões","apps":["CSS Custom Properties","Tailwind CSS v4","W3C DTCG JSON","Base16","Base24"]}
+]`
+
 func htmlShowcase(p *palette.Palette) (string, error) {
 	cssVars := css(p)
 	dataJSON, err := showcaseDataJSON(p)
@@ -209,6 +239,7 @@ func htmlShowcase(p *palette.Palette) (string, error) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Matiz — Esquema de Cores Costeiro Circadiano</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
 %s
 
@@ -230,6 +261,56 @@ func htmlShowcase(p *palette.Palette) (string, error) {
       gap: 1.25rem;
       padding-bottom: 1.5rem;
       border-bottom: 1px solid var(--ps-border);
+    }
+    .brand-row { display: flex; align-items: center; gap: 0.85rem; }
+    .brand-icon { width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0; border: 1px solid var(--ps-border); }
+    .apps-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 2.5rem 0 1rem;
+    }
+    .apps-header h2 { margin: 0; }
+    .apps-search {
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      color: var(--ps-fg);
+      font-size: 0.84rem;
+      min-width: 220px;
+      outline: none;
+    }
+    .apps-search:focus { border-color: var(--ps-accent-warm); }
+    .apps-search::placeholder { color: var(--ps-fg-subtle); }
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+    .app-card {
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 12px;
+      padding: 0.95rem 1.05rem;
+    }
+    .app-card h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ps-accent-warm);
+      margin-bottom: 0.6rem;
+    }
+    .app-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .app-tag {
+      font-size: 0.78rem;
+      color: var(--ps-fg);
+      background: var(--ps-bg-hl);
+      border: 1px solid var(--ps-border);
+      border-radius: 999px;
+      padding: 0.18rem 0.6rem;
     }
     h1 { font-size: 1.9rem; font-weight: 650; letter-spacing: -0.02em; }
     h1 span { color: var(--ps-accent-warm); }
@@ -391,9 +472,12 @@ func htmlShowcase(p *palette.Palette) (string, error) {
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <h1>Matiz<span>.</span></h1>
-        <p class="lead">Do nascer do sol na areia ao oceano profundo da noite: uma paleta tropical baiana, pensada para cuidar dos nossos olhos.</p>
+      <div class="brand-row">
+        <img class="brand-icon" src="favicon.svg" alt="Ícone Matiz — Farol da Barra" />
+        <div>
+          <h1>Matiz<span>.</span></h1>
+          <p class="lead">Do nascer do sol na areia ao oceano profundo da noite: uma paleta tropical baiana, pensada para cuidar dos nossos olhos.</p>
+        </div>
       </div>
     </header>
 
@@ -443,11 +527,18 @@ func htmlShowcase(p *palette.Palette) (string, error) {
         <div class="ansi-row" id="ansiBright"></div>
       </div>
     </div>
+
+    <div class="apps-header">
+      <h2 id="appsTitle">Apps e Ferramentas Suportadas</h2>
+      <input id="appsSearch" class="apps-search" type="search" placeholder="Filtrar app (ex.: neovim, kitty, zed)..." aria-label="Filtrar apps suportadas" />
+    </div>
+    <div class="apps-grid" id="appsGrid"></div>
   </div>
   <div id="toast">Copiado!</div>
 
   <script>
     const DATA = %s;
+    const APPS = %s;
     const toast = document.getElementById("toast");
     let toastTimer;
     function copyHex(hx) {
@@ -502,10 +593,27 @@ func htmlShowcase(p *palette.Palette) (string, error) {
     document.querySelectorAll(".switcher button").forEach(btn => {
       btn.addEventListener("click", () => render(btn.dataset.v));
     });
+
+    function renderApps(filter = "") {
+      const q = filter.trim().toLowerCase();
+      let total = 0;
+      const cards = APPS.map(group => {
+        const list = q ? group.apps.filter(a => a.toLowerCase().includes(q) || group.cat.toLowerCase().includes(q)) : group.apps;
+        if (!list.length) return "";
+        total += list.length;
+        return '<div class="app-card"><h3>' + group.cat + ' (' + list.length + ')</h3><div class="app-tags">' +
+          list.map(a => '<span class="app-tag">' + a + '</span>').join("") +
+          '</div></div>';
+      }).filter(Boolean).join("");
+      document.getElementById("appsGrid").innerHTML = cards || ` + "`<p class=\"lead\">Nenhuma app encontrada para \"${filter}\".</p>`" + `;
+      document.getElementById("appsTitle").textContent = ` + "`Apps e Ferramentas Suportadas (${total})`" + `;
+    }
+    document.getElementById("appsSearch").addEventListener("input", e => renderApps(e.target.value));
+    renderApps();
     render("noite");
   </script>
 </body>
-</html>`, cssVars, dataJSON), nil
+</html>`, cssVars, dataJSON, supportedAppsJSON), nil
 }
 
 func htmlScience(p *palette.Palette) (string, error) {
@@ -528,6 +636,7 @@ func htmlScience(p *palette.Palette) (string, error) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Matiz — Fundamentos Técnicos e Ciência das Cores</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
 %s
 
@@ -545,6 +654,8 @@ func htmlScience(p *palette.Palette) (string, error) {
       padding-bottom: 1.5rem;
       border-bottom: 1px solid var(--ps-border);
     }
+    .brand-row { display: flex; align-items: center; gap: 0.85rem; }
+    .brand-icon { width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0; border: 1px solid var(--ps-border); }
     h1 { font-size: 1.9rem; font-weight: 650; letter-spacing: -0.02em; }
     h1 span { color: var(--ps-accent-warm); }
     .lead { color: var(--ps-fg-muted); font-size: 0.98rem; margin-top: 0.35rem; max-width: 72ch; }
@@ -710,9 +821,12 @@ func htmlScience(p *palette.Palette) (string, error) {
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <h1>Matiz<span>.</span> — Fundamentos Técnicos</h1>
-        <p class="lead">Por que cada cor existe: curva circadiana, ergonomia para monitores OLED, harmonia perceptual em OKLCH e verificação WCAG 2.1.</p>
+      <div class="brand-row">
+        <img class="brand-icon" src="favicon.svg" alt="Ícone Matiz — Farol da Barra" />
+        <div>
+          <h1>Matiz<span>.</span> — Fundamentos Técnicos</h1>
+          <p class="lead">Por que cada cor existe: curva circadiana, ergonomia para monitores OLED, harmonia perceptual em OKLCH e verificação WCAG 2.1.</p>
+        </div>
       </div>
     </header>
 
@@ -863,6 +977,7 @@ func generateWeb(p *palette.Palette) ([]GeneratedFile, error) {
 		)
 	}
 	files = append(files,
+		makeFile("docs/favicon.svg", farolSVG, false),
 		makeFile("docs/index.html", indexHTML, false),
 		makeFile("docs/ciencia.html", scienceHTML, false),
 	)

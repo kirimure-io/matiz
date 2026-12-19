@@ -67,7 +67,7 @@ Comandos:
   solar     Ajusta as cores conforme o nascer/pôr do sol (100% offline)
             Opções: --status, --apply <variante>, --no-notify, --dry-run
   audit     Executa as 52 verificações de WCAG 2.1, OKLCH e ergonomia OLED
-  build     Gera os 241 arquivos em themes/ e docs/ (index.html e ciencia.html)
+  build     Gera os 242 arquivos em themes/ e docs/ (index.html, ciencia.html e favicon.svg)
             Opções: --out <diretório> (padrão: .)
   export    Exporta um formato/variante específico para stdout
             Opções: --format <ferramenta> --variant <alvorada|dia|entardecer|noite>

@@ -21,8 +21,8 @@ func TestBuildAllOutputsAndSyntax(t *testing.T) {
 	if err != nil {
 		t.Fatalf("BuildAll() erro: %v", err)
 	}
-	if len(written) != 241 {
-		t.Fatalf("esperado 241 arquivos, obtido %d", len(written))
+	if len(written) != 242 {
+		t.Fatalf("esperado 242 arquivos, obtido %d", len(written))
 	}
 
 	for _, full := range written {
