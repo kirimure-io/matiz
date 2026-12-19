@@ -8,7 +8,7 @@
     "IconBorder": "#121e2a",
     "IndentationLine": "#2d4459",
     "LineNumbers": "#7e95a8",
-    "MarkBookmark": "#6496c2",
+    "MarkBookmark": "#76a6cf",
     "MarkBreakpointActive": "#df7c7e",
     "MarkError": "#df7c7e",
     "MarkWarning": "#d3a859",
@@ -38,13 +38,13 @@
     },
     "Annotation": {
       "italic": true,
-      "text-color": "#cf82ab"
+      "text-color": "#d083be"
     },
     "Attribute": {
       "text-color": "#d3a859"
     },
     "BaseN": {
-      "text-color": "#dc8a5b"
+      "text-color": "#e28b54"
     },
     "BuiltIn": {
       "text-color": "#56b6b2"
@@ -58,11 +58,11 @@
     },
     "CommentVar": {
       "italic": true,
-      "text-color": "#df7c7e"
+      "text-color": "#e57c84"
     },
     "Constant": {
       "bold": true,
-      "text-color": "#dc8a5b"
+      "text-color": "#e28b54"
     },
     "ControlFlow": {
       "bold": true,
@@ -72,7 +72,7 @@
       "text-color": "#d3a859"
     },
     "DecVal": {
-      "text-color": "#dc8a5b"
+      "text-color": "#e28b54"
     },
     "Documentation": {
       "italic": true,
@@ -83,13 +83,13 @@
       "text-color": "#df7c7e"
     },
     "Extension": {
-      "text-color": "#6496c2"
+      "text-color": "#76a6cf"
     },
     "Float": {
-      "text-color": "#dc8a5b"
+      "text-color": "#e28b54"
     },
     "Function": {
-      "text-color": "#6496c2"
+      "text-color": "#76a6cf"
     },
     "Import": {
       "text-color": "#a395d6"
@@ -113,7 +113,7 @@
       "text-color": "#a8bac8"
     },
     "Preprocessor": {
-      "text-color": "#cf82ab"
+      "text-color": "#d083be"
     },
     "RegionMarker": {
       "bold": true,
@@ -129,7 +129,7 @@
       "text-color": "#74b886"
     },
     "Variable": {
-      "text-color": "#df7c7e"
+      "text-color": "#e57c84"
     },
     "VerbatimString": {
       "text-color": "#74b886"

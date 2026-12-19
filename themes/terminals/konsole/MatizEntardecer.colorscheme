@@ -4,10 +4,10 @@ Opacity=1
 Wallpaper=
 
 [Background]
-Color=32,40,48
+Color=30,38,46
 
 [BackgroundIntense]
-Color=40,50,60
+Color=37,47,57
 
 [Foreground]
 Color=224,214,198

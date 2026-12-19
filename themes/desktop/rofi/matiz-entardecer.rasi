@@ -2,11 +2,11 @@
 /* Gerado por Matiz — não edite manualmente. */
 
 * {
-  bg: #202830;
-  bg-alt: #28323c;
-  bg-elevated: #313d49;
-  bg-hl: #2d3945;
-  bg-sel: #394856;
+  bg: #1e262e;
+  bg-alt: #252f39;
+  bg-elevated: #2c3743;
+  bg-hl: #28333e;
+  bg-sel: #323f4d;
   border-col: #3d4a57;
   border-accent: #b88d42;
   fg: #e0d6c6;

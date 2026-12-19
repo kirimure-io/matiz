@@ -2,26 +2,26 @@
 # Horário: 05:30–09:30 | Tema de sintaxe para Fish shell
 fish_color_normal 233340
 fish_color_command 2c4f6e
-fish_color_keyword 913e68
+fish_color_keyword 8c3e75
 fish_color_quote 2e6945
 fish_color_redirection 11696d
-fish_color_end 825b18
+fish_color_end 7f5d14
 fish_color_error a33e47
 fish_color_param 233340
 fish_color_option 11696d
 fish_color_comment 606e7d
 fish_color_selection --background=dfd2bf
 fish_color_operator 11696d
-fish_color_escape a34c24
+fish_color_escape 9f501a
 fish_color_autosuggestion 606e7d
-fish_color_cancel a33e47 --reverse
+fish_color_cancel a63d49 --reverse
 fish_color_search_match --background=e8d4b8
 fish_color_valid_path --underline
 fish_color_cwd 2c4f6e
-fish_color_cwd_root a33e47
+fish_color_cwd_root a63d49
 fish_color_user 2e6945
-fish_color_host 825b18
-fish_color_host_remote a34c24
+fish_color_host 7f5d14
+fish_color_host_remote 9f501a
 fish_color_status a33e47
 fish_pager_color_progress 4a5568 --background=efe4d4
 fish_pager_color_prefix 11696d --bold --underline

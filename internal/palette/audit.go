@@ -2,6 +2,8 @@ package palette
 
 import (
 	"fmt"
+	"math"
+	"sort"
 	"strings"
 
 	"github.com/kirimure/matiz/internal/color"
@@ -14,6 +16,9 @@ const (
 	FGSubtleCRMin    = 4.0
 	AccentCRBGMin    = 4.5
 	AccentCRAltMin   = 4.2
+	AccentCRElevMin  = 4.0
+	AccentCRVisMin   = 3.6
+	AccentMinHueGap  = 28.0
 	AccentMaxChroma  = 0.14
 	AccentMaxLSpread = 0.11
 )
@@ -64,25 +69,47 @@ func AuditVariant(v *Variant) []CheckResult {
 	})
 
 	minL, maxL := 1.0, 0.0
+	var hues []float64
+	bgElev := v.BGElevated()
+	bgVis := v.BGVisual()
 	for _, name := range AccentOrder {
 		hx := v.Accents[name]
 		crBG := color.ContrastRatio(hx, bg)
 		crAlt := color.ContrastRatio(hx, bgAlt)
+		crElev := color.ContrastRatio(hx, bgElev)
+		crVis := color.ContrastRatio(hx, bgVis)
 		l, c, h := color.HexToOKLCH(hx)
+		hues = append(hues, h)
 		if l < minL {
 			minL = l
 		}
 		if l > maxL {
 			maxL = l
 		}
-		ok := crBG >= AccentCRBGMin && crAlt >= AccentCRAltMin && c <= AccentMaxChroma
+		ok := crBG >= AccentCRBGMin && crAlt >= AccentCRAltMin && crElev >= AccentCRElevMin && crVis >= AccentCRVisMin && c <= AccentMaxChroma
 		results = append(results, CheckResult{
 			Variant: v.Key,
 			Item:    "accent:" + name,
-			Detail:  fmt.Sprintf("%s CR(bg)=%.2f CR(alt)=%.2f OKLCH=(%.3f, %.3f, %5.1f°)", hx, crBG, crAlt, l, c, h),
+			Detail:  fmt.Sprintf("%s CR(bg)=%.2f CR(alt)=%.2f CR(el)=%.2f CR(vis)=%.2f OKLCH=(%.3f, %.3f, %5.1f°)", hx, crBG, crAlt, crElev, crVis, l, c, h),
 			Passed:  ok,
 		})
 	}
+
+	sort.Float64s(hues)
+	minGap := 360.0
+	for i := range hues {
+		next := hues[(i+1)%len(hues)]
+		gap := math.Mod(next-hues[i]+360.0, 360.0)
+		if gap < minGap {
+			minGap = gap
+		}
+	}
+	results = append(results, CheckResult{
+		Variant: v.Key,
+		Item:    "harmony:min_dH",
+		Detail:  fmt.Sprintf("min ΔH=%.1f° (>= %.1f°)", minGap, AccentMinHueGap),
+		Passed:  minGap >= AccentMinHueGap,
+	})
 
 	lSpread := maxL - minL
 	results = append(results, CheckResult{

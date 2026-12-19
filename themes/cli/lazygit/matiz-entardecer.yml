@@ -9,11 +9,11 @@ gui:
     searchingActiveBorderColor:
       - "#d3a859"
     optionsTextColor:
-      - "#72a2cc"
+      - "#76a6cf"
     selectedLineBgColor:
-      - "#394856"
+      - "#323f4d"
     inactiveViewSelectedLineBgColor:
-      - "#2d3945"
+      - "#28333e"
     cherryPickedCommitFgColor:
       - "#202830"
     cherryPickedCommitBgColor:

@@ -49,8 +49,8 @@ func TestAuditPasses52(t *testing.T) {
 		t.Fatalf("LoadDefault() erro: %v", err)
 	}
 	ok, results := AuditPalette(p)
-	if len(results) != 60 {
-		t.Fatalf("esperado 60 verificações, obtido %d", len(results))
+	if len(results) != 64 {
+		t.Fatalf("esperado 64 verificações, obtido %d", len(results))
 	}
 	if !ok {
 		t.Fatalf("auditoria falhou:\n%s", FormatReport(results))

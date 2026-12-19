@@ -17,10 +17,10 @@
 @define-color matiz_oceano #2c4f6e;
 @define-color matiz_lagoa #11696d;
 @define-color matiz_coqueiro #2e6945;
-@define-color matiz_farol #825b18;
-@define-color matiz_dende #a34c24;
-@define-color matiz_pitanga #a33e47;
-@define-color matiz_hibisco #913e68;
+@define-color matiz_farol #7f5d14;
+@define-color matiz_dende #9f501a;
+@define-color matiz_pitanga #a63d49;
+@define-color matiz_hibisco #8c3e75;
 @define-color matiz_jacaranda #5d4d91;
 
 window#waybar {

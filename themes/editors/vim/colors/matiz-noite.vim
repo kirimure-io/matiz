@@ -33,10 +33,10 @@ hi PmenuSbar            guifg=NONE    guibg=#1a2a3a gui=NONE
 hi PmenuThumb           guifg=NONE    guibg=#2d4459 gui=NONE
 hi Visual               guifg=NONE    guibg=#263c52 gui=NONE
 hi Search               guifg=#121e2a guibg=#d3a859 gui=NONE
-hi IncSearch            guifg=#121e2a guibg=#dc8a5b gui=bold
+hi IncSearch            guifg=#121e2a guibg=#e28b54 gui=bold
 hi MatchParen           guifg=#d3a859 guibg=#263c52 gui=bold
-hi Directory            guifg=#6496c2 guibg=NONE    gui=bold
-hi Title                guifg=#6496c2 guibg=NONE    gui=bold
+hi Directory            guifg=#76a6cf guibg=NONE    gui=bold
+hi Title                guifg=#76a6cf guibg=NONE    gui=bold
 hi ErrorMsg             guifg=#df7c7e guibg=NONE    gui=bold
 hi WarningMsg           guifg=#d3a859 guibg=NONE    gui=bold
 hi MoreMsg              guifg=#74b886 guibg=NONE    gui=NONE
@@ -44,38 +44,38 @@ hi NonText              guifg=#7e95a8 guibg=NONE    gui=NONE
 
 " Sintaxe
 hi Comment              guifg=#7e95a8 guibg=NONE    gui=italic
-hi Constant             guifg=#dc8a5b guibg=NONE    gui=NONE
+hi Constant             guifg=#e28b54 guibg=NONE    gui=NONE
 hi String               guifg=#74b886 guibg=NONE    gui=NONE
 hi Character            guifg=#74b886 guibg=NONE    gui=NONE
-hi Number               guifg=#dc8a5b guibg=NONE    gui=NONE
-hi Boolean              guifg=#dc8a5b guibg=NONE    gui=bold
-hi Float                guifg=#dc8a5b guibg=NONE    gui=NONE
+hi Number               guifg=#e28b54 guibg=NONE    gui=NONE
+hi Boolean              guifg=#e28b54 guibg=NONE    gui=bold
+hi Float                guifg=#e28b54 guibg=NONE    gui=NONE
 hi Identifier           guifg=#d2dde5 guibg=NONE    gui=NONE
-hi Function             guifg=#6496c2 guibg=NONE    gui=NONE
-hi Statement            guifg=#cf82ab guibg=NONE    gui=NONE
-hi Conditional          guifg=#cf82ab guibg=NONE    gui=NONE
-hi Repeat               guifg=#cf82ab guibg=NONE    gui=NONE
+hi Function             guifg=#76a6cf guibg=NONE    gui=NONE
+hi Statement            guifg=#d083be guibg=NONE    gui=NONE
+hi Conditional          guifg=#d083be guibg=NONE    gui=NONE
+hi Repeat               guifg=#d083be guibg=NONE    gui=NONE
 hi Label                guifg=#d3a859 guibg=NONE    gui=NONE
 hi Operator             guifg=#56b6b2 guibg=NONE    gui=NONE
-hi Keyword              guifg=#cf82ab guibg=NONE    gui=NONE
-hi Exception            guifg=#df7c7e guibg=NONE    gui=NONE
+hi Keyword              guifg=#d083be guibg=NONE    gui=NONE
+hi Exception            guifg=#e57c84 guibg=NONE    gui=NONE
 hi PreProc              guifg=#a395d6 guibg=NONE    gui=NONE
 hi Include              guifg=#a395d6 guibg=NONE    gui=NONE
 hi Define               guifg=#a395d6 guibg=NONE    gui=NONE
 hi Macro                guifg=#a395d6 guibg=NONE    gui=NONE
 hi Type                 guifg=#d3a859 guibg=NONE    gui=NONE
-hi StorageClass         guifg=#cf82ab guibg=NONE    gui=NONE
+hi StorageClass         guifg=#d083be guibg=NONE    gui=NONE
 hi Structure            guifg=#d3a859 guibg=NONE    gui=NONE
 hi Typedef              guifg=#d3a859 guibg=NONE    gui=NONE
 hi Special              guifg=#56b6b2 guibg=NONE    gui=NONE
-hi SpecialChar          guifg=#dc8a5b guibg=NONE    gui=NONE
+hi SpecialChar          guifg=#e28b54 guibg=NONE    gui=NONE
 hi Delimiter            guifg=#a8bac8 guibg=NONE    gui=NONE
-hi Underlined           guifg=#6496c2 guibg=NONE    gui=underline
+hi Underlined           guifg=#76a6cf guibg=NONE    gui=underline
 hi Todo                 guifg=#121e2a guibg=#d3a859 gui=bold
 hi Error                guifg=#df7c7e guibg=NONE    gui=bold
 
 " Diff
 hi DiffAdd              guifg=NONE    guibg=#203437 gui=NONE
 hi DiffChange           guifg=NONE    guibg=#2d3131 gui=NONE
-hi DiffDelete           guifg=#df7c7e guibg=#2f2b36 gui=NONE
+hi DiffDelete           guifg=#e57c84 guibg=#2f2b36 gui=NONE
 hi DiffText             guifg=NONE    guibg=#263c52 gui=bold

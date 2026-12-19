@@ -38,22 +38,22 @@
   --h1-color: #2c4f6e;
   --h2-color: #11696d;
   --h3-color: #2e6945;
-  --h4-color: #825b18;
-  --h5-color: #a34c24;
+  --h4-color: #7f5d14;
+  --h5-color: #9f501a;
   --h6-color: #5d4d91;
   --code-background: #edf3f5;
   --code-normal: #1a2a3a;
   --blockquote-border-color: #d3a859;
 
   /* Paleta estendida do Matiz */
-  --color-red: #a33e47;
-  --color-orange: #a34c24;
-  --color-yellow: #825b18;
+  --color-red: #a63d49;
+  --color-orange: #9f501a;
+  --color-yellow: #7f5d14;
   --color-green: #2e6945;
   --color-cyan: #11696d;
   --color-blue: #2c4f6e;
   --color-purple: #5d4d91;
-  --color-pink: #913e68;
+  --color-pink: #8c3e75;
 }
 
 .theme-dark {
@@ -85,28 +85,28 @@
   --interactive-hover: #1c2d3e;
   --interactive-accent: #6496c2;
   --interactive-accent-hover: #7eb0da;
-  --link-color: #6496c2;
+  --link-color: #76a6cf;
   --link-color-hover: #56b6b2;
   --link-external-color: #56b6b2;
 
   /* Cabeçalhos, código e citações */
-  --h1-color: #6496c2;
+  --h1-color: #76a6cf;
   --h2-color: #56b6b2;
   --h3-color: #74b886;
   --h4-color: #d3a859;
-  --h5-color: #dc8a5b;
+  --h5-color: #e28b54;
   --h6-color: #a395d6;
   --code-background: #1a2a3a;
   --code-normal: #d2dde5;
   --blockquote-border-color: #d3a859;
 
   /* Paleta estendida do Matiz */
-  --color-red: #df7c7e;
-  --color-orange: #dc8a5b;
+  --color-red: #e57c84;
+  --color-orange: #e28b54;
   --color-yellow: #d3a859;
   --color-green: #74b886;
   --color-cyan: #56b6b2;
-  --color-blue: #6496c2;
+  --color-blue: #76a6cf;
   --color-purple: #a395d6;
-  --color-pink: #cf82ab;
+  --color-pink: #d083be;
 }

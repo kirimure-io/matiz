@@ -2,33 +2,33 @@
 <!-- Tema Matiz Entardecer para Notepad++ — gerado por Matiz, não edite manualmente. -->
 <NotepadPlus>
     <GlobalStyles>
-        <WidgetStyle name="Global override" styleID="0" fgColor="E0D6C6" bgColor="202830" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Default Style" styleID="32" fgColor="E0D6C6" bgColor="202830" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Indent guideline style" styleID="37" fgColor="3D4A57" bgColor="202830" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Brace highlight style" styleID="34" fgColor="EFE7DA" bgColor="344555" fontName="" fontStyle="1" fontSize="" />
-        <WidgetStyle name="Bad brace colour" styleID="35" fgColor="DF7C7E" bgColor="202830" fontName="" fontStyle="1" fontSize="" />
-        <WidgetStyle name="Current line background colour" styleID="0" fgColor="E0D6C6" bgColor="2D3945" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Selected text colour" styleID="0" fgColor="EFE7DA" bgColor="394856" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Caret colour" styleID="2069" fgColor="D3A859" bgColor="202830" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Edge colour" styleID="0" fgColor="3D4A57" bgColor="202830" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Line number margin" styleID="33" fgColor="8C949D" bgColor="28323C" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Bookmark margin" styleID="0" fgColor="72A2CC" bgColor="28323C" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Fold" styleID="0" fgColor="8C949D" bgColor="28323C" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Fold active" styleID="0" fgColor="72A2CC" bgColor="28323C" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Fold margin" styleID="0" fgColor="28323C" bgColor="202830" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Smart HighLighting" styleID="29" fgColor="EFE7DA" bgColor="354757" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Find Mark Style" styleID="31" fgColor="202830" bgColor="D3A859" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Mark Style 1" styleID="25" fgColor="202830" bgColor="72A2CC" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Mark Style 2" styleID="24" fgColor="202830" bgColor="74B886" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Mark Style 3" styleID="23" fgColor="202830" bgColor="D3A859" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Mark Style 4" styleID="22" fgColor="202830" bgColor="DC8A5B" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Mark Style 5" styleID="21" fgColor="202830" bgColor="A395D6" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Incremental highlight all" styleID="28" fgColor="202830" bgColor="56B6B2" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Tags match highlighting" styleID="27" fgColor="EFE7DA" bgColor="4A3A41" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Tags attribute" styleID="26" fgColor="202830" bgColor="D3A859" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Active tab focused indicator" styleID="0" fgColor="72A2CC" bgColor="202830" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Active tab unfocused indicator" styleID="0" fgColor="B88D42" bgColor="202830" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Active tab text" styleID="0" fgColor="E0D6C6" bgColor="202830" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Inactive tabs" styleID="0" fgColor="8C949D" bgColor="28323C" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Global override" styleID="0" fgColor="E0D6C6" bgColor="1E262E" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Default Style" styleID="32" fgColor="E0D6C6" bgColor="1E262E" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Indent guideline style" styleID="37" fgColor="3D4A57" bgColor="1E262E" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Brace highlight style" styleID="34" fgColor="EFE7DA" bgColor="324454" fontName="" fontStyle="1" fontSize="" />
+        <WidgetStyle name="Bad brace colour" styleID="35" fgColor="DF7C7E" bgColor="1E262E" fontName="" fontStyle="1" fontSize="" />
+        <WidgetStyle name="Current line background colour" styleID="0" fgColor="E0D6C6" bgColor="28333E" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Selected text colour" styleID="0" fgColor="EFE7DA" bgColor="323F4D" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Caret colour" styleID="2069" fgColor="D3A859" bgColor="1E262E" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Edge colour" styleID="0" fgColor="3D4A57" bgColor="1E262E" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Line number margin" styleID="33" fgColor="8C949D" bgColor="252F39" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Bookmark margin" styleID="0" fgColor="76A6CF" bgColor="252F39" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Fold" styleID="0" fgColor="8C949D" bgColor="252F39" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Fold active" styleID="0" fgColor="72A2CC" bgColor="252F39" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Fold margin" styleID="0" fgColor="252F39" bgColor="1E262E" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Smart HighLighting" styleID="29" fgColor="EFE7DA" bgColor="344656" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Find Mark Style" styleID="31" fgColor="1E262E" bgColor="D3A859" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Mark Style 1" styleID="25" fgColor="1E262E" bgColor="76A6CF" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Mark Style 2" styleID="24" fgColor="1E262E" bgColor="74B886" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Mark Style 3" styleID="23" fgColor="1E262E" bgColor="D3A859" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Mark Style 4" styleID="22" fgColor="1E262E" bgColor="E28B54" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Mark Style 5" styleID="21" fgColor="1E262E" bgColor="A395D6" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Incremental highlight all" styleID="28" fgColor="1E262E" bgColor="56B6B2" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Tags match highlighting" styleID="27" fgColor="EFE7DA" bgColor="4A3941" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Tags attribute" styleID="26" fgColor="1E262E" bgColor="D3A859" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Active tab focused indicator" styleID="0" fgColor="72A2CC" bgColor="1E262E" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Active tab unfocused indicator" styleID="0" fgColor="B88D42" bgColor="1E262E" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Active tab text" styleID="0" fgColor="E0D6C6" bgColor="1E262E" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Inactive tabs" styleID="0" fgColor="8C949D" bgColor="252F39" fontName="" fontStyle="0" fontSize="" />
     </GlobalStyles>
 </NotepadPlus>

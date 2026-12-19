@@ -14,13 +14,13 @@
 @define-color matiz_fg_bright #f5f8fa;
 @define-color matiz_accent #6496c2;
 @define-color matiz_accent_warm #d3a859;
-@define-color matiz_oceano #6496c2;
+@define-color matiz_oceano #76a6cf;
 @define-color matiz_lagoa #56b6b2;
 @define-color matiz_coqueiro #74b886;
 @define-color matiz_farol #d3a859;
-@define-color matiz_dende #dc8a5b;
-@define-color matiz_pitanga #df7c7e;
-@define-color matiz_hibisco #cf82ab;
+@define-color matiz_dende #e28b54;
+@define-color matiz_pitanga #e57c84;
+@define-color matiz_hibisco #d083be;
 @define-color matiz_jacaranda #a395d6;
 
 window#waybar {

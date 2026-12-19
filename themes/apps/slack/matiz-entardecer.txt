@@ -1,14 +1,14 @@
 # Matiz Entardecer — Final de Tarde e Pôr do Sol — Ardósia crepuscular quente
 # Cole a linha abaixo em: Slack → Preferências → Temas → Criar um tema personalizado
 
-#28323c,#2d3945,#72a2cc,#202830,#394856,#e0d6c6,#74b886,#d3a859
+#252f39,#28333e,#72a2cc,#202830,#323f4d,#e0d6c6,#74b886,#d3a859
 
 # Significado de cada slot (da esquerda para a direita):
-# 1. Column BG (fundo da barra lateral):        #28323c
-# 2. Menu BG Hover (fundo do menu ao passar):   #2d3945
+# 1. Column BG (fundo da barra lateral):        #252f39
+# 2. Menu BG Hover (fundo do menu ao passar):   #28333e
 # 3. Active Item (canal/conversa ativa):        #72a2cc
 # 4. Active Item Text (texto do item ativo):    #202830
-# 5. Hover Item (item sob o cursor):            #394856
+# 5. Hover Item (item sob o cursor):            #323f4d
 # 6. Text Color (texto padrão da barra):        #e0d6c6
 # 7. Active Presence (indicador online):        #74b886
 # 8. Mention Badge (selo de menções/não lidas): #d3a859

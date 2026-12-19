@@ -2,10 +2,10 @@
 /* Gerado por Matiz — não edite manualmente. */
 
 :root {
-  --bg-color: #202830;
-  --side-bar-bg-color: #28323c;
+  --bg-color: #1e262e;
+  --side-bar-bg-color: #252f39;
   --text-color: #e0d6c6;
-  --select-text-bg-color: #394856;
+  --select-text-bg-color: #323f4d;
   --select-text-font-color: #efe7da;
   --md-char-color: #8c949d;
   --meta-content-color: #bcb2a2;
@@ -13,20 +13,20 @@
   --primary-btn-border-color: #b88d42;
   --primary-btn-text-color: #202830;
   --window-border: 1px solid #3d4a57;
-  --active-file-bg-color: #2d3945;
+  --active-file-bg-color: #28333e;
   --active-file-text-color: #efe7da;
-  --item-hover-bg-color: #2d3945;
-  --matiz-elevated: #313d49;
+  --item-hover-bg-color: #28333e;
+  --matiz-elevated: #2c3743;
   --matiz-border: #3d4a57;
   --matiz-accent: #72a2cc;
   --matiz-accent-warm: #d3a859;
-  --matiz-oceano: #72a2cc;
+  --matiz-oceano: #76a6cf;
   --matiz-lagoa: #56b6b2;
   --matiz-coqueiro: #74b886;
   --matiz-farol: #d3a859;
-  --matiz-dende: #dc8a5b;
-  --matiz-pitanga: #df7c7e;
-  --matiz-hibisco: #cf82ab;
+  --matiz-dende: #e28b54;
+  --matiz-pitanga: #e57c84;
+  --matiz-hibisco: #d083be;
   --matiz-jacaranda: #a395d6;
   --monospace: ui-monospace, 'JetBrains Mono', 'Fira Code', monospace;
 }
@@ -60,7 +60,7 @@ a:hover {
 
 code {
   font-family: var(--monospace);
-  background-color: #28323c;
+  background-color: #252f39;
   color: var(--matiz-dende);
   border: 1px solid var(--matiz-border);
   border-radius: 4px;
@@ -69,7 +69,7 @@ code {
 
 pre {
   font-family: var(--monospace);
-  background-color: #28323c;
+  background-color: #252f39;
   color: var(--text-color);
   border: 1px solid var(--matiz-border);
   border-radius: 6px;
@@ -85,7 +85,7 @@ pre code {
 
 blockquote {
   border-left: 4px solid var(--matiz-accent-warm);
-  background-color: #28323c;
+  background-color: #252f39;
   color: #bcb2a2;
   margin: 1em 0;
   padding: 0.6em 1em;
@@ -103,10 +103,10 @@ th, td {
   text-align: left;
 }
 th {
-  background-color: #28323c;
+  background-color: #252f39;
   color: #efe7da;
   font-weight: 600;
 }
 tr:nth-child(even) {
-  background-color: #242d36;
+  background-color: #222b34;
 }

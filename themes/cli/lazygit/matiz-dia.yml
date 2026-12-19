@@ -21,7 +21,7 @@ gui:
     markedBaseCommitFgColor:
       - "#f5f4f0"
     markedBaseCommitBgColor:
-      - "#825b18"
+      - "#7f5d14"
     unstagedChangesColor:
       - "#a33e47"
     defaultFgColor:

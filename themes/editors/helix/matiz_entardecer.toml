@@ -3,46 +3,46 @@
 
 "attribute" = "#56b6b2"
 "comment" = { fg = "#8c949d", modifiers = ["italic"] }
-"constant" = "#dc8a5b"
+"constant" = "#e28b54"
 "constant.builtin" = "#a395d6"
-"constant.character.escape" = "#dc8a5b"
+"constant.character.escape" = "#e28b54"
 "constructor" = "#d3a859"
-"function" = "#72a2cc"
+"function" = "#76a6cf"
 "function.builtin" = "#56b6b2"
 "function.macro" = "#a395d6"
-"keyword" = "#cf82ab"
+"keyword" = "#d083be"
 "label" = "#d3a859"
 "namespace" = "#a395d6"
 "operator" = "#56b6b2"
 "punctuation" = "#bcb2a2"
 "special" = "#56b6b2"
 "string" = "#74b886"
-"string.regexp" = "#dc8a5b"
-"tag" = "#72a2cc"
+"string.regexp" = "#e28b54"
+"tag" = "#76a6cf"
 "type" = "#d3a859"
 "variable" = "#e0d6c6"
-"variable.builtin" = "#df7c7e"
+"variable.builtin" = "#e57c84"
 "variable.other.member" = "#56b6b2"
 "variable.parameter" = { fg = "#bcb2a2", modifiers = ["italic"] }
 
-"markup.heading" = { fg = "#72a2cc", modifiers = ["bold"] }
+"markup.heading" = { fg = "#76a6cf", modifiers = ["bold"] }
 "markup.link.url" = { fg = "#56b6b2", modifiers = ["underlined"] }
 "markup.raw" = "#74b886"
 "diff.plus" = "#74b886"
 "diff.delta" = "#d3a859"
 "diff.minus" = "#df7c7e"
 
-"ui.background" = { bg = "#202830" }
+"ui.background" = { bg = "#1e262e" }
 "ui.cursor" = { fg = "#202830", bg = "#d3a859" }
-"ui.cursorline.primary" = { bg = "#2d3945" }
+"ui.cursorline.primary" = { bg = "#28333e" }
 "ui.linenr" = "#8c949d"
 "ui.linenr.selected" = { fg = "#d3a859", modifiers = ["bold"] }
-"ui.menu" = { fg = "#e0d6c6", bg = "#28323c" }
-"ui.menu.selected" = { fg = "#efe7da", bg = "#394856", modifiers = ["bold"] }
-"ui.popup" = { fg = "#e0d6c6", bg = "#28323c" }
-"ui.selection" = { bg = "#394856" }
-"ui.statusline" = { fg = "#e0d6c6", bg = "#28323c" }
-"ui.statusline.inactive" = { fg = "#8c949d", bg = "#28323c" }
+"ui.menu" = { fg = "#e0d6c6", bg = "#252f39" }
+"ui.menu.selected" = { fg = "#efe7da", bg = "#323f4d", modifiers = ["bold"] }
+"ui.popup" = { fg = "#e0d6c6", bg = "#252f39" }
+"ui.selection" = { bg = "#323f4d" }
+"ui.statusline" = { fg = "#e0d6c6", bg = "#252f39" }
+"ui.statusline.inactive" = { fg = "#8c949d", bg = "#252f39" }
 "ui.text" = "#e0d6c6"
 "ui.text.focus" = "#efe7da"
 "ui.window" = "#3d4a57"

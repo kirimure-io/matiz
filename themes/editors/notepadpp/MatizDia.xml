@@ -17,15 +17,15 @@
         <WidgetStyle name="Fold active" styleID="0" fgColor="2C4F6E" bgColor="EDF3F5" fontName="" fontStyle="0" fontSize="" />
         <WidgetStyle name="Fold margin" styleID="0" fgColor="EDF3F5" bgColor="F5F4F0" fontName="" fontStyle="0" fontSize="" />
         <WidgetStyle name="Smart HighLighting" styleID="29" fgColor="121E2A" bgColor="C3CBD0" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Find Mark Style" styleID="31" fgColor="F5F4F0" bgColor="825B18" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Find Mark Style" styleID="31" fgColor="F5F4F0" bgColor="7F5D14" fontName="" fontStyle="0" fontSize="" />
         <WidgetStyle name="Mark Style 1" styleID="25" fgColor="F5F4F0" bgColor="2C4F6E" fontName="" fontStyle="0" fontSize="" />
         <WidgetStyle name="Mark Style 2" styleID="24" fgColor="F5F4F0" bgColor="2E6945" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Mark Style 3" styleID="23" fgColor="F5F4F0" bgColor="825B18" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Mark Style 4" styleID="22" fgColor="F5F4F0" bgColor="A34C24" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Mark Style 3" styleID="23" fgColor="F5F4F0" bgColor="7F5D14" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Mark Style 4" styleID="22" fgColor="F5F4F0" bgColor="9F501A" fontName="" fontStyle="0" fontSize="" />
         <WidgetStyle name="Mark Style 5" styleID="21" fgColor="F5F4F0" bgColor="5D4D91" fontName="" fontStyle="0" fontSize="" />
         <WidgetStyle name="Incremental highlight all" styleID="28" fgColor="F5F4F0" bgColor="11696D" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Tags match highlighting" styleID="27" fgColor="121E2A" bgColor="E3CCCB" fontName="" fontStyle="0" fontSize="" />
-        <WidgetStyle name="Tags attribute" styleID="26" fgColor="F5F4F0" bgColor="825B18" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Tags match highlighting" styleID="27" fgColor="121E2A" bgColor="E4CCCB" fontName="" fontStyle="0" fontSize="" />
+        <WidgetStyle name="Tags attribute" styleID="26" fgColor="F5F4F0" bgColor="7F5D14" fontName="" fontStyle="0" fontSize="" />
         <WidgetStyle name="Active tab focused indicator" styleID="0" fgColor="2C4F6E" bgColor="F5F4F0" fontName="" fontStyle="0" fontSize="" />
         <WidgetStyle name="Active tab unfocused indicator" styleID="0" fgColor="C79E54" bgColor="F5F4F0" fontName="" fontStyle="0" fontSize="" />
         <WidgetStyle name="Active tab text" styleID="0" fgColor="1A2A3A" bgColor="F5F4F0" fontName="" fontStyle="0" fontSize="" />

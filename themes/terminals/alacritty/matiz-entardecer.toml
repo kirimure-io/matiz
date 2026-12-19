@@ -2,7 +2,7 @@
 # Horário: 16:30–20:00 | Ajustado para OLED
 
 [colors.primary]
-background = "#202830"
+background = "#1e262e"
 foreground = "#e0d6c6"
 dim_foreground = "#bcb2a2"
 bright_foreground = "#efe7da"
@@ -13,7 +13,7 @@ cursor = "#d3a859"
 
 [colors.selection]
 text = "#efe7da"
-background = "#394856"
+background = "#323f4d"
 
 [colors.normal]
 black = "#171e24"

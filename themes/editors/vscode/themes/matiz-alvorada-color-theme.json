@@ -23,7 +23,7 @@
     "editorGutter.deletedBackground": "#a33e47",
     "editorGutter.modifiedBackground": "#825b18",
     "editorIndentGuide.background1": "#d5c6b1",
-    "editorLineNumber.activeForeground": "#825b18",
+    "editorLineNumber.activeForeground": "#7f5d14",
     "editorLineNumber.foreground": "#606e7d",
     "editorWidget.background": "#efe4d4",
     "editorWidget.border": "#d5c6b1",
@@ -83,25 +83,25 @@
   "name": "Matiz Alvorada",
   "semanticHighlighting": true,
   "semanticTokenColors": {
-    "class": "#825b18",
+    "class": "#7f5d14",
     "comment": {
       "foreground": "#606e7d",
       "italic": true
     },
-    "enum": "#825b18",
+    "enum": "#7f5d14",
     "function": "#2c4f6e",
     "interface": "#11696d",
-    "keyword": "#913e68",
+    "keyword": "#8c3e75",
     "macro": "#5d4d91",
     "method": "#2c4f6e",
-    "number": "#a34c24",
+    "number": "#9f501a",
     "parameter": {
       "foreground": "#4a5568",
       "italic": true
     },
     "property": "#11696d",
     "string": "#2e6945",
-    "type": "#825b18",
+    "type": "#7f5d14",
     "variable": "#233340"
   },
   "tokenColors": [
@@ -134,7 +134,7 @@
         "string.regexp"
       ],
       "settings": {
-        "foreground": "#a34c24"
+        "foreground": "#9f501a"
       }
     },
     {
@@ -145,7 +145,7 @@
         "constant.other"
       ],
       "settings": {
-        "foreground": "#a34c24"
+        "foreground": "#9f501a"
       }
     },
     {
@@ -156,7 +156,7 @@
         "storage.modifier"
       ],
       "settings": {
-        "foreground": "#913e68"
+        "foreground": "#8c3e75"
       }
     },
     {
@@ -187,7 +187,7 @@
         "support.class"
       ],
       "settings": {
-        "foreground": "#825b18"
+        "foreground": "#7f5d14"
       }
     },
     {
@@ -227,7 +227,7 @@
       ],
       "settings": {
         "fontStyle": "italic",
-        "foreground": "#a33e47"
+        "foreground": "#a63d49"
       }
     },
     {

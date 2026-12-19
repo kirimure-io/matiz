@@ -6,7 +6,7 @@
   },
   "code": {
     "background_color": "#1a2a3a",
-    "color": "#dc8a5b",
+    "color": "#e28b54",
     "prefix": " ",
     "suffix": " "
   },
@@ -40,31 +40,31 @@
         "color": "#56b6b2"
       },
       "keyword": {
-        "color": "#cf82ab"
+        "color": "#d083be"
       },
       "keyword_namespace": {
         "color": "#a395d6"
       },
       "keyword_reserved": {
-        "color": "#cf82ab"
+        "color": "#d083be"
       },
       "keyword_type": {
         "color": "#d3a859"
       },
       "literal": {
-        "color": "#dc8a5b"
+        "color": "#e28b54"
       },
       "literal_date": {
-        "color": "#dc8a5b"
+        "color": "#e28b54"
       },
       "literal_number": {
-        "color": "#dc8a5b"
+        "color": "#e28b54"
       },
       "literal_string": {
         "color": "#74b886"
       },
       "literal_string_escape": {
-        "color": "#dc8a5b"
+        "color": "#e28b54"
       },
       "name": {
         "color": "#d2dde5"
@@ -73,28 +73,28 @@
         "color": "#56b6b2"
       },
       "name_builtin": {
-        "color": "#df7c7e"
+        "color": "#e57c84"
       },
       "name_class": {
         "color": "#d3a859"
       },
       "name_constant": {
-        "color": "#dc8a5b"
+        "color": "#e28b54"
       },
       "name_decorator": {
         "color": "#d3a859"
       },
       "name_exception": {
-        "color": "#df7c7e"
+        "color": "#e57c84"
       },
       "name_function": {
-        "color": "#6496c2"
+        "color": "#76a6cf"
       },
       "name_other": {
         "color": "#d2dde5"
       },
       "name_tag": {
-        "color": "#6496c2"
+        "color": "#76a6cf"
       },
       "operator": {
         "color": "#56b6b2"
@@ -128,7 +128,7 @@
     "block_prefix": ". "
   },
   "h1": {
-    "background_color": "#6496c2",
+    "background_color": "#76a6cf",
     "bold": true,
     "color": "#121e2a",
     "prefix": " ",
@@ -157,7 +157,7 @@
   "heading": {
     "block_suffix": "\n",
     "bold": true,
-    "color": "#6496c2"
+    "color": "#76a6cf"
   },
   "hr": {
     "color": "#2d4459",
@@ -166,7 +166,7 @@
   "html_block": {},
   "html_span": {},
   "image": {
-    "color": "#cf82ab",
+    "color": "#d083be",
     "underline": true
   },
   "image_text": {
@@ -182,7 +182,7 @@
   },
   "link_text": {
     "bold": true,
-    "color": "#6496c2"
+    "color": "#76a6cf"
   },
   "list": {
     "level_indent": 2

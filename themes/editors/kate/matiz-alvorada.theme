@@ -15,7 +15,7 @@
     "ModifiedLines": "#825b18",
     "ReplaceHighlight": "#bfc9b7",
     "SavedLines": "#2e6945",
-    "SearchHighlight": "#d6c6ab",
+    "SearchHighlight": "#d5c6aa",
     "Separator": "#d5c6b1",
     "SpellChecking": "#a33e47",
     "TabMarker": "#606e7d",
@@ -38,13 +38,13 @@
     },
     "Annotation": {
       "italic": true,
-      "text-color": "#913e68"
+      "text-color": "#8c3e75"
     },
     "Attribute": {
-      "text-color": "#825b18"
+      "text-color": "#7f5d14"
     },
     "BaseN": {
-      "text-color": "#a34c24"
+      "text-color": "#9f501a"
     },
     "BuiltIn": {
       "text-color": "#11696d"
@@ -58,21 +58,21 @@
     },
     "CommentVar": {
       "italic": true,
-      "text-color": "#a33e47"
+      "text-color": "#a63d49"
     },
     "Constant": {
       "bold": true,
-      "text-color": "#a34c24"
+      "text-color": "#9f501a"
     },
     "ControlFlow": {
       "bold": true,
       "text-color": "#5d4d91"
     },
     "DataType": {
-      "text-color": "#825b18"
+      "text-color": "#7f5d14"
     },
     "DecVal": {
-      "text-color": "#a34c24"
+      "text-color": "#9f501a"
     },
     "Documentation": {
       "italic": true,
@@ -86,7 +86,7 @@
       "text-color": "#2c4f6e"
     },
     "Float": {
-      "text-color": "#a34c24"
+      "text-color": "#9f501a"
     },
     "Function": {
       "text-color": "#2c4f6e"
@@ -113,11 +113,11 @@
       "text-color": "#4a5568"
     },
     "Preprocessor": {
-      "text-color": "#913e68"
+      "text-color": "#8c3e75"
     },
     "RegionMarker": {
       "bold": true,
-      "text-color": "#825b18"
+      "text-color": "#7f5d14"
     },
     "SpecialChar": {
       "text-color": "#11696d"
@@ -129,7 +129,7 @@
       "text-color": "#2e6945"
     },
     "Variable": {
-      "text-color": "#a33e47"
+      "text-color": "#a63d49"
     },
     "VerbatimString": {
       "text-color": "#2e6945"

@@ -1,5 +1,5 @@
 {
-  "background": "#202830",
+  "background": "#1e262e",
   "black": "#171e24",
   "blue": "#72a2cc",
   "brightBlack": "#7a8591",
@@ -17,7 +17,7 @@
   "name": "Matiz Entardecer",
   "purple": "#cf82ab",
   "red": "#df7c7e",
-  "selectionBackground": "#394856",
+  "selectionBackground": "#323f4d",
   "white": "#d5c9b6",
   "yellow": "#d3a859"
 }

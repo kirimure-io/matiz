@@ -16,17 +16,17 @@
 	<key>DVTFontAndColorVersion</key>
 	<integer>1</integer>
 	<key>DVTSourceTextBackground</key>
-	<string>0.125490 0.156863 0.188235 1.000000</string>
+	<string>0.117647 0.149020 0.180392 1.000000</string>
 	<key>DVTSourceTextBlockDimBackgroundColor</key>
-	<string>0.156863 0.196078 0.235294 1.000000</string>
+	<string>0.145098 0.184314 0.223529 1.000000</string>
 	<key>DVTSourceTextCurrentLineHighlightColor</key>
-	<string>0.176471 0.223529 0.270588 1.000000</string>
+	<string>0.156863 0.200000 0.243137 1.000000</string>
 	<key>DVTSourceTextInsertionPointColor</key>
 	<string>0.827451 0.658824 0.349020 1.000000</string>
 	<key>DVTSourceTextInvisiblesColor</key>
 	<string>0.549020 0.580392 0.615686 1.000000</string>
 	<key>DVTSourceTextSelectionColor</key>
-	<string>0.223529 0.282353 0.337255 1.000000</string>
+	<string>0.196078 0.247059 0.301961 1.000000</string>
 	<key>DVTSourceTextSyntaxColors</key>
 	<dict>
 		<key>xcode.syntax.attribute</key>
@@ -44,15 +44,15 @@
 		<key>xcode.syntax.identifier.class.system</key>
 		<string>0.874510 0.729412 0.454902 1.000000</string>
 		<key>xcode.syntax.identifier.constant</key>
-		<string>0.862745 0.541176 0.356863 1.000000</string>
+		<string>0.886275 0.545098 0.329412 1.000000</string>
 		<key>xcode.syntax.identifier.constant.system</key>
 		<string>0.898039 0.627451 0.466667 1.000000</string>
 		<key>xcode.syntax.identifier.function</key>
-		<string>0.447059 0.635294 0.800000 1.000000</string>
+		<string>0.462745 0.650980 0.811765 1.000000</string>
 		<key>xcode.syntax.identifier.function.system</key>
 		<string>0.537255 0.705882 0.850980 1.000000</string>
 		<key>xcode.syntax.identifier.macro</key>
-		<string>0.811765 0.509804 0.670588 1.000000</string>
+		<string>0.815686 0.513725 0.745098 1.000000</string>
 		<key>xcode.syntax.identifier.macro.system</key>
 		<string>0.858824 0.607843 0.737255 1.000000</string>
 		<key>xcode.syntax.identifier.type</key>
@@ -60,7 +60,7 @@
 		<key>xcode.syntax.identifier.type.system</key>
 		<string>0.337255 0.713725 0.698039 1.000000</string>
 		<key>xcode.syntax.identifier.variable</key>
-		<string>0.874510 0.486275 0.494118 1.000000</string>
+		<string>0.898039 0.486275 0.517647 1.000000</string>
 		<key>xcode.syntax.identifier.variable.system</key>
 		<string>0.909804 0.584314 0.592157 1.000000</string>
 		<key>xcode.syntax.keyword</key>
@@ -68,15 +68,15 @@
 		<key>xcode.syntax.mark</key>
 		<string>0.827451 0.658824 0.349020 1.000000</string>
 		<key>xcode.syntax.number</key>
-		<string>0.862745 0.541176 0.356863 1.000000</string>
+		<string>0.886275 0.545098 0.329412 1.000000</string>
 		<key>xcode.syntax.plain</key>
 		<string>0.878431 0.839216 0.776471 1.000000</string>
 		<key>xcode.syntax.preprocessor</key>
-		<string>0.811765 0.509804 0.670588 1.000000</string>
+		<string>0.815686 0.513725 0.745098 1.000000</string>
 		<key>xcode.syntax.string</key>
 		<string>0.454902 0.721569 0.525490 1.000000</string>
 		<key>xcode.syntax.url</key>
-		<string>0.447059 0.635294 0.800000 1.000000</string>
+		<string>0.462745 0.650980 0.811765 1.000000</string>
 	</dict>
 </dict>
 </plist>

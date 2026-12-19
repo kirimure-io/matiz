@@ -156,7 +156,7 @@
     "border": "#2d4459",
     "coqueiro": "#74b886",
     "cursor": "#d3a859",
-    "dende": "#dc8a5b",
+    "dende": "#e28b54",
     "diff_add": "#74b886",
     "diff_add_bg": "#223739",
     "diff_change": "#d3a859",
@@ -169,13 +169,13 @@
     "fg_bright": "#f5f8fa",
     "fg_muted": "#a8bac8",
     "fg_subtle": "#7e95a8",
-    "hibisco": "#cf82ab",
+    "hibisco": "#d083be",
     "info": "#6496c2",
     "jacaranda": "#a395d6",
     "lagoa": "#56b6b2",
-    "oceano": "#6496c2",
+    "oceano": "#76a6cf",
     "ok": "#74b886",
-    "pitanga": "#df7c7e",
+    "pitanga": "#e57c84",
     "warn": "#d3a859"
   }
 }

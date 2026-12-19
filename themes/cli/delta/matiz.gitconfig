@@ -47,7 +47,7 @@
   dark = true
   light = false
   syntax-theme = "Matiz Entardecer"
-  file-style = bold "#72a2cc"
+  file-style = bold "#76a6cf"
   file-decoration-style = "#3d4a57" ul
   hunk-header-style = file line-number syntax "#bcb2a2"
   hunk-header-decoration-style = "#3d4a57" box
@@ -56,17 +56,17 @@
   line-numbers-minus-style = "#df7c7e"
   line-numbers-plus-style = "#74b886"
   line-numbers-zero-style = "#8c949d"
-  plus-style = syntax "#2d3f3e"
-  plus-emph-style = syntax "#39534a"
-  minus-style = syntax "#3f353c"
-  minus-emph-style = syntax "#594147"
-  blame-palette = "#202830" "#28323c" "#2d3945" "#313d49"
+  plus-style = syntax "#2c3d3c"
+  plus-emph-style = syntax "#385248"
+  minus-style = syntax "#3d343b"
+  minus-emph-style = syntax "#584046"
+  blame-palette = "#1e262e" "#252f39" "#28333e" "#2c3743"
 
 [delta "matiz-noite"]
   dark = true
   light = false
   syntax-theme = "Matiz Noite"
-  file-style = bold "#6496c2"
+  file-style = bold "#76a6cf"
   file-decoration-style = "#2d4459" ul
   hunk-header-style = file line-number syntax "#a8bac8"
   hunk-header-decoration-style = "#2d4459" box

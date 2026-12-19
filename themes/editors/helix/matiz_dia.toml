@@ -3,25 +3,25 @@
 
 "attribute" = "#11696d"
 "comment" = { fg = "#5e6d7d", modifiers = ["italic"] }
-"constant" = "#a34c24"
+"constant" = "#9f501a"
 "constant.builtin" = "#5d4d91"
-"constant.character.escape" = "#a34c24"
-"constructor" = "#825b18"
+"constant.character.escape" = "#9f501a"
+"constructor" = "#7f5d14"
 "function" = "#2c4f6e"
 "function.builtin" = "#11696d"
 "function.macro" = "#5d4d91"
-"keyword" = "#913e68"
-"label" = "#825b18"
+"keyword" = "#8c3e75"
+"label" = "#7f5d14"
 "namespace" = "#5d4d91"
 "operator" = "#11696d"
 "punctuation" = "#4a5568"
 "special" = "#11696d"
 "string" = "#2e6945"
-"string.regexp" = "#a34c24"
+"string.regexp" = "#9f501a"
 "tag" = "#2c4f6e"
-"type" = "#825b18"
+"type" = "#7f5d14"
 "variable" = "#1a2a3a"
-"variable.builtin" = "#a33e47"
+"variable.builtin" = "#a63d49"
 "variable.other.member" = "#11696d"
 "variable.parameter" = { fg = "#4a5568", modifiers = ["italic"] }
 
@@ -36,7 +36,7 @@
 "ui.cursor" = { fg = "#f5f4f0", bg = "#2c4f6e" }
 "ui.cursorline.primary" = { bg = "#dce5e8" }
 "ui.linenr" = "#5e6d7d"
-"ui.linenr.selected" = { fg = "#825b18", modifiers = ["bold"] }
+"ui.linenr.selected" = { fg = "#7f5d14", modifiers = ["bold"] }
 "ui.menu" = { fg = "#1a2a3a", bg = "#edf3f5" }
 "ui.menu.selected" = { fg = "#121e2a", bg = "#cddae0", modifiers = ["bold"] }
 "ui.popup" = { fg = "#1a2a3a", bg = "#edf3f5" }

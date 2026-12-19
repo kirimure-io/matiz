@@ -14,13 +14,13 @@
 		<key>Color Space</key>
 		<string>sRGB</string>
 		<key>Hex</key>
-		<string>#202830</string>
+		<string>#1e262e</string>
 		<key>Red</key>
-		<string>32</string>
+		<string>30</string>
 		<key>Green</key>
-		<string>40</string>
+		<string>38</string>
 		<key>Blue</key>
-		<string>48</string>
+		<string>46</string>
 	</dict>
 	<key>TextColor</key>
 	<dict>
@@ -66,13 +66,13 @@
 		<key>Color Space</key>
 		<string>sRGB</string>
 		<key>Hex</key>
-		<string>#394856</string>
+		<string>#323f4d</string>
 		<key>Red</key>
-		<string>57</string>
+		<string>50</string>
 		<key>Green</key>
-		<string>72</string>
+		<string>63</string>
 		<key>Blue</key>
-		<string>86</string>
+		<string>77</string>
 	</dict>
 	<key>ANSIBlackColor</key>
 	<dict>

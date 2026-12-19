@@ -3,29 +3,29 @@
 
 "attribute" = "#56b6b2"
 "comment" = { fg = "#7e95a8", modifiers = ["italic"] }
-"constant" = "#dc8a5b"
+"constant" = "#e28b54"
 "constant.builtin" = "#a395d6"
-"constant.character.escape" = "#dc8a5b"
+"constant.character.escape" = "#e28b54"
 "constructor" = "#d3a859"
-"function" = "#6496c2"
+"function" = "#76a6cf"
 "function.builtin" = "#56b6b2"
 "function.macro" = "#a395d6"
-"keyword" = "#cf82ab"
+"keyword" = "#d083be"
 "label" = "#d3a859"
 "namespace" = "#a395d6"
 "operator" = "#56b6b2"
 "punctuation" = "#a8bac8"
 "special" = "#56b6b2"
 "string" = "#74b886"
-"string.regexp" = "#dc8a5b"
-"tag" = "#6496c2"
+"string.regexp" = "#e28b54"
+"tag" = "#76a6cf"
 "type" = "#d3a859"
 "variable" = "#d2dde5"
-"variable.builtin" = "#df7c7e"
+"variable.builtin" = "#e57c84"
 "variable.other.member" = "#56b6b2"
 "variable.parameter" = { fg = "#a8bac8", modifiers = ["italic"] }
 
-"markup.heading" = { fg = "#6496c2", modifiers = ["bold"] }
+"markup.heading" = { fg = "#76a6cf", modifiers = ["bold"] }
 "markup.link.url" = { fg = "#56b6b2", modifiers = ["underlined"] }
 "markup.raw" = "#74b886"
 "diff.plus" = "#74b886"

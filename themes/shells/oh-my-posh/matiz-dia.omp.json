@@ -43,16 +43,16 @@
     "bg_visual": "#cddae0",
     "coqueiro": "#2e6945",
     "cursor_text": "#f5f4f0",
-    "dende": "#a34c24",
-    "farol": "#825b18",
+    "dende": "#9f501a",
+    "farol": "#7f5d14",
     "fg": "#1a2a3a",
     "fg_muted": "#4a5568",
     "fg_subtle": "#5e6d7d",
-    "hibisco": "#913e68",
+    "hibisco": "#8c3e75",
     "jacaranda": "#5d4d91",
     "lagoa": "#11696d",
     "oceano": "#2c4f6e",
-    "pitanga": "#a33e47"
+    "pitanga": "#a63d49"
   },
   "version": 3
 }

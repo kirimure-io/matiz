@@ -9,7 +9,7 @@ gui:
     searchingActiveBorderColor:
       - "#d3a859"
     optionsTextColor:
-      - "#6496c2"
+      - "#76a6cf"
     selectedLineBgColor:
       - "#263c52"
     inactiveViewSelectedLineBgColor:

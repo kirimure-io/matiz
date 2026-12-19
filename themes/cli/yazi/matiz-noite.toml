@@ -6,9 +6,9 @@ cwd = { fg = "#56b6b2" }
 hovered = { fg = "#f5f8fa", bg = "#263c52", bold = true }
 preview_hovered = { underline = true, bg = "#1c2d3e" }
 find_keyword = { fg = "#d3a859", bold = true, italic = true }
-find_position = { fg = "#dc8a5b", bg = "reset", bold = true }
+find_position = { fg = "#e28b54", bg = "reset", bold = true }
 marker_copied = { fg = "#74b886", bg = "#74b886" }
-marker_cut = { fg = "#df7c7e", bg = "#df7c7e" }
+marker_cut = { fg = "#e57c84", bg = "#e57c84" }
 marker_selected = { fg = "#d3a859", bg = "#d3a859" }
 tab_active = { fg = "#121e2a", bg = "#6496c2", bold = true }
 tab_inactive = { fg = "#a8bac8", bg = "#1a2a3a" }
@@ -16,15 +16,15 @@ border_style = { fg = "#2d4459" }
 
 [status]
 separator_style = { fg = "#2d4459", bg = "#1a2a3a" }
-mode_normal = { fg = "#121e2a", bg = "#6496c2", bold = true }
+mode_normal = { fg = "#121e2a", bg = "#76a6cf", bold = true }
 mode_select = { fg = "#121e2a", bg = "#74b886", bold = true }
-mode_unset = { fg = "#121e2a", bg = "#dc8a5b", bold = true }
+mode_unset = { fg = "#121e2a", bg = "#e28b54", bold = true }
 progress_label = { fg = "#d2dde5", bold = true }
-progress_normal = { fg = "#6496c2", bg = "#1a2a3a" }
+progress_normal = { fg = "#76a6cf", bg = "#1a2a3a" }
 progress_error = { fg = "#df7c7e", bg = "#1a2a3a" }
-permissions_t = { fg = "#6496c2" }
+permissions_t = { fg = "#76a6cf" }
 permissions_r = { fg = "#d3a859" }
-permissions_w = { fg = "#df7c7e" }
+permissions_w = { fg = "#e57c84" }
 permissions_x = { fg = "#74b886" }
 permissions_s = { fg = "#7e95a8" }
 
@@ -35,7 +35,7 @@ inactive = { fg = "#d2dde5" }
 
 [input]
 border = { fg = "#6496c2" }
-title = { fg = "#6496c2", bold = true }
+title = { fg = "#76a6cf", bold = true }
 value = { fg = "#d2dde5" }
 selected = { bg = "#263c52" }
 
@@ -46,7 +46,7 @@ inactive = { fg = "#a8bac8" }
 
 [help]
 on = { fg = "#56b6b2" }
-run = { fg = "#cf82ab" }
+run = { fg = "#d083be" }
 desc = { fg = "#a8bac8" }
 hovered = { bg = "#263c52", bold = true }
 footer = { fg = "#7e95a8", bg = "#1a2a3a" }

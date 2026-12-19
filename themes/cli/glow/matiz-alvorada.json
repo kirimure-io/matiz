@@ -6,7 +6,7 @@
   },
   "code": {
     "background_color": "#efe4d4",
-    "color": "#a34c24",
+    "color": "#9f501a",
     "prefix": " ",
     "suffix": " "
   },
@@ -40,31 +40,31 @@
         "color": "#11696d"
       },
       "keyword": {
-        "color": "#913e68"
+        "color": "#8c3e75"
       },
       "keyword_namespace": {
         "color": "#5d4d91"
       },
       "keyword_reserved": {
-        "color": "#913e68"
+        "color": "#8c3e75"
       },
       "keyword_type": {
-        "color": "#825b18"
+        "color": "#7f5d14"
       },
       "literal": {
-        "color": "#a34c24"
+        "color": "#9f501a"
       },
       "literal_date": {
-        "color": "#a34c24"
+        "color": "#9f501a"
       },
       "literal_number": {
-        "color": "#a34c24"
+        "color": "#9f501a"
       },
       "literal_string": {
         "color": "#2e6945"
       },
       "literal_string_escape": {
-        "color": "#a34c24"
+        "color": "#9f501a"
       },
       "name": {
         "color": "#233340"
@@ -73,19 +73,19 @@
         "color": "#11696d"
       },
       "name_builtin": {
-        "color": "#a33e47"
+        "color": "#a63d49"
       },
       "name_class": {
-        "color": "#825b18"
+        "color": "#7f5d14"
       },
       "name_constant": {
-        "color": "#a34c24"
+        "color": "#9f501a"
       },
       "name_decorator": {
-        "color": "#825b18"
+        "color": "#7f5d14"
       },
       "name_exception": {
-        "color": "#a33e47"
+        "color": "#a63d49"
       },
       "name_function": {
         "color": "#2c4f6e"
@@ -121,7 +121,7 @@
     "margin": 2
   },
   "emph": {
-    "color": "#825b18",
+    "color": "#7f5d14",
     "italic": true
   },
   "enumeration": {
@@ -139,7 +139,7 @@
     "prefix": "## "
   },
   "h3": {
-    "color": "#825b18",
+    "color": "#7f5d14",
     "prefix": "### "
   },
   "h4": {
@@ -166,7 +166,7 @@
   "html_block": {},
   "html_span": {},
   "image": {
-    "color": "#913e68",
+    "color": "#8c3e75",
     "underline": true
   },
   "image_text": {

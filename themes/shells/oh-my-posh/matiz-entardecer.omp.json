@@ -38,21 +38,21 @@
   "console_title_template": "{{ .Folder }}",
   "final_space": true,
   "palette": {
-    "bg": "#202830",
-    "bg_alt": "#28323c",
-    "bg_visual": "#394856",
+    "bg": "#1e262e",
+    "bg_alt": "#252f39",
+    "bg_visual": "#323f4d",
     "coqueiro": "#74b886",
     "cursor_text": "#202830",
-    "dende": "#dc8a5b",
+    "dende": "#e28b54",
     "farol": "#d3a859",
     "fg": "#e0d6c6",
     "fg_muted": "#bcb2a2",
     "fg_subtle": "#8c949d",
-    "hibisco": "#cf82ab",
+    "hibisco": "#d083be",
     "jacaranda": "#a395d6",
     "lagoa": "#56b6b2",
-    "oceano": "#72a2cc",
-    "pitanga": "#df7c7e"
+    "oceano": "#76a6cf",
+    "pitanga": "#e57c84"
   },
   "version": 3
 }

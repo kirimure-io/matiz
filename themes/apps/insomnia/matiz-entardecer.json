@@ -4,12 +4,12 @@
   "theme": {
     "background": {
       "danger": "#df7c7e",
-      "default": "#202830",
+      "default": "#1e262e",
       "info": "#72a2cc",
       "notice": "#d3a859",
       "success": "#74b886",
       "surprise": "#a395d6",
-      "warning": "#dc8a5b"
+      "warning": "#e28b54"
     },
     "foreground": {
       "danger": "#202830",
@@ -24,20 +24,20 @@
       "default": "#bcb2a2",
       "lg": "#bcb2a2",
       "md": "#8c949d",
-      "sm": "#3d4247",
+      "sm": "#3b4045",
       "xl": "#efe7da",
-      "xs": "#33393f",
-      "xxs": "#2a3137"
+      "xs": "#31383d",
+      "xxs": "#282f36"
     },
     "styles": {
       "dialog": {
         "background": {
-          "default": "#313d49"
+          "default": "#2c3743"
         }
       },
       "paneHeader": {
         "background": {
-          "default": "#28323c"
+          "default": "#252f39"
         },
         "foreground": {
           "default": "#bcb2a2"
@@ -45,12 +45,12 @@
       },
       "sidebar": {
         "background": {
-          "default": "#28323c"
+          "default": "#252f39"
         }
       },
       "transparentOverlay": {
         "background": {
-          "default": "rgba(40, 50, 60, 0.85)"
+          "default": "rgba(37, 47, 57, 0.85)"
         }
       }
     }

@@ -31,10 +31,10 @@
   --color-alvorada-oceano: #2c4f6e;
   --color-alvorada-lagoa: #11696d;
   --color-alvorada-coqueiro: #2e6945;
-  --color-alvorada-farol: #825b18;
-  --color-alvorada-dende: #a34c24;
-  --color-alvorada-pitanga: #a33e47;
-  --color-alvorada-hibisco: #913e68;
+  --color-alvorada-farol: #7f5d14;
+  --color-alvorada-dende: #9f501a;
+  --color-alvorada-pitanga: #a63d49;
+  --color-alvorada-hibisco: #8c3e75;
   --color-alvorada-jacaranda: #5d4d91;
 
   /* Matiz Dia (09:30–16:30) */
@@ -45,24 +45,24 @@
   --color-dia-oceano: #2c4f6e;
   --color-dia-lagoa: #11696d;
   --color-dia-coqueiro: #2e6945;
-  --color-dia-farol: #825b18;
-  --color-dia-dende: #a34c24;
-  --color-dia-pitanga: #a33e47;
-  --color-dia-hibisco: #913e68;
+  --color-dia-farol: #7f5d14;
+  --color-dia-dende: #9f501a;
+  --color-dia-pitanga: #a63d49;
+  --color-dia-hibisco: #8c3e75;
   --color-dia-jacaranda: #5d4d91;
 
   /* Matiz Entardecer (16:30–20:00) */
-  --color-entardecer-bg: #202830;
-  --color-entardecer-bg-alt: #28323c;
+  --color-entardecer-bg: #1e262e;
+  --color-entardecer-bg-alt: #252f39;
   --color-entardecer-fg: #e0d6c6;
   --color-entardecer-fg-muted: #bcb2a2;
-  --color-entardecer-oceano: #72a2cc;
+  --color-entardecer-oceano: #76a6cf;
   --color-entardecer-lagoa: #56b6b2;
   --color-entardecer-coqueiro: #74b886;
   --color-entardecer-farol: #d3a859;
-  --color-entardecer-dende: #dc8a5b;
-  --color-entardecer-pitanga: #df7c7e;
-  --color-entardecer-hibisco: #cf82ab;
+  --color-entardecer-dende: #e28b54;
+  --color-entardecer-pitanga: #e57c84;
+  --color-entardecer-hibisco: #d083be;
   --color-entardecer-jacaranda: #a395d6;
 
   /* Matiz Noite (20:00–05:30) */
@@ -70,12 +70,12 @@
   --color-noite-bg-alt: #1a2a3a;
   --color-noite-fg: #d2dde5;
   --color-noite-fg-muted: #a8bac8;
-  --color-noite-oceano: #6496c2;
+  --color-noite-oceano: #76a6cf;
   --color-noite-lagoa: #56b6b2;
   --color-noite-coqueiro: #74b886;
   --color-noite-farol: #d3a859;
-  --color-noite-dende: #dc8a5b;
-  --color-noite-pitanga: #df7c7e;
-  --color-noite-hibisco: #cf82ab;
+  --color-noite-dende: #e28b54;
+  --color-noite-pitanga: #e57c84;
+  --color-noite-hibisco: #d083be;
   --color-noite-jacaranda: #a395d6;
 }

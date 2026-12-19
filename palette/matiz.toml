@@ -77,10 +77,10 @@ accent_warm = "#d3a859" # Pôr do Sol Farol (destaque decorativo de interface)
 oceano = "#2c4f6e"      # Azul: Baía de Todos-os-Santos (kirimure.io)
 lagoa = "#11696d"       # Ciano: Mar de Itapuã / Piscinas Naturais
 coqueiro = "#2e6945"    # Verde: Coqueiros da Orla e Mata Atlântica
-farol = "#825b18"       # Amarelo: Pôr do Sol no Farol da Barra (texto AA)
-dende = "#a34c24"       # Laranja: Azeite de Dendê / Caju
-pitanga = "#a33e47"     # Vermelho: Pitanga / Recifes de Coral
-hibisco = "#913e68"     # Magenta: Hibisco e Buganvília do Carmo
+farol = "#7f5d14"       # Amarelo: Pôr do Sol no Farol da Barra (texto AA)
+dende = "#9f501a"       # Laranja: Azeite de Dendê / Caju
+pitanga = "#a63d49"     # Vermelho: Pitanga / Recifes de Coral
+hibisco = "#8c3e75"     # Magenta: Hibisco e Buganvília do Carmo
 jacaranda = "#5d4d91"   # Violeta: Flor de Jacarandá / Açaí
 
 [variants.alvorada.accents_bright]
@@ -156,10 +156,10 @@ accent_warm = "#d3a859" # Pôr do Sol Farol (destaque decorativo de interface)
 oceano = "#2c4f6e"      # Azul: Baía de Todos-os-Santos (kirimure.io)
 lagoa = "#11696d"       # Ciano: Mar de Itapuã / Piscinas Naturais
 coqueiro = "#2e6945"    # Verde: Coqueiros da Orla e Mata Atlântica
-farol = "#825b18"       # Amarelo: Pôr do Sol no Farol da Barra (texto AA)
-dende = "#a34c24"       # Laranja: Azeite de Dendê / Caju
-pitanga = "#a33e47"     # Vermelho: Pitanga / Recifes de Coral
-hibisco = "#913e68"     # Magenta: Hibisco e Buganvília do Carmo
+farol = "#7f5d14"       # Amarelo: Pôr do Sol no Farol da Barra (texto AA)
+dende = "#9f501a"       # Laranja: Azeite de Dendê / Caju
+pitanga = "#a63d49"     # Vermelho: Pitanga / Recifes de Coral
+hibisco = "#8c3e75"     # Magenta: Hibisco e Buganvília do Carmo
 jacaranda = "#5d4d91"   # Violeta: Flor de Jacarandá / Açaí
 
 [variants.dia.accents_bright]
@@ -211,11 +211,11 @@ appearance = "dark"
 description = "Base crepuscular suave com tinta areia clara para aliviar o cansaço visual no fim da tarde."
 
 [variants.entardecer.surfaces]
-bg = "#202830"          # Baía ao crepúsculo
-bg_alt = "#28323c"      # Superfície do horizonte ao entardecer
-bg_elevated = "#313d49" # Painel ardósia elevado
-bg_hl = "#2d3945"       # Linha do cursor / destaque ativo
-bg_visual = "#394856"   # Destaque de seleção
+bg = "#1e262e"          # Baía ao crepúsculo
+bg_alt = "#252f39"      # Superfície do horizonte ao entardecer
+bg_elevated = "#2c3743" # Painel ardósia elevado
+bg_hl = "#28333e"       # Linha do cursor / destaque ativo
+bg_visual = "#323f4d"   # Destaque de seleção
 border = "#3d4a57"
 border_accent = "#b88d42"
 
@@ -232,13 +232,13 @@ accent = "#72a2cc"      # Oceano Brisa elevado (AA em bg e bg_alt)
 accent_warm = "#d3a859" # Pôr do Sol Farol (âncora kirimure.io)
 
 [variants.entardecer.accents]
-oceano = "#72a2cc"      # Azul: Baía de Todos-os-Santos (AA em bg e bg_alt)
+oceano = "#76a6cf"      # Azul: Baía de Todos-os-Santos (equilibrado em bg/elev/vis)
 lagoa = "#56b6b2"       # Ciano: Mar de Itapuã luminoso
 coqueiro = "#74b886"    # Verde: Coqueiros ao entardecer
 farol = "#d3a859"       # Amarelo: Pôr do Sol Farol (kirimure.io)
-dende = "#dc8a5b"       # Laranja: Azeite de Dendê / Entardecer
-pitanga = "#df7c7e"     # Vermelho: Pitanga / Coral suave
-hibisco = "#cf82ab"     # Magenta: Hibisco e Buganvília suave
+dende = "#e28b54"       # Laranja: Azeite de Dendê / Entardecer
+pitanga = "#e57c84"     # Vermelho: Pitanga / Coral suave
+hibisco = "#d083be"     # Magenta: Hibisco e Buganvília suave
 jacaranda = "#a395d6"   # Violeta: Jacarandá / Crepúsculo
 
 [variants.entardecer.accents_bright]
@@ -311,13 +311,13 @@ accent = "#6496c2"      # Oceano Brisa (âncora kirimure.io)
 accent_warm = "#d3a859" # Pôr do Sol Farol (âncora kirimure.io)
 
 [variants.noite.accents]
-oceano = "#6496c2"      # Azul: Oceano Brisa (kirimure.io)
+oceano = "#76a6cf"      # Azul: Baía de Todos-os-Santos (equilibrado com farol)
 lagoa = "#56b6b2"       # Ciano: Mar de Itapuã sob a lua
 coqueiro = "#74b886"    # Verde: Coqueiros da Orla
 farol = "#d3a859"       # Amarelo: Farol da Barra (kirimure.io)
-dende = "#dc8a5b"       # Laranja: Azeite de Dendê / Caju
-pitanga = "#df7c7e"     # Vermelho: Pitanga / Coral suave
-hibisco = "#cf82ab"     # Magenta: Hibisco e Buganvília
+dende = "#e28b54"       # Laranja: Azeite de Dendê / Caju
+pitanga = "#e57c84"     # Vermelho: Pitanga / Coral suave
+hibisco = "#d083be"     # Magenta: Hibisco e Buganvília
 jacaranda = "#a395d6"   # Violeta: Jacarandá / Açaí
 
 [variants.noite.accents_bright]

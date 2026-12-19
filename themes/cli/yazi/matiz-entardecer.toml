@@ -3,50 +3,50 @@
 
 [manager]
 cwd = { fg = "#56b6b2" }
-hovered = { fg = "#efe7da", bg = "#394856", bold = true }
-preview_hovered = { underline = true, bg = "#2d3945" }
+hovered = { fg = "#efe7da", bg = "#323f4d", bold = true }
+preview_hovered = { underline = true, bg = "#28333e" }
 find_keyword = { fg = "#d3a859", bold = true, italic = true }
-find_position = { fg = "#dc8a5b", bg = "reset", bold = true }
+find_position = { fg = "#e28b54", bg = "reset", bold = true }
 marker_copied = { fg = "#74b886", bg = "#74b886" }
-marker_cut = { fg = "#df7c7e", bg = "#df7c7e" }
+marker_cut = { fg = "#e57c84", bg = "#e57c84" }
 marker_selected = { fg = "#d3a859", bg = "#d3a859" }
 tab_active = { fg = "#202830", bg = "#72a2cc", bold = true }
-tab_inactive = { fg = "#bcb2a2", bg = "#28323c" }
+tab_inactive = { fg = "#bcb2a2", bg = "#252f39" }
 border_style = { fg = "#3d4a57" }
 
 [status]
-separator_style = { fg = "#3d4a57", bg = "#28323c" }
-mode_normal = { fg = "#202830", bg = "#72a2cc", bold = true }
+separator_style = { fg = "#3d4a57", bg = "#252f39" }
+mode_normal = { fg = "#202830", bg = "#76a6cf", bold = true }
 mode_select = { fg = "#202830", bg = "#74b886", bold = true }
-mode_unset = { fg = "#202830", bg = "#dc8a5b", bold = true }
+mode_unset = { fg = "#202830", bg = "#e28b54", bold = true }
 progress_label = { fg = "#e0d6c6", bold = true }
-progress_normal = { fg = "#72a2cc", bg = "#28323c" }
-progress_error = { fg = "#df7c7e", bg = "#28323c" }
-permissions_t = { fg = "#72a2cc" }
+progress_normal = { fg = "#76a6cf", bg = "#252f39" }
+progress_error = { fg = "#df7c7e", bg = "#252f39" }
+permissions_t = { fg = "#76a6cf" }
 permissions_r = { fg = "#d3a859" }
-permissions_w = { fg = "#df7c7e" }
+permissions_w = { fg = "#e57c84" }
 permissions_x = { fg = "#74b886" }
 permissions_s = { fg = "#8c949d" }
 
 [select]
 border = { fg = "#72a2cc" }
-active = { fg = "#efe7da", bg = "#394856", bold = true }
+active = { fg = "#efe7da", bg = "#323f4d", bold = true }
 inactive = { fg = "#e0d6c6" }
 
 [input]
 border = { fg = "#72a2cc" }
-title = { fg = "#72a2cc", bold = true }
+title = { fg = "#76a6cf", bold = true }
 value = { fg = "#e0d6c6" }
-selected = { bg = "#394856" }
+selected = { bg = "#323f4d" }
 
 [completion]
 border = { fg = "#3d4a57" }
-active = { fg = "#efe7da", bg = "#394856", bold = true }
+active = { fg = "#efe7da", bg = "#323f4d", bold = true }
 inactive = { fg = "#bcb2a2" }
 
 [help]
 on = { fg = "#56b6b2" }
-run = { fg = "#cf82ab" }
+run = { fg = "#d083be" }
 desc = { fg = "#bcb2a2" }
-hovered = { bg = "#394856", bold = true }
-footer = { fg = "#8c949d", bg = "#28323c" }
+hovered = { bg = "#323f4d", bold = true }
+footer = { fg = "#8c949d", bg = "#252f39" }
