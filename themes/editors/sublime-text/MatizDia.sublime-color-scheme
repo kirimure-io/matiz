@@ -1,0 +1,181 @@
+{
+  "author": "Matiz (kirimure.io)",
+  "globals": {
+    "accent": "var(accent)",
+    "active_guide": "#c79e54",
+    "background": "var(bg)",
+    "block_caret": "rgba(44, 79, 110, 0.45)",
+    "bracket_contents_foreground": "var(farol)",
+    "bracket_contents_options": "underline",
+    "brackets_foreground": "var(accent)",
+    "brackets_options": "underline",
+    "caret": "var(cursor)",
+    "find_highlight": "#cdbea4",
+    "find_highlight_foreground": "var(fg_bright)",
+    "foreground": "var(fg)",
+    "guide": "var(border)",
+    "gutter": "var(bg)",
+    "gutter_foreground": "var(fg_subtle)",
+    "gutter_foreground_highlight": "var(fg)",
+    "inactive_selection": "#dde4e6",
+    "line_highlight": "var(bg_hl)",
+    "misspelling": "var(error)",
+    "selection": "var(bg_visual)",
+    "selection_border": "var(border)",
+    "shadow": "rgba(0, 0, 0, 0.25)",
+    "stack_guide": "#dec9a2"
+  },
+  "name": "Matiz Dia",
+  "rules": [
+    {
+      "font_style": "italic",
+      "foreground": "var(fg_subtle)",
+      "name": "Comentários",
+      "scope": "comment, punctuation.definition.comment"
+    },
+    {
+      "foreground": "var(coqueiro)",
+      "name": "Strings",
+      "scope": "string, string.quoted, string.template"
+    },
+    {
+      "foreground": "var(lagoa)",
+      "name": "Sequências de escape",
+      "scope": "constant.character.escape, string.regexp"
+    },
+    {
+      "foreground": "var(dende)",
+      "name": "Números e constantes",
+      "scope": "constant.numeric, constant.language, constant.other"
+    },
+    {
+      "font_style": "bold",
+      "foreground": "var(jacaranda)",
+      "name": "Palavras-chave e armazenamento",
+      "scope": "keyword, storage.type, storage.modifier"
+    },
+    {
+      "foreground": "var(lagoa)",
+      "name": "Operadores",
+      "scope": "keyword.operator"
+    },
+    {
+      "foreground": "var(oceano)",
+      "name": "Funções e métodos",
+      "scope": "entity.name.function, support.function, meta.function-call variable.function"
+    },
+    {
+      "foreground": "var(farol)",
+      "name": "Classes, tipos e interfaces",
+      "scope": "entity.name.class, entity.name.type, entity.name.struct, support.type, support.class"
+    },
+    {
+      "foreground": "var(pitanga)",
+      "name": "Parâmetros",
+      "scope": "variable.parameter"
+    },
+    {
+      "foreground": "var(hibisco)",
+      "name": "Propriedades e campos",
+      "scope": "variable.other.member, meta.object-literal.key, entity.other.attribute-name"
+    },
+    {
+      "foreground": "var(pitanga)",
+      "name": "Tags HTML/XML",
+      "scope": "entity.name.tag"
+    },
+    {
+      "foreground": "var(fg_muted)",
+      "name": "Pontuação",
+      "scope": "punctuation"
+    },
+    {
+      "font_style": "bold",
+      "foreground": "var(oceano)",
+      "name": "Markdown títulos",
+      "scope": "markup.heading"
+    },
+    {
+      "font_style": "italic",
+      "foreground": "var(hibisco)",
+      "name": "Markdown ênfase",
+      "scope": "markup.italic"
+    },
+    {
+      "font_style": "bold",
+      "foreground": "var(dende)",
+      "name": "Markdown negrito",
+      "scope": "markup.bold"
+    },
+    {
+      "foreground": "var(lagoa)",
+      "name": "Markdown links",
+      "scope": "markup.underline.link"
+    },
+    {
+      "foreground": "var(coqueiro)",
+      "name": "Markdown código",
+      "scope": "markup.inline.raw, markup.raw"
+    },
+    {
+      "background": "var(diff_add_bg)",
+      "foreground": "var(diff_add)",
+      "name": "Diff adicionado",
+      "scope": "markup.inserted, diff.inserted"
+    },
+    {
+      "background": "var(diff_chg_bg)",
+      "foreground": "var(diff_change)",
+      "name": "Diff alterado",
+      "scope": "markup.changed, diff.changed"
+    },
+    {
+      "background": "var(diff_del_bg)",
+      "foreground": "var(diff_delete)",
+      "name": "Diff removido",
+      "scope": "markup.deleted, diff.deleted"
+    },
+    {
+      "foreground": "var(error)",
+      "name": "Inválido / erro",
+      "scope": "invalid, invalid.illegal"
+    },
+    {
+      "foreground": "var(warn)",
+      "name": "Depreciado / aviso",
+      "scope": "invalid.deprecated"
+    }
+  ],
+  "variables": {
+    "accent": "#2c4f6e",
+    "bg": "#f5f4f0",
+    "bg_alt": "#edf3f5",
+    "bg_elevated": "#ffffff",
+    "bg_hl": "#dce5e8",
+    "bg_visual": "#cddae0",
+    "border": "#cbd7dc",
+    "coqueiro": "#2e6945",
+    "cursor": "#2c4f6e",
+    "dende": "#a34c24",
+    "diff_add": "#2e6945",
+    "diff_add_bg": "#d5ded5",
+    "diff_change": "#825b18",
+    "diff_chg_bg": "#e3dccd",
+    "diff_del_bg": "#e8d7d5",
+    "diff_delete": "#a33e47",
+    "error": "#a33e47",
+    "farol": "#825b18",
+    "fg": "#1a2a3a",
+    "fg_bright": "#121e2a",
+    "fg_muted": "#4a5568",
+    "fg_subtle": "#5e6d7d",
+    "hibisco": "#913e68",
+    "info": "#2c4f6e",
+    "jacaranda": "#5d4d91",
+    "lagoa": "#11696d",
+    "oceano": "#2c4f6e",
+    "ok": "#2e6945",
+    "pitanga": "#a33e47",
+    "warn": "#825b18"
+  }
+}

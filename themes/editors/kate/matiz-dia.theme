@@ -1,0 +1,142 @@
+{
+  "editor-colors": {
+    "BackgroundColor": "#f5f4f0",
+    "BracketMatching": "#c5ccd1",
+    "CodeFolding": "#edf3f5",
+    "CurrentLine": "#dce5e8",
+    "CurrentLineNumber": "#1a2a3a",
+    "IconBorder": "#f5f4f0",
+    "IndentationLine": "#cbd7dc",
+    "LineNumbers": "#5e6d7d",
+    "MarkBookmark": "#2c4f6e",
+    "MarkBreakpointActive": "#a33e47",
+    "MarkError": "#a33e47",
+    "MarkWarning": "#825b18",
+    "ModifiedLines": "#825b18",
+    "ReplaceHighlight": "#bdcdc0",
+    "SavedLines": "#2e6945",
+    "SearchHighlight": "#d5c9b4",
+    "Separator": "#cbd7dc",
+    "SpellChecking": "#a33e47",
+    "TabMarker": "#5e6d7d",
+    "TemplateBackground": "#edf3f5",
+    "TextSelection": "#cddae0",
+    "WordWrapMarker": "#cbd7dc"
+  },
+  "metadata": {
+    "copyright": [
+      "Matiz (kirimure.io)"
+    ],
+    "license": "MIT",
+    "name": "Matiz Dia",
+    "revision": 1
+  },
+  "text-styles": {
+    "Alert": {
+      "bold": true,
+      "text-color": "#a33e47"
+    },
+    "Annotation": {
+      "italic": true,
+      "text-color": "#913e68"
+    },
+    "Attribute": {
+      "text-color": "#825b18"
+    },
+    "BaseN": {
+      "text-color": "#a34c24"
+    },
+    "BuiltIn": {
+      "text-color": "#11696d"
+    },
+    "Char": {
+      "text-color": "#11696d"
+    },
+    "Comment": {
+      "italic": true,
+      "text-color": "#5e6d7d"
+    },
+    "CommentVar": {
+      "italic": true,
+      "text-color": "#a33e47"
+    },
+    "Constant": {
+      "bold": true,
+      "text-color": "#a34c24"
+    },
+    "ControlFlow": {
+      "bold": true,
+      "text-color": "#5d4d91"
+    },
+    "DataType": {
+      "text-color": "#825b18"
+    },
+    "DecVal": {
+      "text-color": "#a34c24"
+    },
+    "Documentation": {
+      "italic": true,
+      "text-color": "#4a5568"
+    },
+    "Error": {
+      "bold": true,
+      "text-color": "#a33e47"
+    },
+    "Extension": {
+      "text-color": "#2c4f6e"
+    },
+    "Float": {
+      "text-color": "#a34c24"
+    },
+    "Function": {
+      "text-color": "#2c4f6e"
+    },
+    "Import": {
+      "text-color": "#5d4d91"
+    },
+    "Information": {
+      "bold": true,
+      "text-color": "#2c4f6e"
+    },
+    "Keyword": {
+      "bold": true,
+      "text-color": "#5d4d91"
+    },
+    "Normal": {
+      "selected-text-color": "#121e2a",
+      "text-color": "#1a2a3a"
+    },
+    "Operator": {
+      "text-color": "#11696d"
+    },
+    "Others": {
+      "text-color": "#4a5568"
+    },
+    "Preprocessor": {
+      "text-color": "#913e68"
+    },
+    "RegionMarker": {
+      "bold": true,
+      "text-color": "#825b18"
+    },
+    "SpecialChar": {
+      "text-color": "#11696d"
+    },
+    "SpecialString": {
+      "text-color": "#11696d"
+    },
+    "String": {
+      "text-color": "#2e6945"
+    },
+    "Variable": {
+      "text-color": "#a33e47"
+    },
+    "VerbatimString": {
+      "text-color": "#2e6945"
+    },
+    "Warning": {
+      "bold": true,
+      "text-color": "#825b18"
+    }
+  }
+}
