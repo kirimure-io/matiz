@@ -25,7 +25,7 @@ func makeFile(relPath, content string, exec bool) GeneratedFile {
 	}
 }
 
-// GenerateAllFiles retorna todos os 76 arquivos gerados em memória.
+// GenerateAllFiles retorna todos os 237 arquivos gerados em memória.
 func GenerateAllFiles(p *palette.Palette) ([]GeneratedFile, error) {
 	var files []GeneratedFile
 	files = append(files, generateTerminals(p)...)
@@ -40,7 +40,67 @@ func GenerateAllFiles(p *palette.Palette) ([]GeneratedFile, error) {
 		return nil, err
 	}
 	files = append(files, w...)
+	w1, err := generateWave1(p)
+	if err != nil {
+		return nil, err
+	}
+	files = append(files, w1...)
+	w2, err := generateWave2(p)
+	if err != nil {
+		return nil, err
+	}
+	files = append(files, w2...)
+	w3, err := generateWave3(p)
+	if err != nil {
+		return nil, err
+	}
+	files = append(files, w3...)
+	w4, err := generateWave4(p)
+	if err != nil {
+		return nil, err
+	}
+	files = append(files, w4...)
 	return files, nil
+}
+
+// Export devolve o conteúdo gerado para um formato e variante específicos,
+// facilitando scripts e integrações da comunidade (`matiz export`).
+func Export(p *palette.Palette, format, variantKey string) (string, error) {
+	if _, ok := p.Variants[variantKey]; !ok {
+		return "", fmt.Errorf("variante inválida: %q (use alvorada, dia, entardecer ou noite)", variantKey)
+	}
+	format = strings.ToLower(strings.TrimSpace(format))
+	files, err := GenerateAllFiles(p)
+	if err != nil {
+		return "", err
+	}
+	v := p.Variants[variantKey]
+	pascal := strings.ToLower(v.PascalName())
+	for _, f := range files {
+		rel := strings.ToLower(f.RelPath)
+		parts := strings.Split(rel, "/")
+		// Casa por nome do diretório de ferramenta (ex.: "themes/cli/btop/..." ou "themes/editors/kate/...").
+		hasFormat := false
+		for _, seg := range parts {
+			if seg == format {
+				hasFormat = true
+				break
+			}
+		}
+		if hasFormat && (strings.Contains(rel, "-"+variantKey) || strings.Contains(rel, "_"+variantKey) || strings.Contains(rel, "matiz"+pascal)) {
+			return f.Content, nil
+		}
+	}
+	// Formatos globais (single-file com as 4 variantes) ou sem variante no nome.
+	for _, f := range files {
+		rel := strings.ToLower(f.RelPath)
+		for _, seg := range strings.Split(rel, "/") {
+			if seg == format {
+				return f.Content, nil
+			}
+		}
+	}
+	return "", fmt.Errorf("formato não encontrado: %q", format)
 }
 
 // BuildThemeMap retorna um mapa caminho-relativo -> conteúdo (ex.: "terminals/ghostty/matiz-noite")

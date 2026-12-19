@@ -21,8 +21,8 @@ func TestBuildAllOutputsAndSyntax(t *testing.T) {
 	if err != nil {
 		t.Fatalf("BuildAll() erro: %v", err)
 	}
-	if len(written) != 84 {
-		t.Fatalf("esperado 84 arquivos, obtido %d", len(written))
+	if len(written) != 237 {
+		t.Fatalf("esperado 237 arquivos, obtido %d", len(written))
 	}
 
 	for _, full := range written {
@@ -34,20 +34,35 @@ func TestBuildAllOutputsAndSyntax(t *testing.T) {
 			t.Fatalf("arquivo vazio: %s", full)
 		}
 		switch filepath.Ext(full) {
-		case ".json":
+		case ".json", ".sublime-color-scheme":
 			var obj map[string]any
 			if err := json.Unmarshal(data, &obj); err != nil {
 				t.Fatalf("JSON inválido em %s: %v", full, err)
 			}
-		case ".tmTheme":
+		case ".theme":
+			// Kate usa JSON; btop usa formato próprio chave="valor".
+			if strings.Contains(full, string(filepath.Separator)+"kate"+string(filepath.Separator)) {
+				var obj map[string]any
+				if err := json.Unmarshal(data, &obj); err != nil {
+					t.Fatalf("JSON Kate inválido em %s: %v", full, err)
+				}
+			}
+		case ".tmTheme", ".itermcolors", ".terminal", ".xccolortheme":
+			var node struct {
+				XMLName xml.Name
+			}
+			if err := xml.Unmarshal(data, &node); err != nil {
+				t.Fatalf("XML plist inválido em %s: %v", full, err)
+			}
+			if node.XMLName.Local != "plist" {
+				t.Fatalf("raiz XML inesperada em %s: %s", full, node.XMLName.Local)
+			}
+		case ".icls", ".xml":
 			var node struct {
 				XMLName xml.Name
 			}
 			if err := xml.Unmarshal(data, &node); err != nil {
 				t.Fatalf("XML inválido em %s: %v", full, err)
-			}
-			if node.XMLName.Local != "plist" {
-				t.Fatalf("raiz XML inesperada em %s: %s", full, node.XMLName.Local)
 			}
 		}
 	}

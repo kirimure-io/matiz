@@ -33,6 +33,8 @@ func main() {
 		err = cmdAudit()
 	case "build":
 		err = cmdBuild(os.Args[2:])
+	case "export":
+		err = cmdExport(os.Args[2:])
 	case "install":
 		err = cmdInstall(os.Args[2:])
 	case "solar":
@@ -65,8 +67,10 @@ Comandos:
   solar     Ajusta as cores conforme o nascer/pôr do sol (100% offline)
             Opções: --status, --apply <variante>, --no-notify, --dry-run
   audit     Executa as 52 verificações de WCAG 2.1, OKLCH e ergonomia OLED
-  build     Gera os 76 arquivos em themes/ e docs/ (index.html e ciencia.html)
+  build     Gera os 237 arquivos em themes/ e docs/ (index.html e ciencia.html)
             Opções: --out <diretório> (padrão: .)
+  export    Exporta um formato/variante específico para stdout
+            Opções: --format <ferramenta> --variant <alvorada|dia|entardecer|noite>
   version   Exibe a versão do binário
   help      Exibe esta ajuda`)
 }
@@ -102,6 +106,28 @@ func cmdBuild(args []string) error {
 	for _, path := range written {
 		fmt.Println("  -", path)
 	}
+	return nil
+}
+
+func cmdExport(args []string) error {
+	fs := flag.NewFlagSet("export", flag.ContinueOnError)
+	format := fs.String("format", "", "formato/ferramenta (ex.: ghostty, btop, glow, zellij, fish, obsidian)")
+	variant := fs.String("variant", "noite", "variante (alvorada|dia|entardecer|noite)")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if *format == "" {
+		return fmt.Errorf("informe --format <ferramenta>")
+	}
+	pal, err := palette.LoadDefault()
+	if err != nil {
+		return err
+	}
+	out, err := generators.Export(pal, *format, *variant)
+	if err != nil {
+		return err
+	}
+	fmt.Print(out)
 	return nil
 }
 
