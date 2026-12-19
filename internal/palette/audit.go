@@ -92,6 +92,18 @@ func AuditVariant(v *Variant) []CheckResult {
 		Passed:  lSpread <= AccentMaxLSpread,
 	})
 
+	// Garante leitura de ANSI white e bright_white contra bg (evita claro-sobre-claro em temas claros).
+	for _, slot := range []string{"white", "bright_white"} {
+		hx := v.ANSI[slot]
+		cr := color.ContrastRatio(hx, bg)
+		results = append(results, CheckResult{
+			Variant: v.Key,
+			Item:    "ansi:" + slot,
+			Detail:  fmt.Sprintf("%s em %s CR=%.2f:1 (>= %.1f)", hx, bg, cr, AccentCRBGMin),
+			Passed:  cr >= AccentCRBGMin,
+		})
+	}
+
 	return results
 }
 

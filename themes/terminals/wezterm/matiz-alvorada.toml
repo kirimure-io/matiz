@@ -9,8 +9,8 @@ selection_fg = "#1a2a3a"
 selection_bg = "#dfd2bf"
 scrollbar_thumb = "#d5c6b1"
 split = "#d5c6b1"
-ansi = ["#233340", "#a33e47", "#2e6945", "#825b18", "#2c4f6e", "#913e68", "#11696d", "#e8d4b8"]
-brights = ["#606e7d", "#b54b54", "#3a7d55", "#9c6f22", "#3b668d", "#a54d7a", "#197e83", "#fcf8f2"]
+ansi = ["#233340", "#a33e47", "#2e6945", "#825b18", "#2c4f6e", "#913e68", "#11696d", "#52606d"]
+brights = ["#606e7d", "#b54b54", "#3a7d55", "#9c6f22", "#3b668d", "#a54d7a", "#197e83", "#334250"]
 
 [metadata]
 name = "Matiz Alvorada"

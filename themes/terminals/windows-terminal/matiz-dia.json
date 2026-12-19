@@ -8,7 +8,7 @@
   "brightGreen": "#3a7d55",
   "brightPurple": "#a54d7a",
   "brightRed": "#b54b54",
-  "brightWhite": "#ffffff",
+  "brightWhite": "#2d3c4b",
   "brightYellow": "#9c6f22",
   "cursorColor": "#2c4f6e",
   "cyan": "#11696d",
@@ -18,6 +18,6 @@
   "purple": "#913e68",
   "red": "#a33e47",
   "selectionBackground": "#cddae0",
-  "white": "#dce5e8",
+  "white": "#4f5e6d",
   "yellow": "#825b18"
 }

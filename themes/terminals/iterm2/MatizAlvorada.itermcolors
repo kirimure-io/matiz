@@ -99,13 +99,13 @@
 		<key>Alpha Component</key>
 		<real>1</real>
 		<key>Blue Component</key>
-		<real>0.721569</real>
+		<real>0.427451</real>
 		<key>Color Space</key>
 		<string>sRGB</string>
 		<key>Green Component</key>
-		<real>0.831373</real>
+		<real>0.376471</real>
 		<key>Red Component</key>
-		<real>0.909804</real>
+		<real>0.321569</real>
 	</dict>
 	<key>Ansi 8 Color</key>
 	<dict>
@@ -203,13 +203,13 @@
 		<key>Alpha Component</key>
 		<real>1</real>
 		<key>Blue Component</key>
-		<real>0.949020</real>
+		<real>0.313725</real>
 		<key>Color Space</key>
 		<string>sRGB</string>
 		<key>Green Component</key>
-		<real>0.972549</real>
+		<real>0.258824</real>
 		<key>Red Component</key>
-		<real>0.988235</real>
+		<real>0.200000</real>
 	</dict>
 	<key>Background Color</key>
 	<dict>

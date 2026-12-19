@@ -170,13 +170,13 @@
 		<key>Color Space</key>
 		<string>sRGB</string>
 		<key>Hex</key>
-		<string>#e8d4b8</string>
+		<string>#52606d</string>
 		<key>Red</key>
-		<string>232</string>
+		<string>82</string>
 		<key>Green</key>
-		<string>212</string>
+		<string>96</string>
 		<key>Blue</key>
-		<string>184</string>
+		<string>109</string>
 	</dict>
 	<key>ANSIBrightBlackColor</key>
 	<dict>
@@ -274,13 +274,13 @@
 		<key>Color Space</key>
 		<string>sRGB</string>
 		<key>Hex</key>
-		<string>#fcf8f2</string>
+		<string>#334250</string>
 		<key>Red</key>
-		<string>252</string>
+		<string>51</string>
 		<key>Green</key>
-		<string>248</string>
+		<string>66</string>
 		<key>Blue</key>
-		<string>242</string>
+		<string>80</string>
 	</dict>
 </dict>
 </plist>

@@ -9,8 +9,8 @@ selection_fg = "#121e2a"
 selection_bg = "#cddae0"
 scrollbar_thumb = "#cbd7dc"
 split = "#cbd7dc"
-ansi = ["#1a2a3a", "#a33e47", "#2e6945", "#825b18", "#2c4f6e", "#913e68", "#11696d", "#dce5e8"]
-brights = ["#5e6d7d", "#b54b54", "#3a7d55", "#9c6f22", "#3b668d", "#a54d7a", "#197e83", "#ffffff"]
+ansi = ["#1a2a3a", "#a33e47", "#2e6945", "#825b18", "#2c4f6e", "#913e68", "#11696d", "#4f5e6d"]
+brights = ["#5e6d7d", "#b54b54", "#3a7d55", "#9c6f22", "#3b668d", "#a54d7a", "#197e83", "#2d3c4b"]
 
 [metadata]
 name = "Matiz Dia"
