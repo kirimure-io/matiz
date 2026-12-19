@@ -14,14 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar repositório com histórico completo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Configurar Go 1.24
-        uses: actions/setup-go@v5
+      - name: Configurar Go 1.27
+        uses: actions/setup-go@v7
         with:
-          go-version: "1.24"
+          go-version: "1.27"
 
       - name: Extrair nome do repositório
         run: echo "GITHUB_REPO_NAME=${GITHUB_REPOSITORY#*/}" >> "${GITHUB_ENV}"
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Baixar checksums.txt da Release
         env:
@@ -79,7 +79,7 @@ jobs:
             /tmp/manifests/kirimure.Matiz.installer.yaml
 
       - name: Publicar Chocolatey artifact para o job Windows
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: chocolatey-sources
           path: /tmp/manifests/chocolatey
@@ -90,7 +90,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Baixar fontes do pacote Chocolatey
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: chocolatey-sources
           path: choco
@@ -125,12 +125,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Configurar Go 1.24
-        uses: actions/setup-go@v5
+      - name: Configurar Go 1.27
+        uses: actions/setup-go@v7
         with:
-          go-version: "1.24"
+          go-version: "1.27"
 
       - name: Compilar binário linux/amd64
         run: |
@@ -163,7 +163,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq flatpak flatpak-builder
           flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-          flatpak install --user -y flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.08
+          flatpak install --user -y flathub org.freedesktop.Platform//26.08 org.freedesktop.Sdk//26.08
           flatpak-builder --user --force-clean --repo=/tmp/flatpak-repo /tmp/flatpak-build packaging/flatpak/io.kirimure.Matiz.yml
           flatpak build-bundle /tmp/flatpak-repo "io.kirimure.Matiz_${VERSION}_x86_64.flatpak" io.kirimure.Matiz
 
@@ -184,12 +184,12 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Baixar repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Configurar Go 1.24
-        uses: actions/setup-go@v5
+      - name: Configurar Go 1.27
+        uses: actions/setup-go@v7
         with:
-          go-version: "1.24"
+          go-version: "1.27"
 
       - name: Compilar binário universal (arm64 + amd64)
         run: |

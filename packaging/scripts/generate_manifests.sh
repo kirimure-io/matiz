@@ -110,7 +110,7 @@ PackageIdentifier: kirimure.Matiz
 PackageVersion: ${VERSION}
 DefaultLocale: pt-BR
 ManifestType: version
-ManifestVersion: 1.9.0
+ManifestVersion: 1.12.0
 EOF
 
 cat > "${OUT_DIR}/kirimure.Matiz.locale.pt-BR.yaml" <<EOF
@@ -135,7 +135,7 @@ Tags:
   - terminal
   - salvador
 ManifestType: defaultLocale
-ManifestVersion: 1.9.0
+ManifestVersion: 1.12.0
 EOF
 
 cat > "${OUT_DIR}/kirimure.Matiz.installer.yaml" <<EOF
@@ -155,7 +155,7 @@ Installers:
     InstallerUrl: ${BASE_URL}/${WIN_ARM64}
     InstallerSha256: ${SHA_WIN_ARM64}
 ManifestType: installer
-ManifestVersion: 1.9.0
+ManifestVersion: 1.12.0
 EOF
 
 # ── Chocolatey Package Sources ───────────────────────────────────────────────
