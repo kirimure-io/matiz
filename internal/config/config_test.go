@@ -1,0 +1,142 @@
+package config
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestDefaultConfigAndCities(t *testing.T) {
+	cfg := DefaultConfig()
+	if cfg.Location.Name != "Salvador, BA" {
+		t.Fatalf("expected Salvador, BA, got %q", cfg.Location.Name)
+	}
+	if cfg.InstallMode != "copy" {
+		t.Fatalf("expected copy install mode, got %q", cfg.InstallMode)
+	}
+	if cfg.EditConfigs {
+		t.Fatalf("expected EditConfigs=false by default")
+	}
+	if !cfg.NotifyHydration {
+		t.Fatalf("expected NotifyHydration=true by default")
+	}
+
+	if len(Cities) < 20 {
+		t.Fatalf("expected at least 20 curated cities, got %d", len(Cities))
+	}
+	seen := make(map[string]bool, len(Cities))
+	for _, c := range Cities {
+		if strings.TrimSpace(c.Name) == "" {
+			t.Fatalf("city with empty name: %+v", c)
+		}
+		if seen[c.Name] {
+			t.Fatalf("duplicate city name: %q", c.Name)
+		}
+		seen[c.Name] = true
+		if c.Latitude < -90 || c.Latitude > 90 {
+			t.Fatalf("invalid latitude for %s: %f", c.Name, c.Latitude)
+		}
+		if c.Longitude < -180 || c.Longitude > 180 {
+			t.Fatalf("invalid longitude for %s: %f", c.Name, c.Longitude)
+		}
+	}
+}
+
+func TestLoadFromMissingInvalidAndRoundTrip(t *testing.T) {
+	tmp := t.TempDir()
+	missing := filepath.Join(tmp, "does-not-exist.json")
+
+	cfg, err := LoadFrom(missing)
+	if err != nil {
+		t.Fatalf("expected nil error for missing file, got %v", err)
+	}
+	if cfg.Location.Name != "Salvador, BA" {
+		t.Fatalf("expected default config for missing file, got %+v", cfg)
+	}
+
+	invalid := filepath.Join(tmp, "bad.json")
+	if err := os.WriteFile(invalid, []byte("{not valid json"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LoadFrom(invalid); err == nil {
+		t.Fatalf("expected error on invalid JSON")
+	}
+
+	target := filepath.Join(tmp, "nested", "config.json")
+	want := Config{
+		Location:        Location{Name: "Lisboa, PT", Latitude: 38.7223, Longitude: -9.1393},
+		InstallMode:     "symlink",
+		ThemesDir:       "/tmp/matiz/themes",
+		EditConfigs:     true,
+		Tools:           []string{"ghostty", "neovim", "plasma6"},
+		NotifyHydration: false,
+		OnSwitch:        "echo switched",
+	}
+	if err := SaveTo(target, want); err != nil {
+		t.Fatalf("SaveTo failed: %v", err)
+	}
+	if _, err := os.Stat(target + ".tmp"); !os.IsNotExist(err) {
+		t.Fatalf("expected no leftover .tmp file after atomic write")
+	}
+
+	got, err := LoadFrom(target)
+	if err != nil {
+		t.Fatalf("LoadFrom failed: %v", err)
+	}
+	if got.Location != want.Location ||
+		got.InstallMode != want.InstallMode ||
+		got.ThemesDir != want.ThemesDir ||
+		got.EditConfigs != want.EditConfigs ||
+		got.NotifyHydration != want.NotifyHydration ||
+		got.OnSwitch != want.OnSwitch ||
+		len(got.Tools) != len(want.Tools) {
+		t.Fatalf("roundtrip mismatch:\ngot:  %+v\nwant: %+v", got, want)
+	}
+}
+
+func TestEnvConfigStateAndCurrentRoundTrip(t *testing.T) {
+	tmp := t.TempDir()
+	t.Setenv("XDG_CONFIG_HOME", tmp)
+	t.Setenv("HOME", tmp)
+
+	dir, err := Dir()
+	if err != nil {
+		t.Fatalf("Dir failed: %v", err)
+	}
+	if !strings.HasSuffix(dir, filepath.Join("matiz")) {
+		t.Fatalf("unexpected Dir: %q", dir)
+	}
+
+	cfg := DefaultConfig()
+	cfg.Tools = []string{"alacritty", "kitty"}
+	if err := Save(cfg); err != nil {
+		t.Fatalf("Save failed: %v", err)
+	}
+	loaded, err := Load()
+	if err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+	if len(loaded.Tools) != 2 || loaded.Tools[0] != "alacritty" {
+		t.Fatalf("unexpected loaded tools: %+v", loaded.Tools)
+	}
+
+	st := State{LastApplied: "noite", LastPeriodID: "2026-12-19:noite", SkippedPeriod: "2026-12-19:entardecer"}
+	if err := SaveState(st); err != nil {
+		t.Fatalf("SaveState failed: %v", err)
+	}
+	gotSt, err := LoadState()
+	if err != nil {
+		t.Fatalf("LoadState failed: %v", err)
+	}
+	if gotSt != st {
+		t.Fatalf("state mismatch: got %+v, want %+v", gotSt, st)
+	}
+
+	if err := WriteCurrent("  entardecer \n"); err != nil {
+		t.Fatalf("WriteCurrent failed: %v", err)
+	}
+	if cur := ReadCurrent(); cur != "entardecer" {
+		t.Fatalf("ReadCurrent got %q, want %q", cur, "entardecer")
+	}
+}
