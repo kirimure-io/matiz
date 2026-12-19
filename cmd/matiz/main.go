@@ -1,0 +1,284 @@
+// Binário único do Matiz — família de esquemas de cores costeira e circadiana
+// ancorada na identidade visual da kirimure.io e otimizada para telas OLED.
+package main
+
+import (
+	"flag"
+	"fmt"
+	"os"
+	"time"
+
+	"github.com/kirimure/matiz/internal/config"
+	"github.com/kirimure/matiz/internal/generators"
+	"github.com/kirimure/matiz/internal/notify"
+	"github.com/kirimure/matiz/internal/palette"
+	"github.com/kirimure/matiz/internal/scheduler"
+	"github.com/kirimure/matiz/internal/solar"
+	"github.com/kirimure/matiz/internal/tools"
+	"github.com/kirimure/matiz/internal/tui"
+)
+
+const version = "0.1.0"
+
+func main() {
+	if len(os.Args) < 2 {
+		printHelp()
+		return
+	}
+
+	var err error
+	switch os.Args[1] {
+	case "audit":
+		err = cmdAudit()
+	case "build":
+		err = cmdBuild(os.Args[2:])
+	case "install":
+		err = cmdInstall(os.Args[2:])
+	case "solar":
+		err = cmdSolar(os.Args[2:])
+	case "version", "-v", "--version":
+		fmt.Printf("matiz %s (100%% Go · zero dependências externas)\n", version)
+	case "help", "-h", "--help":
+		printHelp()
+	default:
+		fmt.Fprintf(os.Stderr, "Subcomando desconhecido: %q\n\n", os.Args[1])
+		printHelp()
+		os.Exit(1)
+	}
+
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Erro: %v\n", err)
+		os.Exit(1)
+	}
+}
+
+func printHelp() {
+	fmt.Println(`Matiz — Cores da Baía de Todos-os-Santos para o seu dia inteiro.
+
+Uso:
+  matiz <comando> [opções]
+
+Comandos:
+  install   Instalador interativo TUI (4 variantes + localidade + timer solar)
+            Opções: --dry-run, --uninstall, --themes-dir <caminho>
+  solar     Ajusta as cores conforme o nascer/pôr do sol (100% offline)
+            Opções: --status, --apply <variante>, --no-notify, --dry-run
+  audit     Executa as 52 verificações de WCAG 2.1, OKLCH e ergonomia OLED
+  build     Gera os 76 arquivos em themes/ e docs/ (index.html e ciencia.html)
+            Opções: --out <diretório> (padrão: .)
+  version   Exibe a versão do binário
+  help      Exibe esta ajuda`)
+}
+
+func cmdAudit() error {
+	pal, err := palette.LoadDefault()
+	if err != nil {
+		return err
+	}
+	ok, results := palette.AuditPalette(pal)
+	fmt.Println(palette.FormatReport(results))
+	if !ok {
+		os.Exit(1)
+	}
+	return nil
+}
+
+func cmdBuild(args []string) error {
+	fs := flag.NewFlagSet("build", flag.ContinueOnError)
+	outDir := fs.String("out", ".", "diretório raiz de saída")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	pal, err := palette.LoadDefault()
+	if err != nil {
+		return err
+	}
+	written, err := generators.BuildAll(pal, *outDir)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("Gerados %d arquivos do Matiz:\n", len(written))
+	for _, path := range written {
+		fmt.Println("  -", path)
+	}
+	return nil
+}
+
+func cmdInstall(args []string) error {
+	fs := flag.NewFlagSet("install", flag.ContinueOnError)
+	dryRun := fs.Bool("dry-run", false, "simula tudo sem alterar arquivos")
+	uninstall := fs.Bool("uninstall", false, "remove temas, blocos demarcados e timer")
+	themesDir := fs.String("themes-dir", "", "pasta themes/ local (para modo symlink)")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	if *uninstall {
+		return runUninstall(*dryRun)
+	}
+
+	pal, err := palette.LoadDefault()
+	if err != nil {
+		return err
+	}
+	return tui.RunInstall(pal, tui.InstallParams{
+		DryRun:    *dryRun,
+		ThemesDir: *themesDir,
+	})
+}
+
+func runUninstall(dryRun bool) error {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return err
+	}
+	cfgDir, err := os.UserConfigDir()
+	if err != nil {
+		return err
+	}
+	all := tools.All(home, cfgDir)
+	cfg, _ := config.Load()
+
+	var target []tools.Tool
+	if len(cfg.Tools) > 0 {
+		for _, id := range cfg.Tools {
+			if t, ok := tools.Find(all, id); ok {
+				target = append(target, t)
+			}
+		}
+	} else {
+		target = all
+	}
+
+	rep, err := tools.Uninstall(target, dryRun)
+	if err != nil {
+		return err
+	}
+	for _, a := range rep.Actions {
+		fmt.Println("  •", a)
+	}
+	notes, err := scheduler.Uninstall(dryRun)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "  aviso ao remover timer: %v\n", err)
+	}
+	for _, n := range notes {
+		fmt.Println("  •", n)
+	}
+	fmt.Println("Desinstalação concluída (backups .bak foram preservados).")
+	return nil
+}
+
+func cmdSolar(args []string) error {
+	fs := flag.NewFlagSet("solar", flag.ContinueOnError)
+	status := fs.Bool("status", false, "exibe horários solares e variante atual")
+	applyVar := fs.String("apply", "", "força aplicação de uma variante (alvorada|dia|entardecer|noite)")
+	noNotify := fs.Bool("no-notify", false, "não exibe notificação de hidratação")
+	dryRun := fs.Bool("dry-run", false, "simula a troca sem alterar arquivos")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	cfg, err := config.Load()
+	if err != nil {
+		return err
+	}
+	pal, err := palette.LoadDefault()
+	if err != nil {
+		return err
+	}
+	now := time.Now()
+	info := solar.CurrentPeriod(now, cfg.Location.Latitude, cfg.Location.Longitude)
+	current := config.ReadCurrent()
+
+	if *status {
+		s := info.Schedule
+		fmt.Printf("Matiz Solar — %s (%.4f, %.4f)\n", cfg.Location.Name, cfg.Location.Latitude, cfg.Location.Longitude)
+		fmt.Printf("  Agora            : %s\n", now.Format("2006-01-02 15:04"))
+		fmt.Printf("  Nascer do sol    : %s\n", s.Sunrise.Format("15:04"))
+		fmt.Printf("  Pôr do sol       : %s\n", s.Sunset.Format("15:04"))
+		fmt.Printf("  Alvorada         : %s – %s\n", s.AlvoradaStart.Format("15:04"), s.DiaStart.Format("15:04"))
+		fmt.Printf("  Dia              : %s – %s\n", s.DiaStart.Format("15:04"), s.EntardecerStart.Format("15:04"))
+		fmt.Printf("  Entardecer       : %s – %s\n", s.EntardecerStart.Format("15:04"), s.NoiteStart.Format("15:04"))
+		fmt.Printf("  Noite            : %s – %s\n", s.NoiteStart.Format("15:04"), s.AlvoradaStart.Format("15:04"))
+		fmt.Printf("  Recomendada      : %s\n", info.Variant)
+		if current != "" {
+			fmt.Printf("  Ativa (current)  : %s\n", current)
+		}
+		if s.PolarFallback {
+			fmt.Println("  Nota             : latitude polar extrema (fallback 06:00/18:00)")
+		}
+		return nil
+	}
+
+	if *applyVar != "" {
+		if !tools.ValidVariant(*applyVar) {
+			return fmt.Errorf("variante inválida: %q (use alvorada, dia, entardecer ou noite)", *applyVar)
+		}
+		return applyTransition(cfg, *applyVar, info.PeriodID, *dryRun)
+	}
+
+	st, _ := config.LoadState()
+	if st.LastApplied == info.Variant && current == info.Variant {
+		return nil
+	}
+	if st.SkippedPeriod == info.PeriodID {
+		return nil
+	}
+
+	if cfg.NotifyHydration && !*noNotify && !*dryRun {
+		label := pal.Variants[info.Variant].DisplayName()
+		if notify.PromptHydration(label) == notify.Skip {
+			st.SkippedPeriod = info.PeriodID
+			_ = config.SaveState(st)
+			fmt.Printf("Transição para %s pulada para esta janela.\n", label)
+			return nil
+		}
+	}
+
+	return applyTransition(cfg, info.Variant, info.PeriodID, *dryRun)
+}
+
+func applyTransition(cfg config.Config, variant, periodID string, dryRun bool) error {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return err
+	}
+	cfgDir, err := os.UserConfigDir()
+	if err != nil {
+		return err
+	}
+	all := tools.All(home, cfgDir)
+	var selected []tools.Tool
+	for _, id := range cfg.Tools {
+		if t, ok := tools.Find(all, id); ok {
+			selected = append(selected, t)
+		}
+	}
+
+	if cfg.EditConfigs && len(selected) > 0 {
+		rep, err := tools.SwitchVariant(selected, variant, dryRun)
+		if err != nil {
+			return err
+		}
+		for _, a := range rep.Actions {
+			fmt.Println("  •", a)
+		}
+	}
+
+	if dryRun {
+		fmt.Printf("  • [dry-run] gravaria '%s' em ~/.config/matiz/current\n", variant)
+	} else {
+		if err := config.WriteCurrent(variant); err != nil {
+			return err
+		}
+		_ = config.SaveState(config.State{
+			LastApplied:  variant,
+			LastPeriodID: periodID,
+		})
+	}
+
+	for _, note := range tools.Reload(selected, variant, cfg.OnSwitch, dryRun) {
+		fmt.Println("  •", note)
+	}
+	return nil
+}

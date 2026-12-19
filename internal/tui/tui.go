@@ -1,0 +1,238 @@
+// Package tui conduz a instalação interativa guiada em 6 etapas.
+package tui
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"time"
+
+	"github.com/kirimure/matiz/internal/config"
+	"github.com/kirimure/matiz/internal/palette"
+	"github.com/kirimure/matiz/internal/scheduler"
+	"github.com/kirimure/matiz/internal/solar"
+	"github.com/kirimure/matiz/internal/tools"
+)
+
+// InstallParams configura a execução da TUI de instalação.
+type InstallParams struct {
+	DryRun    bool
+	ThemesDir string
+}
+
+// RunInstall executa o fluxo guiado em 6 etapas.
+func RunInstall(pal *palette.Palette, params InstallParams) error {
+	pr := NewPrompter(os.Stdin, os.Stdout)
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return err
+	}
+	cfgDir, err := os.UserConfigDir()
+	if err != nil {
+		return err
+	}
+	allTools := tools.All(home, cfgDir)
+
+	fmt.Println()
+	fmt.Println("╔════════════════════════════════════════════════════════════╗")
+	fmt.Println("║  Matiz — Instalador Interativo (4 Variantes Circadianas)   ║")
+	fmt.Println("║  Alvorada · Dia · Entardecer · Noite                       ║")
+	fmt.Println("╚════════════════════════════════════════════════════════════╝")
+	if params.DryRun {
+		fmt.Println("  [modo simulação --dry-run: nenhum arquivo será alterado]")
+	}
+	fmt.Println()
+
+	// Etapa 1: Consentimento explícito para detecção automática.
+	fmt.Println("── Etapa 1/6: Detecção de ferramentas ──")
+	allowDetect, err := pr.Confirm("Autoriza verificar seu PATH e pastas de config para detectar ferramentas instaladas?", true)
+	if err != nil {
+		return err
+	}
+	detected := map[string]bool{}
+	if allowDetect {
+		detected = tools.Detect(allTools)
+		fmt.Printf("  %d ferramenta(s) detectada(s).\n\n", len(detected))
+	} else {
+		fmt.Println("  Detecção automática pulada — escolha manualmente abaixo.")
+		fmt.Println()
+	}
+
+	// Etapa 2: Seleção múltipla das ferramentas.
+	fmt.Println("── Etapa 2/6: Selecione onde instalar as 4 variantes ──")
+	labels := make([]string, len(allTools))
+	preselected := make([]bool, len(allTools))
+	for i, t := range allTools {
+		tag := ""
+		if detected[t.ID] {
+			tag = " (detectado)"
+			preselected[i] = true
+		}
+		labels[i] = fmt.Sprintf("%-15s [%-8s]%s", t.Name, t.Category, tag)
+	}
+	chosenFlags, err := pr.MultiSelect("Ferramentas disponíveis:", labels, preselected)
+	if err != nil {
+		return err
+	}
+	var selected []tools.Tool
+	var selectedIDs []string
+	for i, ok := range chosenFlags {
+		if ok {
+			selected = append(selected, allTools[i])
+			selectedIDs = append(selectedIDs, allTools[i].ID)
+		}
+	}
+	if len(selected) == 0 {
+		fmt.Println("\nNenhuma ferramenta selecionada. Nada a fazer.")
+		return nil
+	}
+	fmt.Println()
+
+	// Etapa 3: Cópia vs Symlink.
+	fmt.Println("── Etapa 3/6: Método de instalação ──")
+	modeIdx, err := pr.ChooseOne("Como deseja instalar os arquivos de tema?", []string{
+		"Copiar (funciona mesmo sem manter o repositório — usa temas embutidos no binário)",
+		"Link simbólico / symlink (aponta para a pasta themes/ local)",
+	}, 0)
+	if err != nil {
+		return err
+	}
+	mode := "copy"
+	themesDir := params.ThemesDir
+	if modeIdx == 1 {
+		mode = "symlink"
+		if themesDir == "" {
+			cwd, _ := os.Getwd()
+			defaultDir := filepath.Join(cwd, "themes")
+			themesDir, err = pr.Text("Caminho absoluto da pasta themes/", defaultDir)
+			if err != nil {
+				return err
+			}
+		}
+	}
+	fmt.Println()
+
+	// Etapa 4: Edição segura de configs pessoais.
+	fmt.Println("── Etapa 4/6: Edição automática de configurações ──")
+	fmt.Println("  Quando ativada, o Matiz cria backup (.bak) antes da primeira edição")
+	fmt.Println("  e usa blocos demarcados (# >>> matiz >>>) fáceis de remover.")
+	editConfigs, err := pr.Confirm("Autoriza editar automaticamente configs simples suportadas (Ghostty, Kitty, Alacritty, Foot, Helix, tmux, fzf, delta)?", false)
+	if err != nil {
+		return err
+	}
+	fmt.Println()
+
+	// Etapa 5: Localidade para o ajuste solar offline.
+	fmt.Println("── Etapa 5/6: Localidade para o ajuste solar (100% offline) ──")
+	cityOptions := make([]string, len(config.Cities)+1)
+	for i, c := range config.Cities {
+		cityOptions[i] = fmt.Sprintf("%s (%.2f, %.2f)", c.Name, c.Latitude, c.Longitude)
+	}
+	cityOptions[len(config.Cities)] = "Informar latitude e longitude manualmente"
+	cityIdx, err := pr.ChooseOne("Escolha sua cidade mais próxima:", cityOptions, 0)
+	if err != nil {
+		return err
+	}
+	var loc config.Location
+	if cityIdx < len(config.Cities) {
+		loc = config.Cities[cityIdx]
+	} else {
+		name, _ := pr.Text("Nome da localidade", "Minha cidade")
+		lat, _ := pr.Float("Latitude (graus, sul negativo)", -12.9714)
+		lon, _ := pr.Float("Longitude (graus, oeste negativo)", -38.5014)
+		loc = config.Location{Name: name, Latitude: lat, Longitude: lon}
+	}
+	fmt.Println()
+
+	// Agendamento e notificação de hidratação.
+	installTimer, err := pr.Confirm("Instalar timer nativo do SO (matiz solar a cada 5 min)?", true)
+	if err != nil {
+		return err
+	}
+	notifyHydration := true
+	if installTimer {
+		notifyHydration, err = pr.Confirm("Mostrar notificação gentil de hidratação (OK / Pular) ao trocar de período?", true)
+		if err != nil {
+			return err
+		}
+	}
+
+	nowInfo := solar.CurrentPeriod(time.Now(), loc.Latitude, loc.Longitude)
+
+	// Etapa 6: Resumo e confirmação.
+	fmt.Println()
+	fmt.Println("── Etapa 6/6: Resumo ──")
+	fmt.Printf("  Ferramentas : %d selecionada(s)\n", len(selected))
+	fmt.Printf("  Método      : %s\n", mode)
+	fmt.Printf("  Editar cfg  : %v\n", editConfigs)
+	fmt.Printf("  Localidade  : %s (%.4f, %.4f)\n", loc.Name, loc.Latitude, loc.Longitude)
+	fmt.Printf("  Variante    : %s (calculada para agora)\n", nowInfo.Variant)
+	fmt.Printf("  Timer solar : %v (notificação hidratação: %v)\n", installTimer, notifyHydration)
+	fmt.Println()
+
+	goAhead, err := pr.Confirm("Confirmar e aplicar?", true)
+	if err != nil || !goAhead {
+		fmt.Println("Instalação cancelada.")
+		return nil
+	}
+
+	rep, err := tools.Install(pal, selected, tools.Options{
+		Mode:        mode,
+		ThemesDir:   themesDir,
+		EditConfigs: editConfigs,
+		DryRun:      params.DryRun,
+		Variant:     nowInfo.Variant,
+	})
+	if err != nil {
+		return err
+	}
+	for _, a := range rep.Actions {
+		fmt.Println("  •", a)
+	}
+
+	cfg := config.Config{
+		Location:        loc,
+		InstallMode:     mode,
+		ThemesDir:       themesDir,
+		EditConfigs:     editConfigs,
+		Tools:           selectedIDs,
+		NotifyHydration: notifyHydration,
+	}
+	if params.DryRun {
+		fmt.Println("  • [dry-run] salvaria ~/.config/matiz/config.json e ~/.config/matiz/current")
+	} else {
+		if err := config.Save(cfg); err != nil {
+			return err
+		}
+		if err := config.WriteCurrent(nowInfo.Variant); err != nil {
+			return err
+		}
+		_ = config.SaveState(config.State{
+			LastApplied:  nowInfo.Variant,
+			LastPeriodID: nowInfo.PeriodID,
+		})
+		fmt.Println("  • configuração salva em ~/.config/matiz/config.json")
+	}
+
+	if installTimer {
+		binPath, _ := os.Executable()
+		notes, err := scheduler.Install(binPath, params.DryRun)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "  aviso ao instalar timer: %v\n", err)
+		}
+		for _, n := range notes {
+			fmt.Println("  •", n)
+		}
+	}
+
+	if len(rep.Hints) > 0 {
+		fmt.Println("\nPassos manuais opcionais:")
+		for _, h := range rep.Hints {
+			fmt.Println(h)
+			fmt.Println()
+		}
+	}
+
+	fmt.Println("Pronto! Que o Matiz cuide bem dos seus olhos ao longo do dia. 🌊")
+	return nil
+}
