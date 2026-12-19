@@ -1,0 +1,59 @@
+name: Solicitar suporte a uma app
+description: Sugira uma nova aplicação, editor, terminal ou ferramenta para receber os temas do Matiz.
+title: "[App] Suporte para "
+labels: ["enhancement", "nova-app"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar o **Matiz** a crescer! 🌊
+        Preencha as informações abaixo para facilitar a criação do gerador.
+
+  - type: input
+    id: app_name
+    attributes:
+      label: Nome da aplicação
+      placeholder: "Ex.: WezTerm, Obsidian, Blender..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Categoria
+      options:
+        - Terminal
+        - Shell
+        - Editor / IDE
+        - CLI / TUI
+        - App / Comunicação
+        - Desktop Linux
+        - Navegador
+        - Outro
+    validations:
+      required: true
+
+  - type: input
+    id: theme_docs
+    attributes:
+      label: Link do site ou documentação de temas da app
+      placeholder: "https://..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: format_details
+    attributes:
+      label: Formato do tema e onde fica instalado
+      description: Se souber o formato (JSON, TOML, CSS, XML, INI...) e o caminho padrão de instalação, conte aqui.
+      placeholder: "Ex.: arquivo .toml em ~/.config/app/themes/"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Como você pode ajudar?
+      options:
+        - label: Posso testar o tema gerado na minha máquina e enviar feedback.
+        - label: Tenho interesse em abrir um PR adicionando o gerador.

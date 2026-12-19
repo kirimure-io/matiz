@@ -585,6 +585,9 @@ func htmlShowcase(p *palette.Palette) (string, error) {
       <input id="appsSearch" class="apps-search" type="search" placeholder="Filtrar app (ex.: neovim, kitty, zed)..." aria-label="Filtrar apps suportadas" />
     </div>
     <div class="apps-grid" id="appsGrid"></div>
+    <p class="lead" style="margin-top:1rem; font-size:0.88rem;">
+      Faltou sua app favorita? <a href="https://github.com/kirimure-io/matiz/issues/new?template=solicitar-app.yml" target="_blank" rel="noopener" style="color:var(--ps-oceano); font-weight:600; text-decoration:underline;">Peça suporte abrindo uma issue →</a>
+    </p>
 
     <section class="cta-box cta-footer" aria-label="Começar com o Matiz no GitHub">
       <div class="cta-copy">
