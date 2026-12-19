@@ -1,0 +1,196 @@
+// Package config gerencia ~/.config/matiz/{config.json,state.json,current}
+// com escrita atômica e uma lista curada de cidades brasileiras e globais.
+package config
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+// Location representa a localidade geográfica do usuário para o cálculo solar.
+type Location struct {
+	Name      string  `json:"name"`
+	Latitude  float64 `json:"latitude"`
+	Longitude float64 `json:"longitude"`
+}
+
+// Config representa ~/.config/matiz/config.json.
+type Config struct {
+	Location        Location `json:"location"`
+	InstallMode     string   `json:"install_mode"` // "copy" ou "symlink"
+	ThemesDir       string   `json:"themes_dir"`
+	EditConfigs     bool     `json:"edit_configs"`
+	Tools           []string `json:"tools"`
+	NotifyHydration bool     `json:"notify_hydration"`
+	OnSwitch        string   `json:"on_switch"`
+}
+
+// State representa ~/.config/matiz/state.json.
+type State struct {
+	LastApplied   string `json:"last_applied"`
+	LastPeriodID  string `json:"last_period_id"`
+	SkippedPeriod string `json:"skipped_period"`
+}
+
+// DefaultConfig retorna valores padrão (Salvador, BA).
+func DefaultConfig() Config {
+	return Config{
+		Location: Location{
+			Name:      "Salvador, BA",
+			Latitude:  -12.9714,
+			Longitude: -38.5014,
+		},
+		InstallMode:     "copy",
+		EditConfigs:     false,
+		Tools:           []string{},
+		NotifyHydration: true,
+	}
+}
+
+// Dir retorna o diretório de configuração do usuário para o Matiz.
+func Dir() (string, error) {
+	base, err := os.UserConfigDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(base, "matiz"), nil
+}
+
+// ConfigPath retorna o caminho de config.json.
+func ConfigPath() (string, error) {
+	d, err := Dir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(d, "config.json"), nil
+}
+
+// StatePath retorna o caminho de state.json.
+func StatePath() (string, error) {
+	d, err := Dir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(d, "state.json"), nil
+}
+
+// CurrentPath retorna o caminho do arquivo texto simples com a variante ativa.
+func CurrentPath() (string, error) {
+	d, err := Dir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(d, "current"), nil
+}
+
+// Load carrega config.json ou retorna DefaultConfig se não existir.
+func Load() (Config, error) {
+	path, err := ConfigPath()
+	if err != nil {
+		return DefaultConfig(), err
+	}
+	return LoadFrom(path)
+}
+
+// LoadFrom carrega uma configuração de um caminho específico.
+func LoadFrom(path string) (Config, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return DefaultConfig(), nil
+		}
+		return DefaultConfig(), err
+	}
+	cfg := DefaultConfig()
+	if err := json.Unmarshal(data, &cfg); err != nil {
+		return DefaultConfig(), fmt.Errorf("config inválido (%s): %w", path, err)
+	}
+	return cfg, nil
+}
+
+// Save grava config.json de forma atômica.
+func Save(cfg Config) error {
+	path, err := ConfigPath()
+	if err != nil {
+		return err
+	}
+	return SaveTo(path, cfg)
+}
+
+// SaveTo grava a configuração em path de forma atômica.
+func SaveTo(path string, cfg Config) error {
+	data, err := json.MarshalIndent(cfg, "", "  ")
+	if err != nil {
+		return err
+	}
+	return writeAtomic(path, append(data, '\n'))
+}
+
+// LoadState carrega state.json ou retorna vazio se não existir.
+func LoadState() (State, error) {
+	path, err := StatePath()
+	if err != nil {
+		return State{}, err
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return State{}, nil
+		}
+		return State{}, err
+	}
+	var st State
+	if err := json.Unmarshal(data, &st); err != nil {
+		return State{}, err
+	}
+	return st, nil
+}
+
+// SaveState grava state.json de forma atômica.
+func SaveState(st State) error {
+	path, err := StatePath()
+	if err != nil {
+		return err
+	}
+	data, err := json.MarshalIndent(st, "", "  ")
+	if err != nil {
+		return err
+	}
+	return writeAtomic(path, append(data, '\n'))
+}
+
+// ReadCurrent lê a variante gravada em ~/.config/matiz/current.
+func ReadCurrent() string {
+	path, err := CurrentPath()
+	if err != nil {
+		return ""
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(string(data))
+}
+
+// WriteCurrent grava a variante ativa em ~/.config/matiz/current.
+func WriteCurrent(variant string) error {
+	path, err := CurrentPath()
+	if err != nil {
+		return err
+	}
+	return writeAtomic(path, []byte(strings.TrimSpace(variant)+"\n"))
+}
+
+func writeAtomic(path string, data []byte) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	tmp := path + ".tmp"
+	if err := os.WriteFile(tmp, data, 0o644); err != nil {
+		return err
+	}
+	return os.Rename(tmp, path)
+}
