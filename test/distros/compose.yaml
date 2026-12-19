@@ -1,0 +1,68 @@
+# Testes multi-distro com Podman:
+#   ./test/distros/run_distro_tests.sh   (recomendado: 1 build + 5 distros com exit code real)
+#   podman-compose -f test/distros/compose.yaml up --force-recreate && podman-compose -f test/distros/compose.yaml down -v
+#
+# Os logs de execução são gravados em ./logs/matiz-test-*.log.
+# Para testar um pacote .deb/.rpm local de ./dist, monte "- ../../dist:/dist:ro,z"
+# na distro desejada.
+
+x-distro-common: &distro-common
+  depends_on:
+    builder:
+      condition: service_completed_successfully
+  volumes:
+    - matiz-bin:/out:ro
+    - ../../logs:/logs:z
+    - ./test_distros.sh:/usr/local/bin/test_distros.sh:ro,z
+
+services:
+  builder:
+    image: docker.io/library/golang:trixie
+    working_dir: /src
+    volumes:
+      - ../..:/src:ro,z
+      - ../../logs:/logs:z
+      - matiz-bin:/out
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        set +e
+        (
+          set -e
+          go vet ./...
+          go test -v -count=1 ./...
+          CGO_ENABLED=0 go build -ldflags "-X main.version=dev-compose" -o /out/matiz ./cmd/matiz
+        ) > /tmp/builder.log 2>&1
+        rc=$$?
+        cat /tmp/builder.log
+        mkdir -p /logs && cp /tmp/builder.log /logs/matiz-test-builder.log
+        exit "$$rc"
+
+  debian-trixie:
+    <<: *distro-common
+    image: docker.io/library/debian:trixie-slim
+    command: ["/bin/sh", "/usr/local/bin/test_distros.sh", "debian:trixie"]
+
+  ubuntu-2604:
+    <<: *distro-common
+    image: docker.io/library/ubuntu:26.04
+    command: ["/bin/sh", "/usr/local/bin/test_distros.sh", "ubuntu:26.04"]
+
+  fedora-45:
+    <<: *distro-common
+    image: quay.io/fedora/fedora:45
+    command: ["/bin/sh", "/usr/local/bin/test_distros.sh", "fedora:45"]
+
+  alpine-325:
+    <<: *distro-common
+    image: docker.io/library/alpine:3.25
+    command: ["/bin/sh", "/usr/local/bin/test_distros.sh", "alpine:3.25"]
+
+  archlinux:
+    <<: *distro-common
+    image: docker.io/library/archlinux:latest
+    command: ["/bin/sh", "/usr/local/bin/test_distros.sh", "archlinux:latest"]
+
+volumes:
+  matiz-bin:

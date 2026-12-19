@@ -14,3 +14,7 @@
 # Sistema operacional
 .DS_Store
 Thumbs.db
+
+# Logs de teste multi-distro
+matiz-test-*.log
+logs/
