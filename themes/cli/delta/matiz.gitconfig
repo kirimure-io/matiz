@@ -1,0 +1,82 @@
+# Temas Matiz para git-delta
+# Inclua no ~/.gitconfig:
+#   [include]
+#     path = /caminho/para/matiz.gitconfig
+#   [delta]
+#     features = matiz-noite
+
+[delta "matiz-alvorada"]
+  dark = false
+  light = true
+  syntax-theme = "Matiz Alvorada"
+  file-style = bold "#2c4f6e"
+  file-decoration-style = "#d5c6b1" ul
+  hunk-header-style = file line-number syntax "#4a5568"
+  hunk-header-decoration-style = "#d5c6b1" box
+  line-numbers-left-style = "#606e7d"
+  line-numbers-right-style = "#606e7d"
+  line-numbers-minus-style = "#a33e47"
+  line-numbers-plus-style = "#2e6945"
+  line-numbers-zero-style = "#606e7d"
+  plus-style = syntax "#d7dacb"
+  plus-emph-style = syntax "#bbc7b4"
+  minus-style = syntax "#ead3cb"
+  minus-emph-style = syntax "#debab5"
+  blame-palette = "#f7efe4" "#efe4d4" "#e8d4b8" "#fcf8f2"
+
+[delta "matiz-dia"]
+  dark = false
+  light = true
+  syntax-theme = "Matiz Dia"
+  file-style = bold "#2c4f6e"
+  file-decoration-style = "#cbd7dc" ul
+  hunk-header-style = file line-number syntax "#4a5568"
+  hunk-header-decoration-style = "#cbd7dc" box
+  line-numbers-left-style = "#5e6d7d"
+  line-numbers-right-style = "#5e6d7d"
+  line-numbers-minus-style = "#a33e47"
+  line-numbers-plus-style = "#2e6945"
+  line-numbers-zero-style = "#5e6d7d"
+  plus-style = syntax "#d5ded5"
+  plus-emph-style = syntax "#b9cabd"
+  minus-style = syntax "#e8d7d5"
+  minus-emph-style = syntax "#dcbdbd"
+  blame-palette = "#f5f4f0" "#edf3f5" "#dce5e8" "#ffffff"
+
+[delta "matiz-entardecer"]
+  dark = true
+  light = false
+  syntax-theme = "Matiz Entardecer"
+  file-style = bold "#72a2cc"
+  file-decoration-style = "#3d4a57" ul
+  hunk-header-style = file line-number syntax "#bcb2a2"
+  hunk-header-decoration-style = "#3d4a57" box
+  line-numbers-left-style = "#8c949d"
+  line-numbers-right-style = "#8c949d"
+  line-numbers-minus-style = "#df7c7e"
+  line-numbers-plus-style = "#74b886"
+  line-numbers-zero-style = "#8c949d"
+  plus-style = syntax "#2d3f3e"
+  plus-emph-style = syntax "#39534a"
+  minus-style = syntax "#3f353c"
+  minus-emph-style = syntax "#594147"
+  blame-palette = "#202830" "#28323c" "#2d3945" "#313d49"
+
+[delta "matiz-noite"]
+  dark = true
+  light = false
+  syntax-theme = "Matiz Noite"
+  file-style = bold "#6496c2"
+  file-decoration-style = "#2d4459" ul
+  hunk-header-style = file line-number syntax "#a8bac8"
+  hunk-header-decoration-style = "#2d4459" box
+  line-numbers-left-style = "#7e95a8"
+  line-numbers-right-style = "#7e95a8"
+  line-numbers-minus-style = "#df7c7e"
+  line-numbers-plus-style = "#74b886"
+  line-numbers-zero-style = "#7e95a8"
+  plus-style = syntax "#223739"
+  plus-emph-style = syntax "#2f4c46"
+  minus-style = syntax "#332d37"
+  minus-emph-style = syntax "#4f3a43"
+  blame-palette = "#121e2a" "#1a2a3a" "#1c2d3e" "#223446"

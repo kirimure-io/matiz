@@ -1,0 +1,17 @@
+# Matiz Alvorada — Nascer do Sol e Manhã — Areia Suave quente
+[colors]
+foreground = "#233340"
+background = "#f7efe4"
+cursor_bg = "#2c4f6e"
+cursor_fg = "#f7efe4"
+cursor_border = "#2c4f6e"
+selection_fg = "#1a2a3a"
+selection_bg = "#dfd2bf"
+scrollbar_thumb = "#d5c6b1"
+split = "#d5c6b1"
+ansi = ["#233340", "#a33e47", "#2e6945", "#825b18", "#2c4f6e", "#913e68", "#11696d", "#e8d4b8"]
+brights = ["#606e7d", "#b54b54", "#3a7d55", "#9c6f22", "#3b668d", "#a54d7a", "#197e83", "#fcf8f2"]
+
+[metadata]
+name = "Matiz Alvorada"
+author = "kirimure.io"

@@ -1,0 +1,54 @@
+# Matiz Dia — Luz Plena do Dia — Crista da Onda nítida
+# Horário: 09:30–16:30 | Ajustado para OLED
+
+"attribute" = "#11696d"
+"comment" = { fg = "#5e6d7d", modifiers = ["italic"] }
+"constant" = "#a34c24"
+"constant.builtin" = "#5d4d91"
+"constant.character.escape" = "#a34c24"
+"constructor" = "#825b18"
+"function" = "#2c4f6e"
+"function.builtin" = "#11696d"
+"function.macro" = "#5d4d91"
+"keyword" = "#913e68"
+"label" = "#825b18"
+"namespace" = "#5d4d91"
+"operator" = "#11696d"
+"punctuation" = "#4a5568"
+"special" = "#11696d"
+"string" = "#2e6945"
+"string.regexp" = "#a34c24"
+"tag" = "#2c4f6e"
+"type" = "#825b18"
+"variable" = "#1a2a3a"
+"variable.builtin" = "#a33e47"
+"variable.other.member" = "#11696d"
+"variable.parameter" = { fg = "#4a5568", modifiers = ["italic"] }
+
+"markup.heading" = { fg = "#2c4f6e", modifiers = ["bold"] }
+"markup.link.url" = { fg = "#11696d", modifiers = ["underlined"] }
+"markup.raw" = "#2e6945"
+"diff.plus" = "#2e6945"
+"diff.delta" = "#825b18"
+"diff.minus" = "#a33e47"
+
+"ui.background" = { bg = "#f5f4f0" }
+"ui.cursor" = { fg = "#f5f4f0", bg = "#2c4f6e" }
+"ui.cursorline.primary" = { bg = "#dce5e8" }
+"ui.linenr" = "#5e6d7d"
+"ui.linenr.selected" = { fg = "#825b18", modifiers = ["bold"] }
+"ui.menu" = { fg = "#1a2a3a", bg = "#edf3f5" }
+"ui.menu.selected" = { fg = "#121e2a", bg = "#cddae0", modifiers = ["bold"] }
+"ui.popup" = { fg = "#1a2a3a", bg = "#edf3f5" }
+"ui.selection" = { bg = "#cddae0" }
+"ui.statusline" = { fg = "#1a2a3a", bg = "#edf3f5" }
+"ui.statusline.inactive" = { fg = "#5e6d7d", bg = "#edf3f5" }
+"ui.text" = "#1a2a3a"
+"ui.text.focus" = "#121e2a"
+"ui.window" = "#cbd7dc"
+"error" = "#a33e47"
+"warning" = "#825b18"
+"info" = "#2c4f6e"
+"hint" = "#11696d"
+"diagnostic.error" = { underline = { color = "#a33e47", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "#825b18", style = "curl" } }

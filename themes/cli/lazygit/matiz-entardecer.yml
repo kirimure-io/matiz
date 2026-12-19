@@ -1,0 +1,28 @@
+# Matiz Entardecer — Final de Tarde e Pôr do Sol — Ardósia crepuscular quente
+gui:
+  theme:
+    activeBorderColor:
+      - "#72a2cc"
+      - bold
+    inactiveBorderColor:
+      - "#3d4a57"
+    searchingActiveBorderColor:
+      - "#d3a859"
+    optionsTextColor:
+      - "#72a2cc"
+    selectedLineBgColor:
+      - "#394856"
+    inactiveViewSelectedLineBgColor:
+      - "#2d3945"
+    cherryPickedCommitFgColor:
+      - "#202830"
+    cherryPickedCommitBgColor:
+      - "#a395d6"
+    markedBaseCommitFgColor:
+      - "#202830"
+    markedBaseCommitBgColor:
+      - "#d3a859"
+    unstagedChangesColor:
+      - "#df7c7e"
+    defaultFgColor:
+      - "#e0d6c6"

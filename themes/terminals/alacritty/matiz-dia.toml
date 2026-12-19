@@ -1,0 +1,36 @@
+# Matiz Dia — Luz Plena do Dia — Crista da Onda nítida
+# Horário: 09:30–16:30 | Ajustado para OLED
+
+[colors.primary]
+background = "#f5f4f0"
+foreground = "#1a2a3a"
+dim_foreground = "#4a5568"
+bright_foreground = "#121e2a"
+
+[colors.cursor]
+text = "#f5f4f0"
+cursor = "#2c4f6e"
+
+[colors.selection]
+text = "#121e2a"
+background = "#cddae0"
+
+[colors.normal]
+black = "#1a2a3a"
+red = "#a33e47"
+green = "#2e6945"
+yellow = "#825b18"
+blue = "#2c4f6e"
+magenta = "#913e68"
+cyan = "#11696d"
+white = "#dce5e8"
+
+[colors.bright]
+black = "#5e6d7d"
+red = "#b54b54"
+green = "#3a7d55"
+yellow = "#9c6f22"
+blue = "#3b668d"
+magenta = "#a54d7a"
+cyan = "#197e83"
+white = "#ffffff"

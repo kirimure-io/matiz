@@ -1,0 +1,28 @@
+# Matiz Alvorada — Nascer do Sol e Manhã — Areia Suave quente
+gui:
+  theme:
+    activeBorderColor:
+      - "#2c4f6e"
+      - bold
+    inactiveBorderColor:
+      - "#d5c6b1"
+    searchingActiveBorderColor:
+      - "#d3a859"
+    optionsTextColor:
+      - "#2c4f6e"
+    selectedLineBgColor:
+      - "#dfd2bf"
+    inactiveViewSelectedLineBgColor:
+      - "#e8d4b8"
+    cherryPickedCommitFgColor:
+      - "#f7efe4"
+    cherryPickedCommitBgColor:
+      - "#5d4d91"
+    markedBaseCommitFgColor:
+      - "#f7efe4"
+    markedBaseCommitBgColor:
+      - "#825b18"
+    unstagedChangesColor:
+      - "#a33e47"
+    defaultFgColor:
+      - "#233340"

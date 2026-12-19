@@ -1,0 +1,17 @@
+# Matiz Entardecer — Final de Tarde e Pôr do Sol — Ardósia crepuscular quente
+[colors]
+foreground = "#e0d6c6"
+background = "#202830"
+cursor_bg = "#d3a859"
+cursor_fg = "#202830"
+cursor_border = "#d3a859"
+selection_fg = "#efe7da"
+selection_bg = "#394856"
+scrollbar_thumb = "#3d4a57"
+split = "#3d4a57"
+ansi = ["#171e24", "#df7c7e", "#74b886", "#d3a859", "#72a2cc", "#cf82ab", "#56b6b2", "#d5c9b6"]
+brights = ["#7a8591", "#e89597", "#8dc89c", "#dfba74", "#89b4d9", "#db9bbc", "#72c7c3", "#efe7da"]
+
+[metadata]
+name = "Matiz Entardecer"
+author = "kirimure.io"

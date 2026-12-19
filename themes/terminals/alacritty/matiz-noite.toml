@@ -1,0 +1,36 @@
+# Matiz Noite — Noite — Oceano profundo Noite Profunda
+# Horário: 20:00–05:30 | Ajustado para OLED
+
+[colors.primary]
+background = "#121e2a"
+foreground = "#d2dde5"
+dim_foreground = "#a8bac8"
+bright_foreground = "#f5f8fa"
+
+[colors.cursor]
+text = "#121e2a"
+cursor = "#d3a859"
+
+[colors.selection]
+text = "#f5f8fa"
+background = "#263c52"
+
+[colors.normal]
+black = "#0d1722"
+red = "#df7c7e"
+green = "#74b886"
+yellow = "#d3a859"
+blue = "#6496c2"
+magenta = "#cf82ab"
+cyan = "#56b6b2"
+white = "#cbd5e1"
+
+[colors.bright]
+black = "#6d8498"
+red = "#e89597"
+green = "#8dc89c"
+yellow = "#dfba74"
+blue = "#7eb0da"
+magenta = "#db9bbc"
+cyan = "#72c7c3"
+white = "#f5f8fa"

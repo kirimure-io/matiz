@@ -1,0 +1,28 @@
+# Matiz Noite — Noite — Oceano profundo Noite Profunda
+gui:
+  theme:
+    activeBorderColor:
+      - "#6496c2"
+      - bold
+    inactiveBorderColor:
+      - "#2d4459"
+    searchingActiveBorderColor:
+      - "#d3a859"
+    optionsTextColor:
+      - "#6496c2"
+    selectedLineBgColor:
+      - "#263c52"
+    inactiveViewSelectedLineBgColor:
+      - "#1c2d3e"
+    cherryPickedCommitFgColor:
+      - "#121e2a"
+    cherryPickedCommitBgColor:
+      - "#a395d6"
+    markedBaseCommitFgColor:
+      - "#121e2a"
+    markedBaseCommitBgColor:
+      - "#d3a859"
+    unstagedChangesColor:
+      - "#df7c7e"
+    defaultFgColor:
+      - "#d2dde5"

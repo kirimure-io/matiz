@@ -1,0 +1,28 @@
+# Matiz Dia — Luz Plena do Dia — Crista da Onda nítida
+gui:
+  theme:
+    activeBorderColor:
+      - "#2c4f6e"
+      - bold
+    inactiveBorderColor:
+      - "#cbd7dc"
+    searchingActiveBorderColor:
+      - "#d3a859"
+    optionsTextColor:
+      - "#2c4f6e"
+    selectedLineBgColor:
+      - "#cddae0"
+    inactiveViewSelectedLineBgColor:
+      - "#dce5e8"
+    cherryPickedCommitFgColor:
+      - "#f5f4f0"
+    cherryPickedCommitBgColor:
+      - "#5d4d91"
+    markedBaseCommitFgColor:
+      - "#f5f4f0"
+    markedBaseCommitBgColor:
+      - "#825b18"
+    unstagedChangesColor:
+      - "#a33e47"
+    defaultFgColor:
+      - "#1a2a3a"

@@ -1,0 +1,25 @@
+# Matiz Alvorada — Nascer do Sol e Manhã — Areia Suave quente
+# Horário: 05:30–09:30 | Ajustado para OLED
+background = #f7efe4
+foreground = #233340
+cursor-color = #2c4f6e
+cursor-text = #f7efe4
+selection-background = #dfd2bf
+selection-foreground = #1a2a3a
+
+palette = 0=#233340
+palette = 1=#a33e47
+palette = 2=#2e6945
+palette = 3=#825b18
+palette = 4=#2c4f6e
+palette = 5=#913e68
+palette = 6=#11696d
+palette = 7=#e8d4b8
+palette = 8=#606e7d
+palette = 9=#b54b54
+palette = 10=#3a7d55
+palette = 11=#9c6f22
+palette = 12=#3b668d
+palette = 13=#a54d7a
+palette = 14=#197e83
+palette = 15=#fcf8f2

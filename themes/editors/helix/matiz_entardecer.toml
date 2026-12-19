@@ -1,0 +1,54 @@
+# Matiz Entardecer — Final de Tarde e Pôr do Sol — Ardósia crepuscular quente
+# Horário: 16:30–20:00 | Ajustado para OLED
+
+"attribute" = "#56b6b2"
+"comment" = { fg = "#8c949d", modifiers = ["italic"] }
+"constant" = "#dc8a5b"
+"constant.builtin" = "#a395d6"
+"constant.character.escape" = "#dc8a5b"
+"constructor" = "#d3a859"
+"function" = "#72a2cc"
+"function.builtin" = "#56b6b2"
+"function.macro" = "#a395d6"
+"keyword" = "#cf82ab"
+"label" = "#d3a859"
+"namespace" = "#a395d6"
+"operator" = "#56b6b2"
+"punctuation" = "#bcb2a2"
+"special" = "#56b6b2"
+"string" = "#74b886"
+"string.regexp" = "#dc8a5b"
+"tag" = "#72a2cc"
+"type" = "#d3a859"
+"variable" = "#e0d6c6"
+"variable.builtin" = "#df7c7e"
+"variable.other.member" = "#56b6b2"
+"variable.parameter" = { fg = "#bcb2a2", modifiers = ["italic"] }
+
+"markup.heading" = { fg = "#72a2cc", modifiers = ["bold"] }
+"markup.link.url" = { fg = "#56b6b2", modifiers = ["underlined"] }
+"markup.raw" = "#74b886"
+"diff.plus" = "#74b886"
+"diff.delta" = "#d3a859"
+"diff.minus" = "#df7c7e"
+
+"ui.background" = { bg = "#202830" }
+"ui.cursor" = { fg = "#202830", bg = "#d3a859" }
+"ui.cursorline.primary" = { bg = "#2d3945" }
+"ui.linenr" = "#8c949d"
+"ui.linenr.selected" = { fg = "#d3a859", modifiers = ["bold"] }
+"ui.menu" = { fg = "#e0d6c6", bg = "#28323c" }
+"ui.menu.selected" = { fg = "#efe7da", bg = "#394856", modifiers = ["bold"] }
+"ui.popup" = { fg = "#e0d6c6", bg = "#28323c" }
+"ui.selection" = { bg = "#394856" }
+"ui.statusline" = { fg = "#e0d6c6", bg = "#28323c" }
+"ui.statusline.inactive" = { fg = "#8c949d", bg = "#28323c" }
+"ui.text" = "#e0d6c6"
+"ui.text.focus" = "#efe7da"
+"ui.window" = "#3d4a57"
+"error" = "#df7c7e"
+"warning" = "#d3a859"
+"info" = "#72a2cc"
+"hint" = "#56b6b2"
+"diagnostic.error" = { underline = { color = "#df7c7e", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "#d3a859", style = "curl" } }

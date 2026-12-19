@@ -1,0 +1,36 @@
+# Matiz Entardecer — Final de Tarde e Pôr do Sol — Ardósia crepuscular quente
+# Horário: 16:30–20:00 | Ajustado para OLED
+
+[colors.primary]
+background = "#202830"
+foreground = "#e0d6c6"
+dim_foreground = "#bcb2a2"
+bright_foreground = "#efe7da"
+
+[colors.cursor]
+text = "#202830"
+cursor = "#d3a859"
+
+[colors.selection]
+text = "#efe7da"
+background = "#394856"
+
+[colors.normal]
+black = "#171e24"
+red = "#df7c7e"
+green = "#74b886"
+yellow = "#d3a859"
+blue = "#72a2cc"
+magenta = "#cf82ab"
+cyan = "#56b6b2"
+white = "#d5c9b6"
+
+[colors.bright]
+black = "#7a8591"
+red = "#e89597"
+green = "#8dc89c"
+yellow = "#dfba74"
+blue = "#89b4d9"
+magenta = "#db9bbc"
+cyan = "#72c7c3"
+white = "#efe7da"

@@ -1,0 +1,17 @@
+# Matiz Noite — Noite — Oceano profundo Noite Profunda
+[colors]
+foreground = "#d2dde5"
+background = "#121e2a"
+cursor_bg = "#d3a859"
+cursor_fg = "#121e2a"
+cursor_border = "#d3a859"
+selection_fg = "#f5f8fa"
+selection_bg = "#263c52"
+scrollbar_thumb = "#2d4459"
+split = "#2d4459"
+ansi = ["#0d1722", "#df7c7e", "#74b886", "#d3a859", "#6496c2", "#cf82ab", "#56b6b2", "#cbd5e1"]
+brights = ["#6d8498", "#e89597", "#8dc89c", "#dfba74", "#7eb0da", "#db9bbc", "#72c7c3", "#f5f8fa"]
+
+[metadata]
+name = "Matiz Noite"
+author = "kirimure.io"
