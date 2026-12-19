@@ -365,6 +365,47 @@ func htmlShowcase(p *palette.Palette) (string, error) {
       background: var(--ps-bg-hl);
       transform: translateY(-1px);
     }
+    .cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-left: 4px solid var(--ps-accent-warm);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      margin: 0 0 2rem;
+    }
+    .cta-box.cta-footer { margin: 2.75rem 0 0; }
+    .cta-copy { max-width: 58ch; }
+    .cta-copy h3 { font-size: 1.08rem; font-weight: 650; color: var(--ps-fg); margin-bottom: 0.25rem; }
+    .cta-copy p { font-size: 0.9rem; color: var(--ps-fg-muted); }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.12s, opacity 0.15s, border-color 0.15s;
+    }
+    .btn-primary {
+      background: var(--ps-accent);
+      color: var(--ps-cursor-text);
+      border: 1px solid var(--ps-accent);
+    }
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ps-fg);
+      border: 1px solid var(--ps-border);
+    }
+    .btn-secondary:hover { transform: translateY(-1px); border-color: var(--ps-accent-warm); }
     .meta-strip {
       display: flex;
       flex-wrap: wrap;
@@ -493,6 +534,17 @@ func htmlShowcase(p *palette.Palette) (string, error) {
 
     <div class="meta-strip" id="metaStrip"></div>
 
+    <section class="cta-box" aria-label="Instalar o Matiz">
+      <div class="cta-copy">
+        <h3>Leve o Matiz para o seu ambiente em segundos</h3>
+        <p>Binário único com instalador TUI e ajuste solar offline. Pacotes prontos para Linux (<code>.deb</code>, <code>.rpm</code>, AppImage, Flatpak), macOS (<code>.dmg</code>, <code>.pkg</code>, Homebrew) e Windows (Winget, Scoop, Chocolatey, <code>.zip</code>).</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn-primary" href="https://github.com/kirimure-io/matiz/releases/latest" target="_blank" rel="noopener">Baixar última release →</a>
+        <a class="btn-secondary" href="https://github.com/kirimure-io/matiz" target="_blank" rel="noopener">Ver no GitHub</a>
+      </div>
+    </section>
+
     <h2>Destaques Tropicais (Clique para Copiar o Hex)</h2>
     <div class="grid-accents" id="accentGrid"></div>
 
@@ -519,7 +571,7 @@ func htmlShowcase(p *palette.Palette) (string, error) {
       <div class="panel">
         <div><span class="st">paulo-sampaio</span><span class="cm">@</span><span class="fn">salvador</span> <span class="ty">~/matiz</span> <span class="pr">(main)</span></div>
         <div><span class="op">$</span> matiz audit</div>
-        <div class="st">Resumo: 52/52 verificações aprovadas.</div>
+        <div class="st">Resumo: 64/64 verificações aprovadas.</div>
         <div><span class="op">$</span> git status -s</div>
         <div><span class="ty"> M</span> palette/matiz.toml</div>
         <div><span class="st"> A</span> themes/terminals/ghostty/matiz-noite</div>
@@ -533,6 +585,17 @@ func htmlShowcase(p *palette.Palette) (string, error) {
       <input id="appsSearch" class="apps-search" type="search" placeholder="Filtrar app (ex.: neovim, kitty, zed)..." aria-label="Filtrar apps suportadas" />
     </div>
     <div class="apps-grid" id="appsGrid"></div>
+
+    <section class="cta-box cta-footer" aria-label="Começar com o Matiz no GitHub">
+      <div class="cta-copy">
+        <h3>Pronto para cuidar melhor dos seus olhos?</h3>
+        <p>Siga o guia de instalação passo a passo, baixe o pacote para o seu sistema ou contribua com novas ferramentas no repositório oficial do Matiz.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn-primary" href="https://github.com/kirimure-io/matiz/blob/main/docs/INSTALACAO.md" target="_blank" rel="noopener">Como instalar →</a>
+        <a class="btn-secondary" href="https://github.com/kirimure-io/matiz" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
   </div>
   <div id="toast">Copiado!</div>
 
