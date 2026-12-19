@@ -27,7 +27,12 @@ jobs:
         run: go vet ./...
 
       - name: Executar suíte de testes
-        run: go test -v ./...
+        run: go test -race -v ./...
+
+      - name: Validar scripts de teste multi-distro
+        run: |
+          sh -n test/distros/test_distros.sh
+          sh -n test/distros/run_distro_tests.sh
 
       - name: Executar auditoria WCAG, OKLCH e OLED
         run: go run ./cmd/matiz audit
@@ -48,3 +53,37 @@ jobs:
           GOOS=linux GOARCH=amd64 go build -o /tmp/matiz-linux-amd64 ./cmd/matiz
           GOOS=darwin GOARCH=arm64 go build -o /tmp/matiz-darwin-arm64 ./cmd/matiz
           GOOS=windows GOARCH=amd64 go build -o /tmp/matiz-windows-amd64.exe ./cmd/matiz
+
+  distro-smoke:
+    name: Smoke E2E em Containers (Podman)
+    runs-on: ubuntu-latest
+    needs: verificar
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: debian:trixie
+            image: docker.io/library/debian:trixie-slim
+          - name: alpine:3.25
+            image: docker.io/library/alpine:3.25
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v7
+
+      - name: Configurar Go 1.27
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.27"
+
+      - name: Compilar binário estático
+        run: CGO_ENABLED=0 go build -ldflags "-X main.version=ci-smoke" -o /tmp/matiz-ci ./cmd/matiz
+
+      - name: Executar E2E na distro (${{ matrix.name }})
+        run: |
+          mkdir -p logs
+          podman run --rm \
+            -v /tmp/matiz-ci:/out/matiz:ro,z \
+            -v "${PWD}/logs:/logs:z" \
+            -v "${PWD}/test/distros/test_distros.sh:/usr/local/bin/test_distros.sh:ro,z" \
+            "${{ matrix.image }}" \
+            /bin/sh /usr/local/bin/test_distros.sh "${{ matrix.name }}"
