@@ -4,7 +4,7 @@ Este roadmap organiza a expansão do **Matiz** em ondas, inspirado no alcance do
 
 ---
 
-## Já suportado (19 ferramentas + padrões)
+## Núcleo inicial (19 ferramentas + padrões)
 - **Terminais**: Ghostty, Kitty, Alacritty, WezTerm, Foot, GNOME Terminal, Konsole
 - **Editores**: Neovim, VS Code, Helix, Zed
 - **CLI / TUI**: tmux, fzf, bat, git-delta, lazygit, Starship, btop, glow
@@ -12,49 +12,49 @@ Este roadmap organiza a expansão do **Matiz** em ondas, inspirado no alcance do
 
 ---
 
-## Onda 1 — Terminais & Shells Multiplataforma
+## Onda 1 — Terminais & Shells Multiplataforma ✅
 *Formatos texto/JSON/XML simples, impacto imediato em Linux, macOS, Windows e Android.*
-- [ ] Windows Terminal (`settings.json` / esquema JSON)
-- [ ] iTerm2 (`.itermcolors` XML plist)
-- [ ] Terminal.app — macOS (`.terminal` XML plist)
-- [ ] Termux (`colors.properties`)
-- [ ] Terminator (trecho de `config`)
-- [ ] Zellij (`.kdl`)
-- [ ] Yazi (`theme.toml`)
-- [ ] Fish (`.theme`)
-- [ ] Zsh (`zsh-syntax-highlighting`)
-- [ ] Oh My Posh (JSON)
-- [ ] Vim clássico (`colors/matiz-*.vim`)
+- [x] Windows Terminal (`settings.json` / esquema JSON)
+- [x] iTerm2 (`.itermcolors` XML plist)
+- [x] Terminal.app — macOS (`.terminal` XML plist)
+- [x] Termux (`colors.properties`)
+- [x] Terminator (trecho de `config`)
+- [x] Zellij (`.kdl`)
+- [x] Yazi (`theme.toml`)
+- [x] Fish (`.theme`)
+- [x] Zsh (`zsh-syntax-highlighting`)
+- [x] Oh My Posh (JSON)
+- [x] Vim clássico (`colors/matiz-*.vim`)
 
 ---
 
-## Onda 2 — Grandes Editores & IDEs
-- [ ] JetBrains IDEs — IntelliJ, PyCharm, WebStorm, GoLand (`.icls`)
-- [ ] Sublime Text (`.sublime-color-scheme`)
-- [ ] Emacs (`matiz-*-theme.el`)
-- [ ] Notepad++ (`.xml`)
-- [ ] Xcode (`.xccolortheme`)
-- [ ] Kate / KDE (`.theme` JSON)
-- [ ] Geany (`.conf`)
+## Onda 2 — Grandes Editores & IDEs ✅
+- [x] JetBrains IDEs — IntelliJ, PyCharm, WebStorm, GoLand (`.icls`)
+- [x] Sublime Text (`.sublime-color-scheme`)
+- [x] Emacs (`matiz-*-theme.el`)
+- [x] Notepad++ (`.xml`)
+- [x] Xcode (`.xccolortheme`)
+- [x] Kate / KDE (`.theme` JSON)
+- [x] Geany (`.conf`)
 
 ---
 
-## Onda 3 — Produtividade, Notas, DevOps & Desktop Linux
-- [ ] Obsidian (`theme.css` / CSS snippet)
-- [ ] Typora (`.css`)
-- [ ] Insomnia / DBeaver (JSON)
-- [ ] Rofi / Fuzzel / Wofi (`.rasi` / `.ini` / `.css`)
-- [ ] Waybar / Polybar (`.css` / `.ini`)
-- [ ] i3 / Sway / Hyprland (bloco de cores)
-- [ ] Dunst / Mako (notificações)
-- [ ] GTK 3/4 (CSS override)
-- [ ] Firefox / Chrome (`userChrome.css` / tema JSON)
+## Onda 3 — Produtividade, Notas, DevOps & Desktop Linux ✅
+- [x] Obsidian (`theme.css` / CSS snippet)
+- [x] Typora (`.css`)
+- [x] Insomnia / DBeaver (JSON)
+- [x] Rofi / Fuzzel / Wofi (`.rasi` / `.ini` / `.css`)
+- [x] Waybar / Polybar (`.css` / `.ini`)
+- [x] i3 / Sway / Hyprland (bloco de cores)
+- [x] Dunst / Mako (notificações)
+- [x] GTK 3/4 (CSS override)
+- [x] Firefox / Chrome (`userChrome.css` / tema JSON)
 
 ---
 
-## Onda 4 — Escala Comunitária
-- [ ] Guia de integração com `tinted-theming` / `stylix` (NixOS) / `flavours` usando os arquivos Base16 e Base24 já gerados
-- [ ] Discord (Vesktop / BetterDiscord CSS)
-- [ ] Slack (paleta de 8 cores)
-- [ ] Telegram Desktop (`.tdesktop-theme`)
-- [ ] Subcomando genérico `matiz export --format ...` para facilitar contribuições externas
+## Onda 4 — Escala Comunitária ✅
+- [x] Guia de integração com `tinted-theming` / `stylix` (NixOS) / `flavours` usando os arquivos Base16 e Base24 já gerados (`docs/COMUNIDADE.md`)
+- [x] Discord (Vesktop / BetterDiscord CSS)
+- [x] Slack (paleta de 8 cores)
+- [x] Telegram Desktop (`.tdesktop-theme`)
+- [x] Subcomando genérico `matiz export --format ...` para facilitar contribuições externas

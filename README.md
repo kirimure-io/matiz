@@ -4,7 +4,7 @@ Uma **família de esquemas de cores costeira e circadiana**, inspirada no equil�
 
 Vitrine interativa: **[matiz.kirimure.io](https://matiz.kirimure.io)**
 
-Tudo vive em um **binário único em Go (`100% stdlib`, zero dependências externas)** com a fonte única da paleta (`palette/matiz.toml`) embutida: instalador interativo TUI, ajuste solar 100% offline com aviso de reinício quando necessário, auditoria WCAG 2.1 / OKLCH / OLED e geração determinística de 84 arquivos para terminais, editores, CLI e web.
+Tudo vive em um **binário único em Go (`100% stdlib`, zero dependências externas)** com a fonte única da paleta (`palette/matiz.toml`) embutida: instalador interativo TUI, ajuste solar 100% offline com aviso de reinício quando necessário, auditoria WCAG 2.1 / OKLCH / OLED e geração determinística de **237 arquivos** para terminais, shells, editores, IDEs, CLI, apps, desktop Linux, navegadores e web.
 
 ---
 
@@ -69,12 +69,17 @@ go test -v ./...
 
 ---
 
-## Ferramentas Suportadas (19)
+## Ecossistema Suportado (237 arquivos gerados)
 
-- **Terminais** (`themes/terminals/`): Ghostty, Kitty, Alacritty, WezTerm, Foot, GNOME Terminal, Konsole
-- **Editores** (`themes/editors/`): Neovim, VS Code, Helix, Zed
-- **CLI / TUI** (`themes/cli/`): tmux, fzf, bat (`.tmTheme`), git-delta, lazygit, Starship, **btop**, **glow**
+- **Terminais** (`themes/terminals/`): Ghostty, Kitty, Alacritty, WezTerm, Foot, GNOME Terminal, Konsole, Windows Terminal, iTerm2, Terminal.app, Termux, Terminator
+- **Shells** (`themes/shells/`): Fish, Zsh (`zsh-syntax-highlighting`), Oh My Posh
+- **Editores e IDEs** (`themes/editors/`): Neovim, Vim clássico, VS Code, Helix, Zed, JetBrains IDEs, Sublime Text, Emacs, Notepad++, Xcode, Kate, Geany
+- **CLI / TUI** (`themes/cli/`): tmux, fzf, bat (`.tmTheme`), git-delta, lazygit, Starship, btop, glow, Zellij, Yazi
+- **Apps e Comunicação** (`themes/apps/`): Obsidian, Typora, Insomnia, DBeaver, Discord, Slack, Telegram Desktop
+- **Desktop Linux e Navegadores** (`themes/desktop/`, `themes/browsers/`): Rofi, Fuzzel, Wofi, Waybar, Polybar, i3, Sway, Hyprland, Dunst, Mako, GTK 3/4, Firefox, Chrome
 - **Web e Padrões** (`themes/web/`, `themes/base16/`, `themes/base24/`): variáveis CSS (`[data-theme]`), Tailwind CSS v4 (`@theme`), W3C DTCG `tokens.json`, Base16, Base24, `docs/index.html` e `docs/ciencia.html`
+
+> Veja também `matiz export --format <ferramenta> --variant <variante>` e o guia [docs/COMUNIDADE.md](docs/COMUNIDADE.md) para integrar com `tinted-theming`, `stylix` e `flavours`.
 
 ---
 
@@ -84,7 +89,7 @@ go test -v ./...
 - [Acessibilidade e Auditoria](docs/ACESSIBILIDADE.md) — critérios WCAG 2.1, limites OLED e tabela de contrastes
 - [Guia Completo de Instalação](docs/INSTALACAO.md) — instalador TUI, ajuste solar e instalação manual
 - [Como Adicionar uma Nova Ferramenta](docs/ADICIONAR-FERRAMENTA.md) — guia rápido para novos geradores
-- [Contribuindo](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md) · [Histórico de Alterações](CHANGELOG.md)
+- [Contribuindo](CONTRIBUTING.md) · [Comunidade e Base16/24](docs/COMUNIDADE.md) · [Roadmap](docs/ROADMAP.md) · [Histórico de Alterações](CHANGELOG.md)
 
 ## Licença
 
