@@ -6,6 +6,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/kirimure/matiz/internal/completion"
@@ -167,6 +168,7 @@ func cmdInstall(args []string) error {
 	return tui.RunInstall(pal, tui.InstallParams{
 		DryRun:    *dryRun,
 		ThemesDir: *themesDir,
+		Version:   version,
 	})
 }
 
@@ -216,6 +218,7 @@ func cmdSolar(args []string) error {
 	status := fs.Bool("status", false, "exibe horários solares e variante atual")
 	applyVar := fs.String("apply", "", "força aplicação de uma variante (alvorada|dia|entardecer|noite)")
 	noNotify := fs.Bool("no-notify", false, "não exibe notificação de hidratação")
+	logLevelFlag := fs.String("log-level", "", "nível de log (error|warn|info|debug); sobrescreve config.json")
 	dryRun := fs.Bool("dry-run", false, "simula a troca sem alterar arquivos")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -225,6 +228,10 @@ func cmdSolar(args []string) error {
 	if err != nil {
 		return err
 	}
+	logLevel := config.NormalizeLogLevel(cfg.LogLevel)
+	if *logLevelFlag != "" {
+		logLevel = config.NormalizeLogLevel(*logLevelFlag)
+	}
 	pal, err := palette.LoadDefault()
 	if err != nil {
 		return err
@@ -233,8 +240,12 @@ func cmdSolar(args []string) error {
 	info := solar.CurrentPeriod(now, cfg.Location.Latitude, cfg.Location.Longitude)
 	current := config.ReadCurrent()
 
+	cfgHash := config.ConfigHash(version, cfg)
+
 	if *status {
 		s := info.Schedule
+		st, _ := config.LoadState()
+		converged := st.ConfigHash == cfgHash && st.LastApplied == info.Variant && current == info.Variant
 		fmt.Printf("Matiz Solar — %s (%.4f, %.4f)\n", cfg.Location.Name, cfg.Location.Latitude, cfg.Location.Longitude)
 		fmt.Printf("  Agora            : %s\n", now.Format("2006-01-02 15:04"))
 		fmt.Printf("  Nascer do sol    : %s\n", s.Sunrise.Format("15:04"))
@@ -247,29 +258,55 @@ func cmdSolar(args []string) error {
 		if current != "" {
 			fmt.Printf("  Ativa (current)  : %s\n", current)
 		}
+		if st.LastApplied != "" {
+			fmt.Printf("  Estado (state)   : %s (convergido: %t)\n", st.LastApplied, converged)
+		} else {
+			fmt.Printf("  Estado (state)   : não reconciliado\n")
+		}
+		fmt.Printf("  Log level        : %s\n", logLevel)
 		if s.PolarFallback {
 			fmt.Println("  Nota             : latitude polar extrema (fallback 06:00/18:00)")
 		}
 		return nil
 	}
 
-	cfgHash := config.ConfigHash(version, cfg)
+	solarLog(logLevel, "debug", "local=%q (%.4f, %.4f) nascer=%s por=%s periodo=%s",
+		cfg.Location.Name, cfg.Location.Latitude, cfg.Location.Longitude,
+		info.Schedule.Sunrise.Format("15:04"), info.Schedule.Sunset.Format("15:04"), info.PeriodID)
+	solarLog(logLevel, "debug", "config tools=%v edit_configs=%t install_mode=%s config_hash=%s",
+		cfg.Tools, cfg.EditConfigs, cfg.InstallMode, cfgHash)
+	solarLog(logLevel, "debug", "env DISPLAY=%q WAYLAND_DISPLAY=%q DBUS_SESSION_BUS_ADDRESS=%t",
+		os.Getenv("DISPLAY"), os.Getenv("WAYLAND_DISPLAY"), os.Getenv("DBUS_SESSION_BUS_ADDRESS") != "")
 
 	if *applyVar != "" {
 		if !tools.ValidVariant(*applyVar) {
 			return fmt.Errorf("variante inválida: %q (use alvorada, dia, entardecer ou noite)", *applyVar)
 		}
-		return applyTransition(cfg, pal, *applyVar, info.PeriodID, cfgHash, true, *dryRun)
+		solarLog(logLevel, "info", "reconciliando manualmente (--apply=%s)", *applyVar)
+		return applyTransition(cfg, pal, *applyVar, info.PeriodID, cfgHash, true, logLevel, *dryRun)
 	}
 
 	st, _ := config.LoadState()
+	solarLog(logLevel, "debug", "state last_applied=%q last_period=%q skipped_period=%q config_hash=%q current=%q",
+		st.LastApplied, st.LastPeriodID, st.SkippedPeriod, st.ConfigHash, current)
+
 	configChanged := st.ConfigHash != cfgHash
 	if !configChanged && st.LastApplied == info.Variant && current == info.Variant {
+		solarLog(logLevel, "info", "estado já convergido (variante=%s, janela=%s)", info.Variant, info.PeriodID)
 		return nil
 	}
 	if !configChanged && st.SkippedPeriod == info.PeriodID {
+		solarLog(logLevel, "info", "transição pulada pelo usuário (variante=%s, janela=%s)", info.Variant, info.PeriodID)
 		return nil
 	}
+
+	reason := "transição solar"
+	if configChanged {
+		reason = "mudança de config/versão"
+	} else if current != info.Variant {
+		reason = "divergência em current"
+	}
+	solarLog(logLevel, "info", "reconciliando estado (motivo=%q, variante=%s, anterior=%q)", reason, info.Variant, st.LastApplied)
 
 	if cfg.NotifyHydration && cfg.EditConfigs && !*noNotify && !*dryRun && st.LastApplied != info.Variant {
 		home, _ := os.UserHomeDir()
@@ -287,16 +324,24 @@ func cmdSolar(args []string) error {
 			if notify.PromptReload(label, restartApps) == notify.Skip {
 				st.SkippedPeriod = info.PeriodID
 				_ = config.SaveState(st)
-				fmt.Printf("Transição para %s pulada para esta janela.\n", label)
+				solarLog(logLevel, "info", "transição para %s pulada para esta janela", label)
 				return nil
 			}
 		}
 	}
 
-	return applyTransition(cfg, pal, info.Variant, info.PeriodID, cfgHash, configChanged, *dryRun)
+	return applyTransition(cfg, pal, info.Variant, info.PeriodID, cfgHash, configChanged, logLevel, *dryRun)
 }
 
-func applyTransition(cfg config.Config, pal *palette.Palette, variant, periodID, cfgHash string, reconcileInstall, dryRun bool) error {
+func solarLog(configuredLevel, msgLevel, format string, args ...any) {
+	if !config.LogLevelAllows(configuredLevel, msgLevel) {
+		return
+	}
+	prefix := strings.ToUpper(msgLevel)
+	fmt.Printf("[%s] solar: "+format+"\n", append([]any{prefix}, args...)...)
+}
+
+func applyTransition(cfg config.Config, pal *palette.Palette, variant, periodID, cfgHash string, reconcileInstall bool, logLevel string, dryRun bool) error {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return err
@@ -325,7 +370,7 @@ func applyTransition(cfg config.Config, pal *palette.Palette, variant, periodID,
 			return err
 		}
 		for _, a := range rep.Actions {
-			fmt.Println("  •", a)
+			solarLog(logLevel, "info", "  %s", a)
 		}
 	} else if cfg.EditConfigs && len(selected) > 0 {
 		rep, err := tools.SwitchVariant(selected, variant, dryRun)
@@ -333,25 +378,32 @@ func applyTransition(cfg config.Config, pal *palette.Palette, variant, periodID,
 			return err
 		}
 		for _, a := range rep.Actions {
-			fmt.Println("  •", a)
+			solarLog(logLevel, "info", "  %s", a)
 		}
 	}
 
 	if dryRun {
-		fmt.Printf("  • [dry-run] gravaria '%s' em ~/.config/matiz/current\n", variant)
+		solarLog(logLevel, "info", "  [dry-run] gravaria '%s' em ~/.config/matiz/current", variant)
 	} else {
 		if err := config.WriteCurrent(variant); err != nil {
 			return err
 		}
-		_ = config.SaveState(config.State{
+		if err := config.SaveState(config.State{
 			LastApplied:  variant,
 			LastPeriodID: periodID,
 			ConfigHash:   cfgHash,
-		})
+		}); err != nil {
+			solarLog(logLevel, "warn", "falha ao gravar state.json: %v", err)
+		}
 	}
 
 	for _, note := range tools.Reload(selected, variant, cfg.OnSwitch, dryRun) {
-		fmt.Println("  •", note)
+		if strings.HasPrefix(note, "aviso:") {
+			solarLog(logLevel, "warn", "  %s", note)
+		} else {
+			solarLog(logLevel, "info", "  %s", note)
+		}
 	}
+	solarLog(logLevel, "info", "reconciliação concluída (variante=%s)", variant)
 	return nil
 }

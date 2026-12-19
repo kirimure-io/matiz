@@ -38,10 +38,8 @@ func Reload(selected []Tool, variant, onSwitch string, dryRun bool) []string {
 				notes = append(notes, "[dry-run] recarregaria tmux (source-file ~/.tmux.conf)")
 				continue
 			}
-			if _, err := exec.LookPath("tmux"); err == nil && t.ConfigFile != "" {
-				if err := exec.Command("tmux", "source-file", t.ConfigFile).Run(); err == nil {
-					notes = append(notes, "tmux recarregado")
-				}
+			if t.ConfigFile != "" {
+				notes = runReloadCmd(notes, "tmux recarregado", "tmux source-file", true, "tmux", "source-file", t.ConfigFile)
 			}
 		case "kitty":
 			if runtime.GOOS == "windows" {
@@ -78,18 +76,7 @@ func Reload(selected []Tool, variant, onSwitch string, dryRun bool) []string {
 				notes = append(notes, fmt.Sprintf("[dry-run] executaria plasma-apply-colorscheme %s", scheme))
 				continue
 			}
-			if _, err := exec.LookPath("plasma-apply-colorscheme"); err == nil {
-				if out, err := exec.Command("plasma-apply-colorscheme", scheme).CombinedOutput(); err == nil {
-					notes = append(notes, "KDE Plasma 6 atualizado para "+scheme)
-				} else {
-					msg := strings.TrimSpace(string(out))
-					if msg != "" {
-						notes = append(notes, fmt.Sprintf("aviso: plasma-apply-colorscheme %s falhou: %v (%s)", scheme, err, msg))
-					} else {
-						notes = append(notes, fmt.Sprintf("aviso: plasma-apply-colorscheme %s falhou: %v", scheme, err))
-					}
-				}
-			}
+			notes = runReloadCmd(notes, "KDE Plasma 6 atualizado para "+scheme, "plasma-apply-colorscheme "+scheme, false, "plasma-apply-colorscheme", scheme)
 		}
 	}
 
@@ -106,11 +93,34 @@ func Reload(selected []Tool, variant, onSwitch string, dryRun bool) []string {
 		} else {
 			cmd = exec.Command("sh", "-c", cmdStr)
 		}
-		if err := cmd.Run(); err != nil {
-			notes = append(notes, fmt.Sprintf("erro no hook on_switch: %v", err))
+		if out, err := cmd.CombinedOutput(); err != nil {
+			msg := strings.TrimSpace(string(out))
+			if msg != "" {
+				notes = append(notes, fmt.Sprintf("aviso: hook on_switch falhou: %v (%s)", err, msg))
+			} else {
+				notes = append(notes, fmt.Sprintf("aviso: hook on_switch falhou: %v", err))
+			}
 		} else {
 			notes = append(notes, "hook on_switch executado")
 		}
 	}
 	return notes
+}
+
+func runReloadCmd(notes []string, okMsg, failLabel string, ignoreNoServer bool, bin string, args ...string) []string {
+	if _, err := exec.LookPath(bin); err != nil {
+		return notes
+	}
+	out, err := exec.Command(bin, args...).CombinedOutput()
+	if err == nil {
+		return append(notes, okMsg)
+	}
+	msg := strings.TrimSpace(string(out))
+	if ignoreNoServer && strings.Contains(msg, "no server running") {
+		return notes
+	}
+	if msg != "" {
+		return append(notes, fmt.Sprintf("aviso: %s falhou: %v (%s)", failLabel, err, msg))
+	}
+	return append(notes, fmt.Sprintf("aviso: %s falhou: %v", failLabel, err))
 }

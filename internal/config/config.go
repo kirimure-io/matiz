@@ -29,6 +29,7 @@ type Config struct {
 	Tools           []string `json:"tools"`
 	NotifyHydration bool     `json:"notify_hydration"`
 	OnSwitch        string   `json:"on_switch"`
+	LogLevel        string   `json:"log_level,omitempty"` // "error", "warn", "info" (padrão), "debug"
 }
 
 // State representa ~/.config/matiz/state.json.
@@ -68,7 +69,30 @@ func DefaultConfig() Config {
 		EditConfigs:     false,
 		Tools:           []string{},
 		NotifyHydration: true,
+		LogLevel:        "info",
 	}
+}
+
+// NormalizeLogLevel normaliza o nível de log ("error", "warn", "info", "debug").
+// Valores vazios ou inválidos retornam "info".
+func NormalizeLogLevel(level string) string {
+	switch strings.ToLower(strings.TrimSpace(level)) {
+	case "error", "warn", "info", "debug":
+		return strings.ToLower(strings.TrimSpace(level))
+	default:
+		return "info"
+	}
+}
+
+// LogLevelAllows retorna true se configured permitir mensagens de target.
+func LogLevelAllows(configured, target string) bool {
+	rank := map[string]int{
+		"error": 0,
+		"warn":  1,
+		"info":  2,
+		"debug": 3,
+	}
+	return rank[NormalizeLogLevel(configured)] >= rank[NormalizeLogLevel(target)]
 }
 
 // Dir retorna o diretório de configuração do usuário para o Matiz.

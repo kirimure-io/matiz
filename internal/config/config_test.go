@@ -155,3 +155,24 @@ func TestConfigHashDetectsChanges(t *testing.T) {
 		t.Fatalf("ConfigHash should change when tools list changes")
 	}
 }
+
+func TestLogLevelHelpers(t *testing.T) {
+	if got := NormalizeLogLevel(" DEBUG "); got != "debug" {
+		t.Fatalf("NormalizeLogLevel got %q, want debug", got)
+	}
+	if got := NormalizeLogLevel("unknown"); got != "info" {
+		t.Fatalf("NormalizeLogLevel fallback got %q, want info", got)
+	}
+	if !LogLevelAllows("info", "warn") || !LogLevelAllows("info", "info") {
+		t.Fatalf("info should allow warn and info")
+	}
+	if LogLevelAllows("info", "debug") {
+		t.Fatalf("info should not allow debug")
+	}
+	if !LogLevelAllows("debug", "debug") {
+		t.Fatalf("debug should allow debug")
+	}
+	if LogLevelAllows("error", "info") {
+		t.Fatalf("error should not allow info")
+	}
+}

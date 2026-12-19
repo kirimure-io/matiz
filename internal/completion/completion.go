@@ -13,6 +13,9 @@ var Shells = []string{"bash", "zsh", "fish", "powershell"}
 // Variants lista as 4 variantes circadianas.
 var Variants = []string{"alvorada", "dia", "entardecer", "noite"}
 
+// LogLevels lista os níveis de log aceitos por `matiz solar --log-level`.
+var LogLevels = []string{"error", "warn", "info", "debug"}
+
 // ExportFormats lista os principais formatos aceitos por `matiz export --format`.
 var ExportFormats = []string{
 	"agy", "alacritty", "bat", "btop", "chrome", "dbeaver", "delta", "discord",
@@ -46,6 +49,7 @@ func bashScript() string {
 	variants := strings.Join(Variants, " ")
 	formats := strings.Join(ExportFormats, " ")
 	shells := strings.Join(Shells, " ")
+	logLevels := strings.Join(LogLevels, " ")
 	return fmt.Sprintf(`# Autocomplete bash para matiz
 # Uso: source <(matiz completion bash)
 
@@ -70,6 +74,10 @@ _matiz_completions() {
       COMPREPLY=( $(compgen -W "%s" -- "${cur}") )
       return 0
       ;;
+    --log-level)
+      COMPREPLY=( $(compgen -W "%s" -- "${cur}") )
+      return 0
+      ;;
     completion)
       COMPREPLY=( $(compgen -W "%s" -- "${cur}") )
       return 0
@@ -81,7 +89,7 @@ _matiz_completions() {
       COMPREPLY=( $(compgen -W "--dry-run --uninstall --themes-dir" -- "${cur}") )
       ;;
     solar)
-      COMPREPLY=( $(compgen -W "--status --apply --no-notify --dry-run" -- "${cur}") )
+      COMPREPLY=( $(compgen -W "--status --apply --no-notify --log-level --dry-run" -- "${cur}") )
       ;;
     build)
       COMPREPLY=( $(compgen -W "--out" -- "${cur}") )
@@ -96,13 +104,14 @@ _matiz_completions() {
 }
 
 complete -F _matiz_completions matiz
-`, variants, formats, shells, shells)
+`, variants, formats, logLevels, shells, shells)
 }
 
 func zshScript() string {
 	variants := strings.Join(Variants, " ")
 	formats := strings.Join(ExportFormats, " ")
 	shells := strings.Join(Shells, " ")
+	logLevels := strings.Join(LogLevels, " ")
 	return fmt.Sprintf(`#compdef matiz
 # Autocomplete zsh para matiz
 # Uso: source <(matiz completion zsh)
@@ -141,6 +150,7 @@ _matiz() {
             '--status[Exibe horários solares e variante atual]' \
             '--apply[Força aplicação de uma variante]:variante:(%s)' \
             '--no-notify[Não exibe notificação ao trocar]' \
+            '--log-level[Nível de log do serviço]:nível:(%s)' \
             '--dry-run[Simula a troca sem alterar arquivos]'
           ;;
         build)
@@ -165,7 +175,7 @@ if [ "$funcstack[1]" = "_matiz" ]; then
 else
   compdef _matiz matiz
 fi
-`, variants, formats, variants, shells)
+`, variants, logLevels, formats, variants, shells)
 }
 
 func fishScript() string {
@@ -193,6 +203,7 @@ func fishScript() string {
 		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l status -d 'Exibe horários solares e variante atual'",
 		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from solar' -l apply -xa '%s' -d 'Força uma variante'", strings.Join(Variants, " ")),
 		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l no-notify -d 'Não exibe notificação'",
+		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from solar' -l log-level -xa '%s' -d 'Nível de log'", strings.Join(LogLevels, " ")),
 		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l dry-run -d 'Simula sem alterar arquivos'",
 		"",
 		"# build",
@@ -227,6 +238,7 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
     $variants = @(%s)
     $formats = @(%s)
     $shells = @(%s)
+    $logLevels = @(%s)
 
     if ($tokens.Count -le 2 -and ($tokens.Count -eq 1 -or $wordToComplete -eq $tokens[1])) {
         $subcommands | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
@@ -248,11 +260,17 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
         }
         return
     }
+    if ($prev -eq '--log-level') {
+        $logLevels | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
+            [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
+        }
+        return
+    }
 
     $cmd = $tokens[1]
     $opts = switch ($cmd) {
         'install'    { @('--dry-run', '--uninstall', '--themes-dir') }
-        'solar'      { @('--status', '--apply', '--no-notify', '--dry-run') }
+        'solar'      { @('--status', '--apply', '--no-notify', '--log-level', '--dry-run') }
         'build'      { @('--out') }
         'export'     { @('--format', '--variant') }
         'completion' { $shells }
@@ -263,5 +281,5 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
         [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
     }
 }
-`, quoteList(Variants), quoteList(ExportFormats), quoteList(Shells))
+`, quoteList(Variants), quoteList(ExportFormats), quoteList(Shells), quoteList(LogLevels))
 }

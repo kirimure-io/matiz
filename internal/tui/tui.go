@@ -18,6 +18,7 @@ import (
 type InstallParams struct {
 	DryRun    bool
 	ThemesDir string
+	Version   string
 }
 
 // RunInstall executa o fluxo guiado em 6 etapas.
@@ -210,6 +211,7 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 		_ = config.SaveState(config.State{
 			LastApplied:  nowInfo.Variant,
 			LastPeriodID: nowInfo.PeriodID,
+			ConfigHash:   config.ConfigHash(params.Version, cfg),
 		})
 		fmt.Println("  • configuração salva em ~/.config/matiz/config.json")
 	}
