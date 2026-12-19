@@ -1,0 +1,38 @@
+{
+  "base": "solarized light",
+  "chromaStyle": "solarized-light",
+  "code": {
+    "boolean": "#b54b54",
+    "class": "#9c6f22",
+    "comment": "#606e7d",
+    "function": "#2c4f6e",
+    "keyword": "#913e68",
+    "method": "#3b668d",
+    "number": "#a34c24",
+    "property": "#11696d",
+    "string": "#2e6945",
+    "type": "#825b18",
+    "variable": "#233340"
+  },
+  "colors": {
+    "accent": "#2c4f6e",
+    "addBg": "#dbdcce",
+    "addFg": "#2e6945",
+    "addWordBg": "#bfc9b7",
+    "agent": "#11696d",
+    "bg": "#f7efe4",
+    "border": "#d5c6b1",
+    "error": "#a33e47",
+    "fg": "#233340",
+    "removeBg": "#ebd6ce",
+    "removeFg": "#a33e47",
+    "removeWordBg": "#dfbdb8",
+    "success": "#2e6945",
+    "userFg": "#2c4f6e",
+    "warning": "#825b18"
+  },
+  "cursor": "#2c4f6e",
+  "light": true,
+  "name": "Matiz Alvorada",
+  "paintScreen": false
+}

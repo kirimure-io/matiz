@@ -334,6 +334,17 @@ func All(home, configDir string) []Tool {
 					filepath.Join(dest, "matiz-"+variant+".json"))
 			},
 		},
+		{
+			ID:         "agy",
+			Name:       "Antigravity CLI (agy)",
+			Category:   "CLI / TUI",
+			Binary:     "agy",
+			ThemeDir:   filepath.Join(home, ".gemini", "antigravity-cli", "themes"),
+			ThemeFiles: variants("cli/agy", ".json"),
+			HintFn: func(variant, _ string) string {
+				return fmt.Sprintf("No agy, use /theme e selecione 'Matiz %s' (ou /config).", pascal(variant))
+			},
+		},
 	}
 }
 

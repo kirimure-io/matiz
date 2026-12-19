@@ -157,6 +157,9 @@ Ou no `~/.config/glow/glow.yml`:
 style: "/caminho/para/.config/glow/themes/matiz-noite.json"
 ```
 
+### Antigravity CLI (`agy`)
+Copie `themes/cli/agy/matiz-*.json` para `~/.gemini/antigravity-cli/themes/` e, dentro do `agy`, use `/theme` para selecionar **Matiz Alvorada**, **Matiz Dia**, **Matiz Entardecer** ou **Matiz Noite** (suporta recarga ao vivo).
+
 ---
 
 ## Web e Design Tokens

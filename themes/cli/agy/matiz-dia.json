@@ -1,0 +1,38 @@
+{
+  "base": "solarized light",
+  "chromaStyle": "solarized-light",
+  "code": {
+    "boolean": "#b54b54",
+    "class": "#9c6f22",
+    "comment": "#5e6d7d",
+    "function": "#2c4f6e",
+    "keyword": "#913e68",
+    "method": "#3b668d",
+    "number": "#a34c24",
+    "property": "#11696d",
+    "string": "#2e6945",
+    "type": "#825b18",
+    "variable": "#1a2a3a"
+  },
+  "colors": {
+    "accent": "#2c4f6e",
+    "addBg": "#d9e1d8",
+    "addFg": "#2e6945",
+    "addWordBg": "#bdcdc0",
+    "agent": "#11696d",
+    "bg": "#f5f4f0",
+    "border": "#cbd7dc",
+    "error": "#a33e47",
+    "fg": "#1a2a3a",
+    "removeBg": "#eadbd8",
+    "removeFg": "#a33e47",
+    "removeWordBg": "#dec1c1",
+    "success": "#2e6945",
+    "userFg": "#2c4f6e",
+    "warning": "#825b18"
+  },
+  "cursor": "#2c4f6e",
+  "light": true,
+  "name": "Matiz Dia",
+  "paintScreen": false
+}

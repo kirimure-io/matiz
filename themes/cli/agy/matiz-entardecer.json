@@ -1,0 +1,38 @@
+{
+  "base": "solarized dark",
+  "chromaStyle": "solarized-dark",
+  "code": {
+    "boolean": "#e89597",
+    "class": "#dfba74",
+    "comment": "#8c949d",
+    "function": "#72a2cc",
+    "keyword": "#cf82ab",
+    "method": "#89b4d9",
+    "number": "#dc8a5b",
+    "property": "#56b6b2",
+    "string": "#74b886",
+    "type": "#d3a859",
+    "variable": "#e0d6c6"
+  },
+  "colors": {
+    "accent": "#72a2cc",
+    "addBg": "#2c3c3c",
+    "addFg": "#74b886",
+    "addWordBg": "#385048",
+    "agent": "#56b6b2",
+    "bg": "#202830",
+    "border": "#3d4a57",
+    "error": "#df7c7e",
+    "fg": "#e0d6c6",
+    "removeBg": "#3b343b",
+    "removeFg": "#df7c7e",
+    "removeWordBg": "#554046",
+    "success": "#74b886",
+    "userFg": "#72a2cc",
+    "warning": "#d3a859"
+  },
+  "cursor": "#d3a859",
+  "light": false,
+  "name": "Matiz Entardecer",
+  "paintScreen": false
+}

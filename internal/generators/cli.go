@@ -412,10 +412,61 @@ func glow(v *palette.Variant) (string, error) {
 	return marshalPretty(doc)
 }
 
+func agyTheme(v *palette.Variant) (string, error) {
+	a := v.Accents
+	ab := v.AccentsBright
+	base := "solarized dark"
+	chromaStyle := "solarized-dark"
+	if !v.IsDark() {
+		base = "solarized light"
+		chromaStyle = "solarized-light"
+	}
+	doc := map[string]any{
+		"name":        v.DisplayName(),
+		"base":        base,
+		"light":       !v.IsDark(),
+		"paintScreen": false,
+		"cursor":      v.Cursor(),
+		"chromaStyle": chromaStyle,
+		"colors": map[string]string{
+			"bg":           v.BG(),
+			"fg":           v.FG(),
+			"accent":       v.UI["accent"],
+			"border":       v.Border(),
+			"userFg":       a["oceano"],
+			"success":      v.Semantic["ok"],
+			"agent":        a["lagoa"],
+			"error":        v.Semantic["error"],
+			"warning":      v.Semantic["warn"],
+			"addBg":        color.Mix(v.BG(), v.Semantic["diff_add"], 0.14),
+			"addWordBg":    color.Mix(v.BG(), v.Semantic["diff_add"], 0.28),
+			"addFg":        v.Semantic["diff_add"],
+			"removeBg":     color.Mix(v.BG(), v.Semantic["diff_delete"], 0.14),
+			"removeWordBg": color.Mix(v.BG(), v.Semantic["diff_delete"], 0.28),
+			"removeFg":     v.Semantic["diff_delete"],
+		},
+		"code": map[string]string{
+			"comment":  v.FGSubtle(),
+			"keyword":  a["hibisco"],
+			"string":   a["coqueiro"],
+			"number":   a["dende"],
+			"boolean":  ab["pitanga"],
+			"function": a["oceano"],
+			"method":   ab["oceano"],
+			"variable": v.FG(),
+			"property": a["lagoa"],
+			"type":     a["farol"],
+			"class":    ab["farol"],
+		},
+	}
+	return marshalPretty(doc)
+}
+
 func generateCLI(p *palette.Palette) []GeneratedFile {
 	var files []GeneratedFile
 	for _, v := range p.OrderedVariants() {
 		glowJSON, _ := glow(v)
+		agyJSON, _ := agyTheme(v)
 		files = append(files,
 			makeFile("themes/cli/tmux/"+v.Slug()+".conf", tmux(v), false),
 			makeFile("themes/cli/fzf/"+v.Slug()+".sh", fzf(v), false),
@@ -423,6 +474,7 @@ func generateCLI(p *palette.Palette) []GeneratedFile {
 			makeFile("themes/cli/lazygit/"+v.Slug()+".yml", lazygit(v), false),
 			makeFile("themes/cli/btop/"+v.Slug()+".theme", btop(v), false),
 			makeFile("themes/cli/glow/"+v.Slug()+".json", glowJSON, false),
+			makeFile("themes/cli/agy/"+v.Slug()+".json", agyJSON, false),
 		)
 	}
 	files = append(files,
