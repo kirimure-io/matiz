@@ -141,6 +141,22 @@ palette = "matiz_noite"
 # opções: matiz_alvorada, matiz_dia, matiz_entardecer, matiz_noite
 ```
 
+### btop
+Copie `themes/cli/btop/matiz-*.theme` para `~/.config/btop/themes/` e no `~/.config/btop/btop.conf`:
+```ini
+color_theme = "matiz-noite"
+```
+
+### glow
+Copie `themes/cli/glow/matiz-*.json` para `~/.config/glow/themes/` e use via CLI ou `~/.config/glow/glow.yml`:
+```bash
+glow --style ~/.config/glow/themes/matiz-noite.json README.md
+```
+Ou no `~/.config/glow/glow.yml`:
+```yaml
+style: "/caminho/para/.config/glow/themes/matiz-noite.json"
+```
+
 ---
 
 ## Web e Design Tokens

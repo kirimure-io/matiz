@@ -4,7 +4,7 @@ Uma **família de esquemas de cores costeira e circadiana**, inspirada no equil�
 
 Vitrine interativa: **[matiz.kirimure.io](https://matiz.kirimure.io)**
 
-Tudo vive em um **binário único em Go (`100% stdlib`, zero dependências externas)** com a fonte única da paleta (`palette/matiz.toml`) embutida: instalador interativo TUI, ajuste solar 100% offline com pausa para hidratação, auditoria WCAG 2.1 / OKLCH / OLED e geração determinística de 76 arquivos para terminais, editores, CLI e web.
+Tudo vive em um **binário único em Go (`100% stdlib`, zero dependências externas)** com a fonte única da paleta (`palette/matiz.toml`) embutida: instalador interativo TUI, ajuste solar 100% offline com aviso de reinício quando necessário, auditoria WCAG 2.1 / OKLCH / OLED e geração determinística de 84 arquivos para terminais, editores, CLI e web.
 
 ---
 
@@ -69,11 +69,11 @@ go test -v ./...
 
 ---
 
-## Ferramentas Suportadas (17)
+## Ferramentas Suportadas (19)
 
 - **Terminais** (`themes/terminals/`): Ghostty, Kitty, Alacritty, WezTerm, Foot, GNOME Terminal, Konsole
 - **Editores** (`themes/editors/`): Neovim, VS Code, Helix, Zed
-- **CLI / TUI** (`themes/cli/`): tmux, fzf, bat (`.tmTheme`), git-delta, lazygit, Starship
+- **CLI / TUI** (`themes/cli/`): tmux, fzf, bat (`.tmTheme`), git-delta, lazygit, Starship, **btop**, **glow**
 - **Web e Padrões** (`themes/web/`, `themes/base16/`, `themes/base24/`): variáveis CSS (`[data-theme]`), Tailwind CSS v4 (`@theme`), W3C DTCG `tokens.json`, Base16, Base24, `docs/index.html` e `docs/ciencia.html`
 
 ---
