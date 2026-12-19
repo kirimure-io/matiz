@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Auditoria, Build e Testes
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar uv e Python 3.13
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+
+      - name: Executar auditoria WCAG, OKLCH e OLED
+        run: uv run --no-project python3 -m matiz.cli audit
+
+      - name: Regerar todos os temas e vitrine HTML
+        run: uv run --no-project python3 -m matiz.cli build
+
+      - name: Verificar se os arquivos gerados estão atualizados
+        run: |
+          if [ -n "$(git status --porcelain themes docs/index.html)" ]; then
+            echo "::error::Arquivos em themes/ ou docs/index.html estão desatualizados. Execute 'build' localmente e faça commit das alterações."
+            git status --short themes docs/index.html
+            exit 1
+          fi
+
+      - name: Executar suíte de testes
+        run: uv run --no-project python3 -m unittest discover -s tests -v
