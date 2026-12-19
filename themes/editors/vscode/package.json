@@ -1,16 +1,36 @@
 {
-  "name": "matiz",
-  "displayName": "Matiz",
-  "description": "Fam\u00edlia de esquemas de cores costeira circadiana inspirada em Salvador, Bahia e otimizada para monitores OLED.",
-  "version": "0.1.0",
-  "publisher": "kirimure",
-  "license": "MIT",
-  "engines": {
-    "vscode": "^1.85.0"
-  },
   "categories": [
     "Themes"
   ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Matiz Alvorada",
+        "path": "./themes/matiz-alvorada-color-theme.json",
+        "uiTheme": "vs"
+      },
+      {
+        "label": "Matiz Dia",
+        "path": "./themes/matiz-dia-color-theme.json",
+        "uiTheme": "vs"
+      },
+      {
+        "label": "Matiz Entardecer",
+        "path": "./themes/matiz-entardecer-color-theme.json",
+        "uiTheme": "vs-dark"
+      },
+      {
+        "label": "Matiz Noite",
+        "path": "./themes/matiz-noite-color-theme.json",
+        "uiTheme": "vs-dark"
+      }
+    ]
+  },
+  "description": "Família de esquemas de cores costeira circadiana inspirada em Salvador, Bahia e otimizada para monitores OLED.",
+  "displayName": "Matiz",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
   "keywords": [
     "salvador",
     "bahia",
@@ -19,28 +39,8 @@
     "costeiro",
     "circadiano"
   ],
-  "contributes": {
-    "themes": [
-      {
-        "label": "Matiz Alvorada",
-        "uiTheme": "vs",
-        "path": "./themes/matiz-alvorada-color-theme.json"
-      },
-      {
-        "label": "Matiz Dia",
-        "uiTheme": "vs",
-        "path": "./themes/matiz-dia-color-theme.json"
-      },
-      {
-        "label": "Matiz Entardecer",
-        "uiTheme": "vs-dark",
-        "path": "./themes/matiz-entardecer-color-theme.json"
-      },
-      {
-        "label": "Matiz Noite",
-        "uiTheme": "vs-dark",
-        "path": "./themes/matiz-noite-color-theme.json"
-      }
-    ]
-  }
+  "license": "MIT",
+  "name": "matiz",
+  "publisher": "kirimure",
+  "version": "0.1.0"
 }
