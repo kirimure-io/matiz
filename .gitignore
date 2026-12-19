@@ -1,10 +1,8 @@
-# Python & uv
-.venv/
-__pycache__/
-*.py[cod]
-*.egg-info/
-dist/
-build/
+# Binários compilados
+/matiz
+/matiz.exe
+*.test
+*.out
 
 # Editores & IDEs
 .vscode/
