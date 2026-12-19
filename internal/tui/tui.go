@@ -116,7 +116,7 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 	fmt.Println("── Etapa 4/6: Edição automática de configurações ──")
 	fmt.Println("  Quando ativada, o Matiz cria backup (.bak) antes da primeira edição")
 	fmt.Println("  e usa blocos demarcados (# >>> matiz >>>) fáceis de remover.")
-	editConfigs, err := pr.Confirm("Autoriza editar automaticamente configs simples suportadas (Ghostty, Kitty, Alacritty, Foot, Helix, tmux, fzf, delta, btop, glow)?", false)
+	editConfigs, err := pr.Confirm("Autoriza editar automaticamente configs simples suportadas (Ghostty, Kitty, Alacritty, Foot, Neovim, Helix, tmux, fzf, delta, btop, glow)?", false)
 	if err != nil {
 		return err
 	}

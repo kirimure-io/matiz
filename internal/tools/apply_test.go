@@ -87,3 +87,55 @@ func TestInstallCopyBackupSwitchAndUninstall(t *testing.T) {
 		t.Fatal("Uninstall deve preservar o backup .bak")
 	}
 }
+
+func TestNeovimLuaBlockInstallSwitchUninstall(t *testing.T) {
+	p, err := palette.LoadDefault()
+	if err != nil {
+		t.Fatalf("LoadDefault erro: %v", err)
+	}
+	home := filepath.Join(t.TempDir(), "home")
+	cfgDir := filepath.Join(home, ".config")
+	nvim, ok := Find(All(home, cfgDir), "neovim")
+	if !ok {
+		t.Fatal("neovim não encontrado no registry")
+	}
+	if err := os.MkdirAll(filepath.Dir(nvim.ConfigFile), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	original := "vim.opt.number = true\n"
+	if err := os.WriteFile(nvim.ConfigFile, []byte(original), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := Install(p, []Tool{nvim}, Options{
+		Mode:        "copy",
+		EditConfigs: true,
+		Variant:     "dia",
+	}); err != nil {
+		t.Fatalf("Install neovim erro: %v", err)
+	}
+	got, err := os.ReadFile(nvim.ConfigFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantSub := "-- >>> matiz >>>\nvim.cmd.colorscheme(\"matiz-dia\")\n-- <<< matiz <<<"
+	if !strings.Contains(string(got), wantSub) {
+		t.Fatalf("init.lua não contém bloco esperado:\n%s", string(got))
+	}
+
+	if _, err := SwitchVariant([]Tool{nvim}, "noite", false); err != nil {
+		t.Fatalf("SwitchVariant neovim erro: %v", err)
+	}
+	got, _ = os.ReadFile(nvim.ConfigFile)
+	if !strings.Contains(string(got), `vim.cmd.colorscheme("matiz-noite")`) {
+		t.Fatalf("init.lua não atualizado para noite:\n%s", string(got))
+	}
+
+	if _, err := Uninstall([]Tool{nvim}, false); err != nil {
+		t.Fatalf("Uninstall neovim erro: %v", err)
+	}
+	got, _ = os.ReadFile(nvim.ConfigFile)
+	if strings.Contains(string(got), "matiz") || !strings.Contains(string(got), "vim.opt.number = true") {
+		t.Fatalf("init.lua inesperado após Uninstall:\n%s", string(got))
+	}
+}

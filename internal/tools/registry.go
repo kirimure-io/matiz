@@ -151,12 +151,17 @@ func All(home, configDir string) []Tool {
 			},
 		},
 		{
-			ID:         "neovim",
-			Name:       "Neovim",
-			Category:   "Editor",
-			Binary:     "nvim",
-			ConfigFile: filepath.Join(configDir, "nvim", "init.lua"),
-			ThemeDir:   filepath.Join(configDir, "nvim"),
+			ID:            "neovim",
+			Name:          "Neovim",
+			Category:      "Editor",
+			Binary:        "nvim",
+			ConfigFile:    filepath.Join(configDir, "nvim", "init.lua"),
+			ThemeDir:      filepath.Join(configDir, "nvim"),
+			SupportsBlock: true,
+			CommentPrefix: "--",
+			BlockFn: func(variant, _ string) string {
+				return fmt.Sprintf(`vim.cmd.colorscheme("matiz-%s")`, variant)
+			},
 			HintFn: func(variant, _ string) string {
 				return fmt.Sprintf("Adicione ao init.lua:\n  vim.cmd.colorscheme(\"matiz-%s\")", variant)
 			},
