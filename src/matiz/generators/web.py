@@ -240,11 +240,38 @@ def _html_showcase(palette: Palette) -> str:
       background: var(--ps-accent);
       color: var(--ps-cursor-text);
     }}
+    .controls-row {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin: 1.5rem 0 0;
+    }}
+    .pill-link {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ps-fg);
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }}
+    .pill-link:hover {{
+      border-color: var(--ps-accent-warm);
+      background: var(--ps-bg-hl);
+      transform: translateY(-1px);
+    }}
     .meta-strip {{
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin: 1.5rem 0 2rem;
+      margin: 1.25rem 0 2rem;
     }}
     .pill {{
       background: var(--ps-bg-alt);
@@ -351,13 +378,17 @@ def _html_showcase(palette: Palette) -> str:
         <h1>Matiz<span>.</span></h1>
         <p class="lead">Do nascer do sol na areia ao oceano profundo da noite: uma paleta tropical baiana, pensada para cuidar dos nossos olhos.</p>
       </div>
+    </header>
+
+    <div class="controls-row">
       <div class="switcher" role="tablist" aria-label="Variante por horário do dia">
         <button data-v="alvorada">Alvorada</button>
         <button data-v="dia">Dia</button>
         <button data-v="entardecer">Entardecer</button>
         <button data-v="noite" class="active">Noite</button>
       </div>
-    </header>
+      <a class="pill-link" href="ciencia.html">Explicações técnicas →</a>
+    </div>
 
     <div class="meta-strip" id="metaStrip"></div>
 
@@ -458,6 +489,314 @@ def _html_showcase(palette: Palette) -> str:
 </html>"""
 
 
+def _html_science(palette: Palette) -> str:
+    css_vars = _css(palette)
+    data_json = json.dumps(_showcase_data(palette))
+    anchors_html = "\n".join(
+        f'          <div class="surf" onclick="copyHex(\'{hx}\')">'
+        f'<div class="surf-color" style="background:{hx}"></div>'
+        f'<div class="surf-lbl"><strong>{name}</strong><br>{hx}</div></div>'
+        for name, hx in palette.anchors.items()
+    )
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR" data-theme="noite">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Matiz — Fundamentos Técnicos e Ciência das Cores</title>
+  <style>
+{css_vars}
+
+    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+    body {{
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--ps-bg);
+      color: var(--ps-fg);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+      padding: 2rem 1.25rem 4rem;
+    }}
+    .wrap {{ max-width: 1080px; margin: 0 auto; }}
+    header {{
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--ps-border);
+    }}
+    h1 {{ font-size: 1.9rem; font-weight: 650; letter-spacing: -0.02em; }}
+    h1 span {{ color: var(--ps-accent-warm); }}
+    .lead {{ color: var(--ps-fg-muted); font-size: 0.98rem; margin-top: 0.35rem; max-width: 72ch; }}
+    .controls-row {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin: 1.5rem 0 0;
+    }}
+    .switcher {{
+      display: inline-flex;
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }}
+    .switcher button {{
+      border: none;
+      background: transparent;
+      color: var(--ps-fg-muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }}
+    .switcher button.active {{
+      background: var(--ps-accent);
+      color: var(--ps-cursor-text);
+    }}
+    .pill-link {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ps-fg);
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }}
+    .pill-link:hover {{
+      border-color: var(--ps-accent-warm);
+      background: var(--ps-bg-hl);
+      transform: translateY(-1px);
+    }}
+    h2 {{
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ps-fg-muted);
+      margin: 2.5rem 0 0.9rem;
+    }}
+    .cards {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+    }}
+    .card {{
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+    }}
+    .card h3 {{ font-size: 0.98rem; margin-bottom: 0.4rem; color: var(--ps-fg); }}
+    .card p {{ font-size: 0.89rem; color: var(--ps-fg-muted); }}
+    .card strong {{ color: var(--ps-fg); }}
+    .callout {{
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-left: 4px solid var(--ps-accent-warm);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.92rem;
+      color: var(--ps-fg-muted);
+      margin-top: 1rem;
+    }}
+    .callout strong {{ color: var(--ps-fg); }}
+    .table-wrap {{
+      overflow-x: auto;
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 12px;
+    }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 0.86rem; }}
+    th, td {{
+      padding: 0.65rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--ps-border);
+    }}
+    th {{
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ps-fg-subtle);
+      font-weight: 600;
+    }}
+    tr:last-child td {{ border-bottom: none; }}
+    .dot {{
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-right: 0.45rem;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+    }}
+    .mono {{ font-family: ui-monospace, "JetBrains Mono", "Fira Code", monospace; font-size: 0.82rem; }}
+    .badge {{
+      display: inline-block;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--ps-bg-hl);
+      color: var(--ps-coqueiro);
+    }}
+    .surfaces {{
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 0.6rem;
+    }}
+    .surf {{
+      border: 1px solid var(--ps-border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--ps-bg-alt);
+    }}
+    .surf-color {{ height: 38px; }}
+    .surf-lbl {{ padding: 0.35rem 0.5rem; font-size: 0.72rem; font-family: ui-monospace, monospace; }}
+    code {{
+      font-family: ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.84em;
+      background: var(--ps-bg-hl);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+    }}
+    #toast {{
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--ps-accent);
+      color: var(--ps-cursor-text);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }}
+    #toast.show {{ opacity: 1; }}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Matiz<span>.</span> — Fundamentos Técnicos</h1>
+        <p class="lead">Por que cada cor existe: curva circadiana, ergonomia para monitores OLED, harmonia perceptual em OKLCH e verificação WCAG 2.1.</p>
+      </div>
+    </header>
+
+    <div class="controls-row">
+      <div class="switcher" role="tablist" aria-label="Variante por horário do dia">
+        <button data-v="alvorada">Alvorada</button>
+        <button data-v="dia">Dia</button>
+        <button data-v="entardecer">Entardecer</button>
+        <button data-v="noite" class="active">Noite</button>
+      </div>
+      <a class="pill-link" href="index.html">← Voltar para a vitrine</a>
+    </div>
+
+    <h2>1. Ergonomia para Monitores OLED</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Sem #000000 nem #ffffff nas bases</h3>
+        <p>Preto absoluto provoca <em>black smear</em> e halos intensos ao rolar texto claro. Branco absoluto gera brilho excessivo e fadiga visual. No modo <strong>Dia</strong>, <code>#ffffff</code> (Renda) fica restrito a pequenos cartões elevados.</p>
+      </div>
+      <div class="card">
+        <h3>Faixa de conforto 9.5:1 – 13.6:1</h3>
+        <p>No modo <strong>Noite</strong>, texto muito claro (<code>#f5f8fa</code>, ~16.5:1) brilha demais em OLED (<em>halation</em>). A tinta principal usa <code>#d2dde5</code> (<strong>12.22:1</strong>): nitidez AAA sem agredir os olhos.</p>
+      </div>
+      <div class="card">
+        <h3>Teto de croma OKLCH (C ≤ 0.14)</h3>
+        <p>Saturação extrema causa <em>fringing</em> colorido nas bordas de subpixels OLED/QD-OLED. Os 8 destaques mantêm cores tropicais ricas, sem virar neon.</p>
+      </div>
+    </div>
+
+    <h2>2. Harmonia Perceptual (Solarized + OKLCH)</h2>
+    <div class="callout">
+      Assim como no Solarized, nenhuma cor de sintaxe "grita" mais alto do que as outras. Todos os 8 destaques são calibrados em <strong>OKLCH</strong> dentro de uma faixa estreita de luminosidade (<strong>ΔL ≤ 0.11</strong>) e precisam passar <strong>WCAG 2.1 AA (≥ 4.5:1)</strong> no fundo principal (<code>bg</code>) e <strong>≥ 4.2:1</strong> em painéis secundários (<code>bg_alt</code>).
+    </div>
+
+    <h2>3. Métricas Reais da Variante Selecionada</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Hex</th>
+            <th>Contraste em bg</th>
+            <th>Contraste em bg_alt</th>
+            <th>OKLCH</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="metricsBody"></tbody>
+      </table>
+    </div>
+    <p class="lead" id="variantSummary" style="margin-top:0.75rem; font-size:0.86rem;"></p>
+
+    <h2>4. Os dois tons de Farol (amarelo)</h2>
+    <div class="callout">
+      O dourado original de <code>kirimure.io</code> (<code>#d3a859</code>, <em>Pôr do Sol no Farol</em>) tem ótimo contraste no escuro (<strong>6.76:1</strong> em Entardecer e <strong>7.64:1</strong> em Noite), mas contraste baixo como <em>texto</em> sobre areia clara. Em <strong>Alvorada</strong> e <strong>Dia</strong>, <code>#d3a859</code> continua sendo usado em elementos decorativos/UI, enquanto o texto usa <code>#825b18</code> (mesma matiz dourada, <strong>5.33:1 / 5.52:1</strong>).
+    </div>
+
+    <h2>5. As 21 Âncoras de kirimure.io</h2>
+    <p class="lead" style="margin-bottom:0.85rem;">Todas as cores originais de <code>kirimure.io/style.css</code> são preservadas literalmente como âncoras no <code>palette/matiz.toml</code>. Clique para copiar.</p>
+    <div class="surfaces">
+{anchors_html}
+    </div>
+  </div>
+  <div id="toast">Copiado!</div>
+
+  <script>
+    const DATA = {data_json};
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function copyHex(hx) {{
+      navigator.clipboard?.writeText(hx).catch(() => {{}});
+      toast.textContent = `Copiado: ${{hx}}`;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1300);
+    }}
+
+    function render(key) {{
+      const v = DATA[key];
+      document.documentElement.setAttribute("data-theme", key);
+      document.querySelectorAll(".switcher button").forEach(btn => {{
+        btn.classList.toggle("active", btn.dataset.v === key);
+      }});
+
+      document.getElementById("metricsBody").innerHTML = v.accents.map(a => `
+        <tr>
+          <td><span class="dot" style="background:${{a.hex}}"></span><strong>${{a.name}}</strong></td>
+          <td class="mono" style="cursor:pointer" onclick="copyHex('${{a.hex}}')">${{a.hex}}</td>
+          <td class="mono">${{a.crBg}}:1</td>
+          <td class="mono">${{a.crAlt}}:1</td>
+          <td class="mono">${{a.oklch}}</td>
+          <td><span class="badge">AA OK</span></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("variantSummary").textContent =
+        `${{v.label}} (${{v.time}}) · bg ${{v.bg}} · bg_alt ${{v.bgAlt}} · fg ${{v.fg}} (contraste principal ${{v.fgCr}}:1).`;
+    }}
+
+    document.querySelectorAll(".switcher button").forEach(btn => {{
+      btn.addEventListener("click", () => render(btn.dataset.v));
+    }});
+    render("noite");
+  </script>
+</body>
+</html>"""
+
+
 def generate(palette: Palette, themes_dir: Path, docs_dir: Path) -> list[Path]:
     written: list[Path] = []
     web_dir = themes_dir / "web"
@@ -472,4 +811,5 @@ def generate(palette: Palette, themes_dir: Path, docs_dir: Path) -> list[Path]:
             _write(themes_dir / "base24" / f"{v.slug}.yaml", _base16_yaml(v, "base24"))
         )
     written.append(_write(docs_dir / "index.html", _html_showcase(palette)))
+    written.append(_write(docs_dir / "ciencia.html", _html_science(palette)))
     return written

@@ -79,10 +79,14 @@ class TestMatiz(unittest.TestCase):
                     root = ET.fromstring(content)
                     self.assertEqual(root.tag, "plist")
 
-            # Spot-check showcase HTML contains all 4 variants
+            # Spot-check showcase HTML contains all 4 variants and technical page link
             html = (out_root / "docs" / "index.html").read_text(encoding="utf-8")
             for key in VARIANT_ORDER:
                 self.assertIn(f'data-v="{key}"', html)
+            self.assertIn('href="ciencia.html"', html)
+
+            science_html = (out_root / "docs" / "ciencia.html").read_text(encoding="utf-8")
+            self.assertIn('href="index.html"', science_html)
 
 
 if __name__ == "__main__":

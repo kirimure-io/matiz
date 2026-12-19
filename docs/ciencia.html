@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="noite">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Matiz — Fundamentos Técnicos e Ciência das Cores</title>
+  <style>
+/* ==========================================================================
+   MATIZ — Variáveis CSS (4 Variantes Circadianas)
+   Origem: https://kirimure.io/style.css | https://matiz.kirimure.io
+   ========================================================================== */
+
+:root {
+  /* Âncoras literais de kirimure.io */
+  --kirimure-oceano-azul: #2c4f6e;
+  --kirimure-oceano-profundo: #1b354d;
+  --kirimure-oceano-claro: #3b668d;
+  --kirimure-oceano-brisa: #6496c2;
+  --kirimure-por-do-sol-farol: #d3a859;
+  --kirimure-por-do-sol-hover: #b88d42;
+  --kirimure-areia-fina: #e8d4b8;
+  --kirimure-areia-suave: #f7efe4;
+  --kirimure-espuma-da-onda: #dce5e8;
+  --kirimure-espuma-suave: #edf3f5;
+  --kirimure-crista-da-onda: #f5f4f0;
+  --kirimure-renda: #ffffff;
+  --kirimure-noite-salvador: #1a2a3a;
+  --kirimure-noite-profunda: #121e2a;
+  --kirimure-noite-elevada: #223446;
+  --kirimure-entardecer-ondina: #4a5568;
+  --kirimure-chuva-em-salvador: #718096;
+  --kirimure-luz-da-lua: #f5f8fa;
+  --kirimure-brisa-cinza: #cbd5e1;
+  --kirimure-nevoa-marinha: #8ea3b5;
+  --kirimure-areia-noite: #d5bfa1;
+
+  /* Tokens semânticos padrão (Dia) */
+  --ps-bg: #f5f4f0;
+  --ps-bg-alt: #edf3f5;
+  --ps-bg-elevated: #ffffff;
+  --ps-bg-hl: #dce5e8;
+  --ps-bg-visual: #cddae0;
+  --ps-border: #cbd7dc;
+  --ps-border-accent: #c79e54;
+  --ps-fg: #1a2a3a;
+  --ps-fg-muted: #4a5568;
+  --ps-fg-subtle: #5e6d7d;
+  --ps-fg-bright: #121e2a;
+  --ps-cursor: #2c4f6e;
+  --ps-cursor-text: #f5f4f0;
+  --ps-accent: #2c4f6e;
+  --ps-accent-warm: #d3a859;
+  --ps-oceano: #2c4f6e;
+  --ps-oceano-bright: #3b668d;
+  --ps-lagoa: #11696d;
+  --ps-lagoa-bright: #197e83;
+  --ps-coqueiro: #2e6945;
+  --ps-coqueiro-bright: #3a7d55;
+  --ps-farol: #825b18;
+  --ps-farol-bright: #9c6f22;
+  --ps-dende: #a34c24;
+  --ps-dende-bright: #b85b2f;
+  --ps-pitanga: #a33e47;
+  --ps-pitanga-bright: #b54b54;
+  --ps-hibisco: #913e68;
+  --ps-hibisco-bright: #a54d7a;
+  --ps-jacaranda: #5d4d91;
+  --ps-jacaranda-bright: #6f5ea5;
+  --ps-error: #a33e47;
+  --ps-warn: #825b18;
+  --ps-info: #2c4f6e;
+  --ps-hint: #11696d;
+  --ps-ok: #2e6945;
+  --ps-diff-add: #2e6945;
+  --ps-diff-change: #825b18;
+  --ps-diff-delete: #a33e47;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ps-bg: #121e2a;
+    --ps-bg-alt: #1a2a3a;
+    --ps-bg-elevated: #223446;
+    --ps-bg-hl: #1c2d3e;
+    --ps-bg-visual: #263c52;
+    --ps-border: #2d4459;
+    --ps-border-accent: #b88d42;
+    --ps-fg: #d2dde5;
+    --ps-fg-muted: #a8bac8;
+    --ps-fg-subtle: #7e95a8;
+    --ps-fg-bright: #f5f8fa;
+    --ps-cursor: #d3a859;
+    --ps-cursor-text: #121e2a;
+    --ps-accent: #6496c2;
+    --ps-accent-warm: #d3a859;
+    --ps-oceano: #6496c2;
+    --ps-oceano-bright: #7eb0da;
+    --ps-lagoa: #56b6b2;
+    --ps-lagoa-bright: #72c7c3;
+    --ps-coqueiro: #74b886;
+    --ps-coqueiro-bright: #8dc89c;
+    --ps-farol: #d3a859;
+    --ps-farol-bright: #dfba74;
+    --ps-dende: #dc8a5b;
+    --ps-dende-bright: #e5a077;
+    --ps-pitanga: #df7c7e;
+    --ps-pitanga-bright: #e89597;
+    --ps-hibisco: #cf82ab;
+    --ps-hibisco-bright: #db9bbc;
+    --ps-jacaranda: #a395d6;
+    --ps-jacaranda-bright: #b8ace2;
+    --ps-error: #df7c7e;
+    --ps-warn: #d3a859;
+    --ps-info: #6496c2;
+    --ps-hint: #56b6b2;
+    --ps-ok: #74b886;
+    --ps-diff-add: #74b886;
+    --ps-diff-change: #d3a859;
+    --ps-diff-delete: #df7c7e;
+  }
+}
+
+[data-theme="alvorada"] {
+  color-scheme: light;
+  --ps-bg: #f7efe4;
+  --ps-bg-alt: #efe4d4;
+  --ps-bg-elevated: #fcf8f2;
+  --ps-bg-hl: #e8d4b8;
+  --ps-bg-visual: #dfd2bf;
+  --ps-border: #d5c6b1;
+  --ps-border-accent: #c79e54;
+  --ps-fg: #233340;
+  --ps-fg-muted: #4a5568;
+  --ps-fg-subtle: #606e7d;
+  --ps-fg-bright: #1a2a3a;
+  --ps-cursor: #2c4f6e;
+  --ps-cursor-text: #f7efe4;
+  --ps-accent: #2c4f6e;
+  --ps-accent-warm: #d3a859;
+  --ps-oceano: #2c4f6e;
+  --ps-oceano-bright: #3b668d;
+  --ps-lagoa: #11696d;
+  --ps-lagoa-bright: #197e83;
+  --ps-coqueiro: #2e6945;
+  --ps-coqueiro-bright: #3a7d55;
+  --ps-farol: #825b18;
+  --ps-farol-bright: #9c6f22;
+  --ps-dende: #a34c24;
+  --ps-dende-bright: #b85b2f;
+  --ps-pitanga: #a33e47;
+  --ps-pitanga-bright: #b54b54;
+  --ps-hibisco: #913e68;
+  --ps-hibisco-bright: #a54d7a;
+  --ps-jacaranda: #5d4d91;
+  --ps-jacaranda-bright: #6f5ea5;
+  --ps-error: #a33e47;
+  --ps-warn: #825b18;
+  --ps-info: #2c4f6e;
+  --ps-hint: #11696d;
+  --ps-ok: #2e6945;
+  --ps-diff-add: #2e6945;
+  --ps-diff-change: #825b18;
+  --ps-diff-delete: #a33e47;
+}
+
+[data-theme="dia"] {
+  color-scheme: light;
+  --ps-bg: #f5f4f0;
+  --ps-bg-alt: #edf3f5;
+  --ps-bg-elevated: #ffffff;
+  --ps-bg-hl: #dce5e8;
+  --ps-bg-visual: #cddae0;
+  --ps-border: #cbd7dc;
+  --ps-border-accent: #c79e54;
+  --ps-fg: #1a2a3a;
+  --ps-fg-muted: #4a5568;
+  --ps-fg-subtle: #5e6d7d;
+  --ps-fg-bright: #121e2a;
+  --ps-cursor: #2c4f6e;
+  --ps-cursor-text: #f5f4f0;
+  --ps-accent: #2c4f6e;
+  --ps-accent-warm: #d3a859;
+  --ps-oceano: #2c4f6e;
+  --ps-oceano-bright: #3b668d;
+  --ps-lagoa: #11696d;
+  --ps-lagoa-bright: #197e83;
+  --ps-coqueiro: #2e6945;
+  --ps-coqueiro-bright: #3a7d55;
+  --ps-farol: #825b18;
+  --ps-farol-bright: #9c6f22;
+  --ps-dende: #a34c24;
+  --ps-dende-bright: #b85b2f;
+  --ps-pitanga: #a33e47;
+  --ps-pitanga-bright: #b54b54;
+  --ps-hibisco: #913e68;
+  --ps-hibisco-bright: #a54d7a;
+  --ps-jacaranda: #5d4d91;
+  --ps-jacaranda-bright: #6f5ea5;
+  --ps-error: #a33e47;
+  --ps-warn: #825b18;
+  --ps-info: #2c4f6e;
+  --ps-hint: #11696d;
+  --ps-ok: #2e6945;
+  --ps-diff-add: #2e6945;
+  --ps-diff-change: #825b18;
+  --ps-diff-delete: #a33e47;
+}
+
+[data-theme="entardecer"] {
+  color-scheme: dark;
+  --ps-bg: #202830;
+  --ps-bg-alt: #28323c;
+  --ps-bg-elevated: #313d49;
+  --ps-bg-hl: #2d3945;
+  --ps-bg-visual: #394856;
+  --ps-border: #3d4a57;
+  --ps-border-accent: #b88d42;
+  --ps-fg: #e0d6c6;
+  --ps-fg-muted: #bcb2a2;
+  --ps-fg-subtle: #8c949d;
+  --ps-fg-bright: #efe7da;
+  --ps-cursor: #d3a859;
+  --ps-cursor-text: #202830;
+  --ps-accent: #72a2cc;
+  --ps-accent-warm: #d3a859;
+  --ps-oceano: #72a2cc;
+  --ps-oceano-bright: #89b4d9;
+  --ps-lagoa: #56b6b2;
+  --ps-lagoa-bright: #72c7c3;
+  --ps-coqueiro: #74b886;
+  --ps-coqueiro-bright: #8dc89c;
+  --ps-farol: #d3a859;
+  --ps-farol-bright: #dfba74;
+  --ps-dende: #dc8a5b;
+  --ps-dende-bright: #e5a077;
+  --ps-pitanga: #df7c7e;
+  --ps-pitanga-bright: #e89597;
+  --ps-hibisco: #cf82ab;
+  --ps-hibisco-bright: #db9bbc;
+  --ps-jacaranda: #a395d6;
+  --ps-jacaranda-bright: #b8ace2;
+  --ps-error: #df7c7e;
+  --ps-warn: #d3a859;
+  --ps-info: #72a2cc;
+  --ps-hint: #56b6b2;
+  --ps-ok: #74b886;
+  --ps-diff-add: #74b886;
+  --ps-diff-change: #d3a859;
+  --ps-diff-delete: #df7c7e;
+}
+
+[data-theme="noite"] {
+  color-scheme: dark;
+  --ps-bg: #121e2a;
+  --ps-bg-alt: #1a2a3a;
+  --ps-bg-elevated: #223446;
+  --ps-bg-hl: #1c2d3e;
+  --ps-bg-visual: #263c52;
+  --ps-border: #2d4459;
+  --ps-border-accent: #b88d42;
+  --ps-fg: #d2dde5;
+  --ps-fg-muted: #a8bac8;
+  --ps-fg-subtle: #7e95a8;
+  --ps-fg-bright: #f5f8fa;
+  --ps-cursor: #d3a859;
+  --ps-cursor-text: #121e2a;
+  --ps-accent: #6496c2;
+  --ps-accent-warm: #d3a859;
+  --ps-oceano: #6496c2;
+  --ps-oceano-bright: #7eb0da;
+  --ps-lagoa: #56b6b2;
+  --ps-lagoa-bright: #72c7c3;
+  --ps-coqueiro: #74b886;
+  --ps-coqueiro-bright: #8dc89c;
+  --ps-farol: #d3a859;
+  --ps-farol-bright: #dfba74;
+  --ps-dende: #dc8a5b;
+  --ps-dende-bright: #e5a077;
+  --ps-pitanga: #df7c7e;
+  --ps-pitanga-bright: #e89597;
+  --ps-hibisco: #cf82ab;
+  --ps-hibisco-bright: #db9bbc;
+  --ps-jacaranda: #a395d6;
+  --ps-jacaranda-bright: #b8ace2;
+  --ps-error: #df7c7e;
+  --ps-warn: #d3a859;
+  --ps-info: #6496c2;
+  --ps-hint: #56b6b2;
+  --ps-ok: #74b886;
+  --ps-diff-add: #74b886;
+  --ps-diff-change: #d3a859;
+  --ps-diff-delete: #df7c7e;
+}
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--ps-bg);
+      color: var(--ps-fg);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--ps-border);
+    }
+    h1 { font-size: 1.9rem; font-weight: 650; letter-spacing: -0.02em; }
+    h1 span { color: var(--ps-accent-warm); }
+    .lead { color: var(--ps-fg-muted); font-size: 0.98rem; margin-top: 0.35rem; max-width: 72ch; }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin: 1.5rem 0 0;
+    }
+    .switcher {
+      display: inline-flex;
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .switcher button {
+      border: none;
+      background: transparent;
+      color: var(--ps-fg-muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .switcher button.active {
+      background: var(--ps-accent);
+      color: var(--ps-cursor-text);
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ps-fg);
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .pill-link:hover {
+      border-color: var(--ps-accent-warm);
+      background: var(--ps-bg-hl);
+      transform: translateY(-1px);
+    }
+    h2 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ps-fg-muted);
+      margin: 2.5rem 0 0.9rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+    }
+    .card {
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+    }
+    .card h3 { font-size: 0.98rem; margin-bottom: 0.4rem; color: var(--ps-fg); }
+    .card p { font-size: 0.89rem; color: var(--ps-fg-muted); }
+    .card strong { color: var(--ps-fg); }
+    .callout {
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-left: 4px solid var(--ps-accent-warm);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.92rem;
+      color: var(--ps-fg-muted);
+      margin-top: 1rem;
+    }
+    .callout strong { color: var(--ps-fg); }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      padding: 0.65rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid var(--ps-border);
+    }
+    th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ps-fg-subtle);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    .dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-right: 0.45rem;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+    }
+    .mono { font-family: ui-monospace, "JetBrains Mono", "Fira Code", monospace; font-size: 0.82rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--ps-bg-hl);
+      color: var(--ps-coqueiro);
+    }
+    .surfaces {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 0.6rem;
+    }
+    .surf {
+      border: 1px solid var(--ps-border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--ps-bg-alt);
+    }
+    .surf-color { height: 38px; }
+    .surf-lbl { padding: 0.35rem 0.5rem; font-size: 0.72rem; font-family: ui-monospace, monospace; }
+    code {
+      font-family: ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.84em;
+      background: var(--ps-bg-hl);
+      padding: 0.1rem 0.35rem;
+      border-radius: 5px;
+    }
+    #toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--ps-accent);
+      color: var(--ps-cursor-text);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Matiz<span>.</span> — Fundamentos Técnicos</h1>
+        <p class="lead">Por que cada cor existe: curva circadiana, ergonomia para monitores OLED, harmonia perceptual em OKLCH e verificação WCAG 2.1.</p>
+      </div>
+    </header>
+
+    <div class="controls-row">
+      <div class="switcher" role="tablist" aria-label="Variante por horário do dia">
+        <button data-v="alvorada">Alvorada</button>
+        <button data-v="dia">Dia</button>
+        <button data-v="entardecer">Entardecer</button>
+        <button data-v="noite" class="active">Noite</button>
+      </div>
+      <a class="pill-link" href="index.html">← Voltar para a vitrine</a>
+    </div>
+
+    <h2>1. Ergonomia para Monitores OLED</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Sem #000000 nem #ffffff nas bases</h3>
+        <p>Preto absoluto provoca <em>black smear</em> e halos intensos ao rolar texto claro. Branco absoluto gera brilho excessivo e fadiga visual. No modo <strong>Dia</strong>, <code>#ffffff</code> (Renda) fica restrito a pequenos cartões elevados.</p>
+      </div>
+      <div class="card">
+        <h3>Faixa de conforto 9.5:1 – 13.6:1</h3>
+        <p>No modo <strong>Noite</strong>, texto muito claro (<code>#f5f8fa</code>, ~16.5:1) brilha demais em OLED (<em>halation</em>). A tinta principal usa <code>#d2dde5</code> (<strong>12.22:1</strong>): nitidez AAA sem agredir os olhos.</p>
+      </div>
+      <div class="card">
+        <h3>Teto de croma OKLCH (C ≤ 0.14)</h3>
+        <p>Saturação extrema causa <em>fringing</em> colorido nas bordas de subpixels OLED/QD-OLED. Os 8 destaques mantêm cores tropicais ricas, sem virar neon.</p>
+      </div>
+    </div>
+
+    <h2>2. Harmonia Perceptual (Solarized + OKLCH)</h2>
+    <div class="callout">
+      Assim como no Solarized, nenhuma cor de sintaxe "grita" mais alto do que as outras. Todos os 8 destaques são calibrados em <strong>OKLCH</strong> dentro de uma faixa estreita de luminosidade (<strong>ΔL ≤ 0.11</strong>) e precisam passar <strong>WCAG 2.1 AA (≥ 4.5:1)</strong> no fundo principal (<code>bg</code>) e <strong>≥ 4.2:1</strong> em painéis secundários (<code>bg_alt</code>).
+    </div>
+
+    <h2>3. Métricas Reais da Variante Selecionada</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Hex</th>
+            <th>Contraste em bg</th>
+            <th>Contraste em bg_alt</th>
+            <th>OKLCH</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="metricsBody"></tbody>
+      </table>
+    </div>
+    <p class="lead" id="variantSummary" style="margin-top:0.75rem; font-size:0.86rem;"></p>
+
+    <h2>4. Os dois tons de Farol (amarelo)</h2>
+    <div class="callout">
+      O dourado original de <code>kirimure.io</code> (<code>#d3a859</code>, <em>Pôr do Sol no Farol</em>) tem ótimo contraste no escuro (<strong>6.76:1</strong> em Entardecer e <strong>7.64:1</strong> em Noite), mas contraste baixo como <em>texto</em> sobre areia clara. Em <strong>Alvorada</strong> e <strong>Dia</strong>, <code>#d3a859</code> continua sendo usado em elementos decorativos/UI, enquanto o texto usa <code>#825b18</code> (mesma matiz dourada, <strong>5.33:1 / 5.52:1</strong>).
+    </div>
+
+    <h2>5. As 21 Âncoras de kirimure.io</h2>
+    <p class="lead" style="margin-bottom:0.85rem;">Todas as cores originais de <code>kirimure.io/style.css</code> são preservadas literalmente como âncoras no <code>palette/matiz.toml</code>. Clique para copiar.</p>
+    <div class="surfaces">
+          <div class="surf" onclick="copyHex('#2c4f6e')"><div class="surf-color" style="background:#2c4f6e"></div><div class="surf-lbl"><strong>oceano-azul</strong><br>#2c4f6e</div></div>
+          <div class="surf" onclick="copyHex('#1b354d')"><div class="surf-color" style="background:#1b354d"></div><div class="surf-lbl"><strong>oceano-profundo</strong><br>#1b354d</div></div>
+          <div class="surf" onclick="copyHex('#3b668d')"><div class="surf-color" style="background:#3b668d"></div><div class="surf-lbl"><strong>oceano-claro</strong><br>#3b668d</div></div>
+          <div class="surf" onclick="copyHex('#6496c2')"><div class="surf-color" style="background:#6496c2"></div><div class="surf-lbl"><strong>oceano-brisa</strong><br>#6496c2</div></div>
+          <div class="surf" onclick="copyHex('#d3a859')"><div class="surf-color" style="background:#d3a859"></div><div class="surf-lbl"><strong>por-do-sol-farol</strong><br>#d3a859</div></div>
+          <div class="surf" onclick="copyHex('#b88d42')"><div class="surf-color" style="background:#b88d42"></div><div class="surf-lbl"><strong>por-do-sol-hover</strong><br>#b88d42</div></div>
+          <div class="surf" onclick="copyHex('#e8d4b8')"><div class="surf-color" style="background:#e8d4b8"></div><div class="surf-lbl"><strong>areia-fina</strong><br>#e8d4b8</div></div>
+          <div class="surf" onclick="copyHex('#f7efe4')"><div class="surf-color" style="background:#f7efe4"></div><div class="surf-lbl"><strong>areia-suave</strong><br>#f7efe4</div></div>
+          <div class="surf" onclick="copyHex('#dce5e8')"><div class="surf-color" style="background:#dce5e8"></div><div class="surf-lbl"><strong>espuma-da-onda</strong><br>#dce5e8</div></div>
+          <div class="surf" onclick="copyHex('#edf3f5')"><div class="surf-color" style="background:#edf3f5"></div><div class="surf-lbl"><strong>espuma-suave</strong><br>#edf3f5</div></div>
+          <div class="surf" onclick="copyHex('#f5f4f0')"><div class="surf-color" style="background:#f5f4f0"></div><div class="surf-lbl"><strong>crista-da-onda</strong><br>#f5f4f0</div></div>
+          <div class="surf" onclick="copyHex('#ffffff')"><div class="surf-color" style="background:#ffffff"></div><div class="surf-lbl"><strong>renda</strong><br>#ffffff</div></div>
+          <div class="surf" onclick="copyHex('#1a2a3a')"><div class="surf-color" style="background:#1a2a3a"></div><div class="surf-lbl"><strong>noite-salvador</strong><br>#1a2a3a</div></div>
+          <div class="surf" onclick="copyHex('#121e2a')"><div class="surf-color" style="background:#121e2a"></div><div class="surf-lbl"><strong>noite-profunda</strong><br>#121e2a</div></div>
+          <div class="surf" onclick="copyHex('#223446')"><div class="surf-color" style="background:#223446"></div><div class="surf-lbl"><strong>noite-elevada</strong><br>#223446</div></div>
+          <div class="surf" onclick="copyHex('#4a5568')"><div class="surf-color" style="background:#4a5568"></div><div class="surf-lbl"><strong>entardecer-ondina</strong><br>#4a5568</div></div>
+          <div class="surf" onclick="copyHex('#718096')"><div class="surf-color" style="background:#718096"></div><div class="surf-lbl"><strong>chuva-em-salvador</strong><br>#718096</div></div>
+          <div class="surf" onclick="copyHex('#f5f8fa')"><div class="surf-color" style="background:#f5f8fa"></div><div class="surf-lbl"><strong>luz-da-lua</strong><br>#f5f8fa</div></div>
+          <div class="surf" onclick="copyHex('#cbd5e1')"><div class="surf-color" style="background:#cbd5e1"></div><div class="surf-lbl"><strong>brisa-cinza</strong><br>#cbd5e1</div></div>
+          <div class="surf" onclick="copyHex('#8ea3b5')"><div class="surf-color" style="background:#8ea3b5"></div><div class="surf-lbl"><strong>nevoa-marinha</strong><br>#8ea3b5</div></div>
+          <div class="surf" onclick="copyHex('#d5bfa1')"><div class="surf-color" style="background:#d5bfa1"></div><div class="surf-lbl"><strong>areia-noite</strong><br>#d5bfa1</div></div>
+    </div>
+  </div>
+  <div id="toast">Copiado!</div>
+
+  <script>
+    const DATA = {"alvorada": {"key": "alvorada", "label": "Alvorada", "subtitle": "Nascer do Sol e Manh\u00e3 \u2014 Areia Suave quente", "time": "05:30\u201309:30", "appearance": "light", "description": "Base de areia quente matinal com redu\u00e7\u00e3o suave de luz azul para olhos que acabaram de acordar.", "bg": "#f7efe4", "bgAlt": "#efe4d4", "fg": "#233340", "fgCr": 11.38, "surfaces": [{"name": "bg", "hex": "#f7efe4"}, {"name": "bg_alt", "hex": "#efe4d4"}, {"name": "bg_elevated", "hex": "#fcf8f2"}, {"name": "bg_hl", "hex": "#e8d4b8"}, {"name": "bg_visual", "hex": "#dfd2bf"}, {"name": "border", "hex": "#d5c6b1"}, {"name": "fg", "hex": "#233340"}, {"name": "fg_muted", "hex": "#4a5568"}, {"name": "fg_subtle", "hex": "#606e7d"}], "accents": [{"name": "oceano", "hex": "#2c4f6e", "bright": "#3b668d", "crBg": 7.52, "crAlt": 6.82, "oklch": "L 0.42 \u00b7 C 0.07 \u00b7 H 247\u00b0"}, {"name": "lagoa", "hex": "#11696d", "bright": "#197e83", "crBg": 5.64, "crAlt": 5.12, "oklch": "L 0.48 \u00b7 C 0.08 \u00b7 H 200\u00b0"}, {"name": "coqueiro", "hex": "#2e6945", "bright": "#3a7d55", "crBg": 5.72, "crAlt": 5.19, "oklch": "L 0.47 \u00b7 C 0.09 \u00b7 H 155\u00b0"}, {"name": "farol", "hex": "#825b18", "bright": "#9c6f22", "crBg": 5.33, "crAlt": 4.83, "oklch": "L 0.50 \u00b7 C 0.09 \u00b7 H 76\u00b0"}, {"name": "dende", "hex": "#a34c24", "bright": "#b85b2f", "crBg": 5.09, "crAlt": 4.62, "oklch": "L 0.52 \u00b7 C 0.13 \u00b7 H 43\u00b0"}, {"name": "pitanga", "hex": "#a33e47", "bright": "#b54b54", "crBg": 5.52, "crAlt": 5.01, "oklch": "L 0.51 \u00b7 C 0.13 \u00b7 H 18\u00b0"}, {"name": "hibisco", "hex": "#913e68", "bright": "#a54d7a", "crBg": 5.96, "crAlt": 5.41, "oklch": "L 0.49 \u00b7 C 0.12 \u00b7 H 351\u00b0"}, {"name": "jacaranda", "hex": "#5d4d91", "bright": "#6f5ea5", "crBg": 6.27, "crAlt": 5.69, "oklch": "L 0.47 \u00b7 C 0.11 \u00b7 H 293\u00b0"}], "ansi": ["#233340", "#a33e47", "#2e6945", "#825b18", "#2c4f6e", "#913e68", "#11696d", "#e8d4b8", "#606e7d", "#b54b54", "#3a7d55", "#9c6f22", "#3b668d", "#a54d7a", "#197e83", "#fcf8f2"]}, "dia": {"key": "dia", "label": "Dia", "subtitle": "Luz Plena do Dia \u2014 Crista da Onda n\u00edtida", "time": "09:30\u201316:30", "appearance": "light", "description": "Luz costeira n\u00edtida fiel ao modo claro de kirimure.io com brancos suaves seguros para OLED.", "bg": "#f5f4f0", "bgAlt": "#edf3f5", "fg": "#1a2a3a", "fgCr": 13.29, "surfaces": [{"name": "bg", "hex": "#f5f4f0"}, {"name": "bg_alt", "hex": "#edf3f5"}, {"name": "bg_elevated", "hex": "#ffffff"}, {"name": "bg_hl", "hex": "#dce5e8"}, {"name": "bg_visual", "hex": "#cddae0"}, {"name": "border", "hex": "#cbd7dc"}, {"name": "fg", "hex": "#1a2a3a"}, {"name": "fg_muted", "hex": "#4a5568"}, {"name": "fg_subtle", "hex": "#5e6d7d"}], "accents": [{"name": "oceano", "hex": "#2c4f6e", "bright": "#3b668d", "crBg": 7.79, "crAlt": 7.65, "oklch": "L 0.42 \u00b7 C 0.07 \u00b7 H 247\u00b0"}, {"name": "lagoa", "hex": "#11696d", "bright": "#197e83", "crBg": 5.84, "crAlt": 5.74, "oklch": "L 0.48 \u00b7 C 0.08 \u00b7 H 200\u00b0"}, {"name": "coqueiro", "hex": "#2e6945", "bright": "#3a7d55", "crBg": 5.92, "crAlt": 5.81, "oklch": "L 0.47 \u00b7 C 0.09 \u00b7 H 155\u00b0"}, {"name": "farol", "hex": "#825b18", "bright": "#9c6f22", "crBg": 5.52, "crAlt": 5.42, "oklch": "L 0.50 \u00b7 C 0.09 \u00b7 H 76\u00b0"}, {"name": "dende", "hex": "#a34c24", "bright": "#b85b2f", "crBg": 5.28, "crAlt": 5.18, "oklch": "L 0.52 \u00b7 C 0.13 \u00b7 H 43\u00b0"}, {"name": "pitanga", "hex": "#a33e47", "bright": "#b54b54", "crBg": 5.72, "crAlt": 5.62, "oklch": "L 0.51 \u00b7 C 0.13 \u00b7 H 18\u00b0"}, {"name": "hibisco", "hex": "#913e68", "bright": "#a54d7a", "crBg": 6.17, "crAlt": 6.06, "oklch": "L 0.49 \u00b7 C 0.12 \u00b7 H 351\u00b0"}, {"name": "jacaranda", "hex": "#5d4d91", "bright": "#6f5ea5", "crBg": 6.5, "crAlt": 6.38, "oklch": "L 0.47 \u00b7 C 0.11 \u00b7 H 293\u00b0"}], "ansi": ["#1a2a3a", "#a33e47", "#2e6945", "#825b18", "#2c4f6e", "#913e68", "#11696d", "#dce5e8", "#5e6d7d", "#b54b54", "#3a7d55", "#9c6f22", "#3b668d", "#a54d7a", "#197e83", "#ffffff"]}, "entardecer": {"key": "entardecer", "label": "Entardecer", "subtitle": "Final de Tarde e P\u00f4r do Sol \u2014 Ard\u00f3sia crepuscular quente", "time": "16:30\u201320:00", "appearance": "dark", "description": "Base crepuscular suave com tinta areia clara para aliviar o cansa\u00e7o visual no fim da tarde.", "bg": "#202830", "bgAlt": "#28323c", "fg": "#e0d6c6", "fgCr": 10.37, "surfaces": [{"name": "bg", "hex": "#202830"}, {"name": "bg_alt", "hex": "#28323c"}, {"name": "bg_elevated", "hex": "#313d49"}, {"name": "bg_hl", "hex": "#2d3945"}, {"name": "bg_visual", "hex": "#394856"}, {"name": "border", "hex": "#3d4a57"}, {"name": "fg", "hex": "#e0d6c6"}, {"name": "fg_muted", "hex": "#bcb2a2"}, {"name": "fg_subtle", "hex": "#8c949d"}], "accents": [{"name": "oceano", "hex": "#72a2cc", "bright": "#89b4d9", "crBg": 5.51, "crAlt": 4.81, "oklch": "L 0.69 \u00b7 C 0.08 \u00b7 H 246\u00b0"}, {"name": "lagoa", "hex": "#56b6b2", "bright": "#72c7c3", "crBg": 6.2, "crAlt": 5.42, "oklch": "L 0.72 \u00b7 C 0.09 \u00b7 H 192\u00b0"}, {"name": "coqueiro", "hex": "#74b886", "bright": "#8dc89c", "crBg": 6.35, "crAlt": 5.55, "oklch": "L 0.72 \u00b7 C 0.10 \u00b7 H 152\u00b0"}, {"name": "farol", "hex": "#d3a859", "bright": "#dfba74", "crBg": 6.76, "crAlt": 5.9, "oklch": "L 0.75 \u00b7 C 0.11 \u00b7 H 81\u00b0"}, {"name": "dende", "hex": "#dc8a5b", "bright": "#e5a077", "crBg": 5.56, "crAlt": 4.86, "oklch": "L 0.71 \u00b7 C 0.12 \u00b7 H 50\u00b0"}, {"name": "pitanga", "hex": "#df7c7e", "bright": "#e89597", "crBg": 5.2, "crAlt": 4.54, "oklch": "L 0.70 \u00b7 C 0.12 \u00b7 H 19\u00b0"}, {"name": "hibisco", "hex": "#cf82ab", "bright": "#db9bbc", "crBg": 5.28, "crAlt": 4.61, "oklch": "L 0.70 \u00b7 C 0.11 \u00b7 H 347\u00b0"}, {"name": "jacaranda", "hex": "#a395d6", "bright": "#b8ace2", "crBg": 5.56, "crAlt": 4.86, "oklch": "L 0.71 \u00b7 C 0.09 \u00b7 H 294\u00b0"}], "ansi": ["#171e24", "#df7c7e", "#74b886", "#d3a859", "#72a2cc", "#cf82ab", "#56b6b2", "#d5c9b6", "#7a8591", "#e89597", "#8dc89c", "#dfba74", "#89b4d9", "#db9bbc", "#72c7c3", "#efe7da"]}, "noite": {"key": "noite", "label": "Noite", "subtitle": "Noite \u2014 Oceano profundo Noite Profunda", "time": "20:00\u201305:30", "appearance": "dark", "description": "Oceano profundo fiel ao modo escuro de kirimure.io, ajustado para eliminar halation em OLED.", "bg": "#121e2a", "bgAlt": "#1a2a3a", "fg": "#d2dde5", "fgCr": 12.22, "surfaces": [{"name": "bg", "hex": "#121e2a"}, {"name": "bg_alt", "hex": "#1a2a3a"}, {"name": "bg_elevated", "hex": "#223446"}, {"name": "bg_hl", "hex": "#1c2d3e"}, {"name": "bg_visual", "hex": "#263c52"}, {"name": "border", "hex": "#2d4459"}, {"name": "fg", "hex": "#d2dde5"}, {"name": "fg_muted", "hex": "#a8bac8"}, {"name": "fg_subtle", "hex": "#7e95a8"}], "accents": [{"name": "oceano", "hex": "#6496c2", "bright": "#7eb0da", "crBg": 5.37, "crAlt": 4.65, "oklch": "L 0.66 \u00b7 C 0.09 \u00b7 H 246\u00b0"}, {"name": "lagoa", "hex": "#56b6b2", "bright": "#72c7c3", "crBg": 7.01, "crAlt": 6.08, "oklch": "L 0.72 \u00b7 C 0.09 \u00b7 H 192\u00b0"}, {"name": "coqueiro", "hex": "#74b886", "bright": "#8dc89c", "crBg": 7.18, "crAlt": 6.23, "oklch": "L 0.72 \u00b7 C 0.10 \u00b7 H 152\u00b0"}, {"name": "farol", "hex": "#d3a859", "bright": "#dfba74", "crBg": 7.64, "crAlt": 6.63, "oklch": "L 0.75 \u00b7 C 0.11 \u00b7 H 81\u00b0"}, {"name": "dende", "hex": "#dc8a5b", "bright": "#e5a077", "crBg": 6.29, "crAlt": 5.45, "oklch": "L 0.71 \u00b7 C 0.12 \u00b7 H 50\u00b0"}, {"name": "pitanga", "hex": "#df7c7e", "bright": "#e89597", "crBg": 5.88, "crAlt": 5.1, "oklch": "L 0.70 \u00b7 C 0.12 \u00b7 H 19\u00b0"}, {"name": "hibisco", "hex": "#cf82ab", "bright": "#db9bbc", "crBg": 5.97, "crAlt": 5.18, "oklch": "L 0.70 \u00b7 C 0.11 \u00b7 H 347\u00b0"}, {"name": "jacaranda", "hex": "#a395d6", "bright": "#b8ace2", "crBg": 6.29, "crAlt": 5.45, "oklch": "L 0.71 \u00b7 C 0.09 \u00b7 H 294\u00b0"}], "ansi": ["#0d1722", "#df7c7e", "#74b886", "#d3a859", "#6496c2", "#cf82ab", "#56b6b2", "#cbd5e1", "#6d8498", "#e89597", "#8dc89c", "#dfba74", "#7eb0da", "#db9bbc", "#72c7c3", "#f5f8fa"]}};
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function copyHex(hx) {
+      navigator.clipboard?.writeText(hx).catch(() => {});
+      toast.textContent = `Copiado: ${hx}`;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1300);
+    }
+
+    function render(key) {
+      const v = DATA[key];
+      document.documentElement.setAttribute("data-theme", key);
+      document.querySelectorAll(".switcher button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.v === key);
+      });
+
+      document.getElementById("metricsBody").innerHTML = v.accents.map(a => `
+        <tr>
+          <td><span class="dot" style="background:${a.hex}"></span><strong>${a.name}</strong></td>
+          <td class="mono" style="cursor:pointer" onclick="copyHex('${a.hex}')">${a.hex}</td>
+          <td class="mono">${a.crBg}:1</td>
+          <td class="mono">${a.crAlt}:1</td>
+          <td class="mono">${a.oklch}</td>
+          <td><span class="badge">AA OK</span></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("variantSummary").textContent =
+        `${v.label} (${v.time}) · bg ${v.bg} · bg_alt ${v.bgAlt} · fg ${v.fg} (contraste principal ${v.fgCr}:1).`;
+    }
+
+    document.querySelectorAll(".switcher button").forEach(btn => {
+      btn.addEventListener("click", () => render(btn.dataset.v));
+    });
+    render("noite");
+  </script>
+</body>
+</html>

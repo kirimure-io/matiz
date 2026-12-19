@@ -337,11 +337,38 @@
       background: var(--ps-accent);
       color: var(--ps-cursor-text);
     }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin: 1.5rem 0 0;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--ps-bg-alt);
+      border: 1px solid var(--ps-border);
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ps-fg);
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .pill-link:hover {
+      border-color: var(--ps-accent-warm);
+      background: var(--ps-bg-hl);
+      transform: translateY(-1px);
+    }
     .meta-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin: 1.5rem 0 2rem;
+      margin: 1.25rem 0 2rem;
     }
     .pill {
       background: var(--ps-bg-alt);
@@ -448,13 +475,17 @@
         <h1>Matiz<span>.</span></h1>
         <p class="lead">Do nascer do sol na areia ao oceano profundo da noite: uma paleta tropical baiana, pensada para cuidar dos nossos olhos.</p>
       </div>
+    </header>
+
+    <div class="controls-row">
       <div class="switcher" role="tablist" aria-label="Variante por horário do dia">
         <button data-v="alvorada">Alvorada</button>
         <button data-v="dia">Dia</button>
         <button data-v="entardecer">Entardecer</button>
         <button data-v="noite" class="active">Noite</button>
       </div>
-    </header>
+      <a class="pill-link" href="ciencia.html">Explicações técnicas →</a>
+    </div>
 
     <div class="meta-strip" id="metaStrip"></div>
 
