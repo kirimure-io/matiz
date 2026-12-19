@@ -888,7 +888,186 @@ func generateWave3(p *palette.Palette) ([]GeneratedFile, error) {
 			makeFile("themes/browsers/firefox/matiz-"+v.Key+"-userChrome.css", firefoxUserChromeCSS(v), false),
 			// 17. Chrome
 			makeFile("themes/browsers/chrome/matiz-"+v.Key+"/manifest.json", chrome, false),
+			// 18. KDE Plasma 6 (.colors)
+			makeFile("themes/desktop/plasma6/Matiz"+v.PascalName()+".colors", plasma6Colors(v), false),
 		)
 	}
 	return files, nil
+}
+
+func plasma6Colors(v *palette.Variant) string {
+	rgb := func(hx string) string {
+		r, g, b := color.HexToRGB(hx)
+		return fmt.Sprintf("%d,%d,%d", r, g, b)
+	}
+	bg := rgb(v.BG())
+	bgAlt := rgb(v.BGAlt())
+	bgElev := rgb(v.BGElevated())
+	bgVis := rgb(v.BGVisual())
+	fg := rgb(v.FG())
+	fgMuted := rgb(v.FGMuted())
+	fgSubtle := rgb(v.FGSubtle())
+	fgBright := rgb(v.FGBright())
+	accent := rgb(v.UI["accent"])
+	cursorText := rgb(v.CursorText())
+	link := rgb(v.Accents["oceano"])
+	visited := rgb(v.Accents["jacaranda"])
+	pos := rgb(v.Semantic["ok"])
+	neu := rgb(v.Semantic["warn"])
+	neg := rgb(v.Semantic["error"])
+	focus := rgb(v.UI["accent"])
+	hover := rgb(v.UI["accent_warm"])
+	altView := rgb(v.BGHL())
+	wmActiveBg := bgAlt
+	wmInactiveBg := bg
+
+	return strings.Join([]string{
+		"[ColorEffects:Disabled]",
+		"Color=56,56,56",
+		"ColorAmount=0",
+		"ColorEffect=0",
+		"ContrastAmount=0.65",
+		"ContrastEffect=1",
+		"IntensityAmount=0.1",
+		"IntensityEffect=2",
+		"",
+		"[ColorEffects:Inactive]",
+		"ChangeSelectionColor=true",
+		"Color=112,111,110",
+		"ColorAmount=0.025",
+		"ColorEffect=2",
+		"ContrastAmount=0.1",
+		"ContrastEffect=2",
+		"Enable=false",
+		"IntensityAmount=0",
+		"IntensityEffect=0",
+		"",
+		"[Colors:Button]",
+		"BackgroundAlternate=" + bgVis,
+		"BackgroundNormal=" + bgElev,
+		"DecorationFocus=" + focus,
+		"DecorationHover=" + hover,
+		"ForegroundActive=" + accent,
+		"ForegroundInactive=" + fgSubtle,
+		"ForegroundLink=" + link,
+		"ForegroundNegative=" + neg,
+		"ForegroundNeutral=" + neu,
+		"ForegroundNormal=" + fg,
+		"ForegroundPositive=" + pos,
+		"ForegroundVisited=" + visited,
+		"",
+		"[Colors:Complementary]",
+		"BackgroundAlternate=" + bgElev,
+		"BackgroundNormal=" + bgAlt,
+		"DecorationFocus=" + focus,
+		"DecorationHover=" + hover,
+		"ForegroundActive=" + accent,
+		"ForegroundInactive=" + fgSubtle,
+		"ForegroundLink=" + link,
+		"ForegroundNegative=" + neg,
+		"ForegroundNeutral=" + neu,
+		"ForegroundNormal=" + fg,
+		"ForegroundPositive=" + pos,
+		"ForegroundVisited=" + visited,
+		"",
+		"[Colors:Header]",
+		"BackgroundAlternate=" + bg,
+		"BackgroundNormal=" + bgAlt,
+		"DecorationFocus=" + focus,
+		"DecorationHover=" + hover,
+		"ForegroundActive=" + accent,
+		"ForegroundInactive=" + fgSubtle,
+		"ForegroundLink=" + link,
+		"ForegroundNegative=" + neg,
+		"ForegroundNeutral=" + neu,
+		"ForegroundNormal=" + fg,
+		"ForegroundPositive=" + pos,
+		"ForegroundVisited=" + visited,
+		"",
+		"[Colors:Header][Inactive]",
+		"BackgroundAlternate=" + bgAlt,
+		"BackgroundNormal=" + bg,
+		"DecorationFocus=" + focus,
+		"DecorationHover=" + hover,
+		"ForegroundActive=" + fgMuted,
+		"ForegroundInactive=" + fgSubtle,
+		"ForegroundLink=" + link,
+		"ForegroundNegative=" + neg,
+		"ForegroundNeutral=" + neu,
+		"ForegroundNormal=" + fgMuted,
+		"ForegroundPositive=" + pos,
+		"ForegroundVisited=" + visited,
+		"",
+		"[Colors:Selection]",
+		"BackgroundAlternate=" + bgVis,
+		"BackgroundNormal=" + accent,
+		"DecorationFocus=" + focus,
+		"DecorationHover=" + hover,
+		"ForegroundActive=" + cursorText,
+		"ForegroundInactive=" + cursorText,
+		"ForegroundLink=" + cursorText,
+		"ForegroundNegative=" + neg,
+		"ForegroundNeutral=" + neu,
+		"ForegroundNormal=" + cursorText,
+		"ForegroundPositive=" + pos,
+		"ForegroundVisited=" + cursorText,
+		"",
+		"[Colors:Tooltip]",
+		"BackgroundAlternate=" + bgElev,
+		"BackgroundNormal=" + bgAlt,
+		"DecorationFocus=" + focus,
+		"DecorationHover=" + hover,
+		"ForegroundActive=" + accent,
+		"ForegroundInactive=" + fgSubtle,
+		"ForegroundLink=" + link,
+		"ForegroundNegative=" + neg,
+		"ForegroundNeutral=" + neu,
+		"ForegroundNormal=" + fg,
+		"ForegroundPositive=" + pos,
+		"ForegroundVisited=" + visited,
+		"",
+		"[Colors:View]",
+		"BackgroundAlternate=" + altView,
+		"BackgroundNormal=" + bg,
+		"DecorationFocus=" + focus,
+		"DecorationHover=" + hover,
+		"ForegroundActive=" + accent,
+		"ForegroundInactive=" + fgSubtle,
+		"ForegroundLink=" + link,
+		"ForegroundNegative=" + neg,
+		"ForegroundNeutral=" + neu,
+		"ForegroundNormal=" + fg,
+		"ForegroundPositive=" + pos,
+		"ForegroundVisited=" + visited,
+		"",
+		"[Colors:Window]",
+		"BackgroundAlternate=" + bgElev,
+		"BackgroundNormal=" + bgAlt,
+		"DecorationFocus=" + focus,
+		"DecorationHover=" + hover,
+		"ForegroundActive=" + accent,
+		"ForegroundInactive=" + fgSubtle,
+		"ForegroundLink=" + link,
+		"ForegroundNegative=" + neg,
+		"ForegroundNeutral=" + neu,
+		"ForegroundNormal=" + fg,
+		"ForegroundPositive=" + pos,
+		"ForegroundVisited=" + visited,
+		"",
+		"[General]",
+		"ColorScheme=Matiz" + v.PascalName(),
+		"Name=" + v.DisplayName(),
+		"shadeSortColumn=true",
+		"",
+		"[KDE]",
+		"contrast=4",
+		"",
+		"[WM]",
+		"activeBackground=" + wmActiveBg,
+		"activeBlend=" + fgBright,
+		"activeForeground=" + fg,
+		"inactiveBackground=" + wmInactiveBg,
+		"inactiveBlend=" + fgSubtle,
+		"inactiveForeground=" + fgMuted,
+	}, "\n")
 }

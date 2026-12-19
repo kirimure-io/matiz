@@ -345,6 +345,19 @@ func All(home, configDir string) []Tool {
 				return fmt.Sprintf("No agy, use /theme e selecione 'Matiz %s' (ou /config).", pascal(variant))
 			},
 		},
+		{
+			ID:       "plasma6",
+			Name:     "KDE Plasma 6",
+			Category: "Desktop",
+			Binary:   "plasma-apply-colorscheme",
+			ThemeDir: filepath.Join(localData, "color-schemes"),
+			ThemeFiles: func(v string) string {
+				return "desktop/plasma6/Matiz" + pascal(v) + ".colors"
+			},
+			HintFn: func(variant, _ string) string {
+				return fmt.Sprintf("Aplique com: plasma-apply-colorscheme Matiz%s (ou em Configurações do Sistema → Cores e Temas).", pascal(variant))
+			},
+		},
 	}
 }
 

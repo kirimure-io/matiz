@@ -13,7 +13,7 @@ func NeedsRestart(selected []Tool) []string {
 	var names []string
 	for _, t := range selected {
 		switch t.ID {
-		case "tmux", "kitty", "ghostty":
+		case "tmux", "kitty", "ghostty", "plasma6":
 			// Suportam recarga automática silenciosa.
 			continue
 		default:
@@ -67,6 +67,20 @@ func Reload(selected []Tool, variant, onSwitch string, dryRun bool) []string {
 			if _, err := exec.LookPath("pkill"); err == nil {
 				if err := exec.Command("pkill", "-USR2", "-x", "ghostty").Run(); err == nil {
 					notes = append(notes, "ghostty recarregado")
+				}
+			}
+		case "plasma6":
+			if runtime.GOOS != "linux" {
+				continue
+			}
+			scheme := "Matiz" + pascal(variant)
+			if dryRun {
+				notes = append(notes, fmt.Sprintf("[dry-run] executaria plasma-apply-colorscheme %s", scheme))
+				continue
+			}
+			if _, err := exec.LookPath("plasma-apply-colorscheme"); err == nil {
+				if err := exec.Command("plasma-apply-colorscheme", scheme).Run(); err == nil {
+					notes = append(notes, "KDE Plasma 6 atualizado para "+scheme)
 				}
 			}
 		}
