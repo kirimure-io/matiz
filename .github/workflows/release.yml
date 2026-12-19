@@ -1,0 +1,233 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  goreleaser:
+    name: GoReleaser (Binários, deb, rpm, checksums e changelog)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório com histórico completo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Go 1.24
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Extrair nome do repositório
+        run: echo "GITHUB_REPO_NAME=${GITHUB_REPOSITORY#*/}" >> "${GITHUB_ENV}"
+
+      - name: Executar GoReleaser v2
+        uses: goreleaser/goreleaser-action@v7
+        with:
+          distribution: goreleaser
+          version: "~> v2"
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPO_NAME: ${{ env.GITHUB_REPO_NAME }}
+
+  manifests:
+    name: Manifests (Homebrew, Scoop, Winget)
+    needs: goreleaser
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Baixar checksums.txt da Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/release
+          gh release download "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --pattern "checksums.txt" \
+            --dir /tmp/release
+
+      - name: Gerar manifests
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          ./packaging/scripts/generate_manifests.sh \
+            "${VERSION}" \
+            "${GITHUB_REF_NAME}" \
+            "${GITHUB_REPOSITORY}" \
+            /tmp/release/checksums.txt \
+            /tmp/manifests
+
+      - name: Anexar manifests na GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --clobber \
+            /tmp/manifests/matiz.rb \
+            /tmp/manifests/matiz.json \
+            /tmp/manifests/kirimure.Matiz.yaml \
+            /tmp/manifests/kirimure.Matiz.locale.pt-BR.yaml \
+            /tmp/manifests/kirimure.Matiz.installer.yaml
+
+      - name: Publicar Chocolatey artifact para o job Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: chocolatey-sources
+          path: /tmp/manifests/chocolatey
+
+  windows-chocolatey:
+    name: Windows Chocolatey (.nupkg)
+    needs: manifests
+    runs-on: windows-latest
+    steps:
+      - name: Baixar fontes do pacote Chocolatey
+        uses: actions/download-artifact@v4
+        with:
+          name: chocolatey-sources
+          path: choco
+
+      - name: Empacotar .nupkg com choco pack
+        shell: pwsh
+        run: |
+          Set-Location choco
+          choco pack matiz.nuspec
+
+      - name: Anexar .nupkg na GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --clobber \
+            choco/*.nupkg
+
+      - name: Publicar no Chocolatey (opcional, se CHOCOLATEY_API_KEY existir)
+        if: env.CHOCOLATEY_API_KEY != ''
+        shell: pwsh
+        env:
+          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_API_KEY }}
+        run: |
+          choco push choco/*.nupkg --source https://push.chocolatey.org/ --api-key "$env:CHOCOLATEY_API_KEY"
+
+  linux-appimage-flatpak:
+    name: Linux AppImage & Flatpak
+    needs: goreleaser
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Go 1.24
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Compilar binário linux/amd64
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p dist-flatpak
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o dist-flatpak/matiz ./cmd/matiz
+
+      - name: Empacotar AppImage
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p AppDir/usr/bin AppDir/usr/share/applications AppDir/usr/share/icons/hicolor/scalable/apps
+          cp dist-flatpak/matiz AppDir/usr/bin/matiz
+          cp packaging/linux/matiz.desktop AppDir/io.kirimure.Matiz.desktop
+          cp packaging/linux/matiz.desktop AppDir/usr/share/applications/io.kirimure.Matiz.desktop
+          cp packaging/linux/matiz.svg AppDir/io.kirimure.Matiz.svg
+          cp packaging/linux/matiz.svg AppDir/usr/share/icons/hicolor/scalable/apps/io.kirimure.Matiz.svg
+          cat > AppDir/AppRun <<'EOF'
+          #!/bin/sh
+          HERE="$(dirname "$(readlink -f "$0")")"
+          exec "$HERE/usr/bin/matiz" "$@"
+          EOF
+          chmod +x AppDir/AppRun
+          curl -fsSL -o /tmp/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /tmp/appimagetool
+          APPIMAGE_EXTRACT_AND_RUN=1 ARCH=x86_64 /tmp/appimagetool AppDir "matiz_${VERSION}_linux_amd64.AppImage"
+
+      - name: Instalar flatpak-builder e construir bundle .flatpak
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq flatpak flatpak-builder
+          flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.08
+          flatpak-builder --user --force-clean --repo=/tmp/flatpak-repo /tmp/flatpak-build packaging/flatpak/io.kirimure.Matiz.yml
+          flatpak build-bundle /tmp/flatpak-repo "io.kirimure.Matiz_${VERSION}_x86_64.flatpak" io.kirimure.Matiz
+
+      - name: Anexar AppImage e Flatpak na GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release upload "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --clobber \
+            "matiz_${VERSION}_linux_amd64.AppImage" \
+            "io.kirimure.Matiz_${VERSION}_x86_64.flatpak"
+
+  macos-dmg:
+    name: macOS Universal .pkg & .dmg
+    needs: goreleaser
+    runs-on: macos-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Go 1.24
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+
+      - name: Compilar binário universal (arm64 + amd64)
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p pkgroot/usr/local/bin dmg-staging
+          CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /tmp/matiz-amd64 ./cmd/matiz
+          CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /tmp/matiz-arm64 ./cmd/matiz
+          lipo -create -output pkgroot/usr/local/bin/matiz /tmp/matiz-amd64 /tmp/matiz-arm64
+          chmod 755 pkgroot/usr/local/bin/matiz
+
+      - name: Empacotar .pkg e imagem .dmg tradicional
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          PKG_NAME="Matiz_${VERSION}_macos_universal.pkg"
+          DMG_NAME="Matiz_${VERSION}_macos_universal.dmg"
+          pkgbuild \
+            --root pkgroot \
+            --identifier io.kirimure.matiz \
+            --version "${VERSION}" \
+            --install-location / \
+            "dmg-staging/${PKG_NAME}"
+          cat > dmg-staging/LEIA-ME.txt <<EOF
+          Matiz ${GITHUB_REF_NAME} — https://matiz.kirimure.io
+
+          1. Abra ${PKG_NAME} para instalar em /usr/local/bin/matiz.
+          2. No Terminal, execute: matiz install
+          3. Se o Gatekeeper avisar sobre app não assinado, clique com o botão direito → Abrir.
+          EOF
+          cp "dmg-staging/${PKG_NAME}" "${PKG_NAME}"
+          hdiutil create -volname "Matiz ${VERSION}" -srcfolder dmg-staging -ov -format UDZO "${DMG_NAME}"
+
+      - name: Anexar .pkg e .dmg na GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release upload "${GITHUB_REF_NAME}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --clobber \
+            "Matiz_${VERSION}_macos_universal.pkg" \
+            "Matiz_${VERSION}_macos_universal.dmg"

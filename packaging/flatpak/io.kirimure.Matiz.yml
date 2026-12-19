@@ -1,0 +1,23 @@
+app-id: io.kirimure.Matiz
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: matiz
+finish-args:
+  - --filesystem=home
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - name: matiz
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 matiz /app/bin/matiz
+      - install -Dm644 matiz.desktop /app/share/applications/io.kirimure.Matiz.desktop
+      - install -Dm644 matiz.svg /app/share/icons/hicolor/scalable/apps/io.kirimure.Matiz.svg
+    sources:
+      - type: file
+        path: ../../dist-flatpak/matiz
+      - type: file
+        path: ../linux/matiz.desktop
+      - type: file
+        path: ../linux/matiz.svg

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Matiz
+GenericName=Instalador de Esquema de Cores
+Comment=Paleta tropical baiana circadiana para cuidar dos seus olhos
+Exec=matiz install
+Icon=io.kirimure.Matiz
+Terminal=true
+Categories=Utility;ConsoleOnly;
+Keywords=tema;cores;paleta;solarized;salvador;oled;

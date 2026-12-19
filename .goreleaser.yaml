@@ -1,0 +1,125 @@
+version: 2
+
+project_name: matiz
+
+before:
+  hooks:
+    - go vet ./...
+    - go test ./...
+    - go run ./cmd/matiz audit
+
+builds:
+  - id: matiz
+    main: ./cmd/matiz
+    binary: matiz
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+universal_binaries:
+  - id: matiz-universal
+    ids:
+      - matiz
+    replace: false
+    name_template: matiz
+
+archives:
+  - id: default
+    ids:
+      - matiz
+      - matiz-universal
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+nfpms:
+  - id: linux-packages
+    package_name: matiz
+    file_name_template: "{{ .PackageName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    vendor: kirimure.io
+    homepage: https://matiz.kirimure.io
+    maintainer: Paulo Sampaio <4747828+paulo-sampaio@users.noreply.github.com>
+    description: >-
+      Do nascer do sol na areia ao oceano profundo da noite: uma paleta tropical baiana,
+      pensada para cuidar dos nossos olhos.
+    license: MIT
+    formats:
+      - deb
+      - rpm
+    bindir: /usr/bin
+    contents:
+      - src: LICENSE
+        dst: /usr/share/doc/matiz/LICENSE
+      - src: README.md
+        dst: /usr/share/doc/matiz/README.md
+      - src: packaging/linux/matiz.desktop
+        dst: /usr/share/applications/io.kirimure.Matiz.desktop
+      - src: packaging/linux/matiz.svg
+        dst: /usr/share/icons/hicolor/scalable/apps/io.kirimure.Matiz.svg
+
+changelog:
+  sort: asc
+  use: git
+  filters:
+    exclude:
+      - "^Merge pull request"
+      - "^Merge branch"
+  groups:
+    - title: "✨ Novidades"
+      regexp: '^.*?feat(\([[:word:]]+\))??!?:.+$'
+      order: 0
+    - title: "🐛 Correções"
+      regexp: '^.*?fix(\([[:word:]]+\))??!?:.+$'
+      order: 1
+    - title: "♻️ Refatorações"
+      regexp: '^.*?refactor(\([[:word:]]+\))??!?:.+$'
+      order: 2
+    - title: "📚 Documentação"
+      regexp: '^.*?docs(\([[:word:]]+\))??!?:.+$'
+      order: 3
+    - title: "🔧 Manutenção, Testes e CI"
+      regexp: '^.*?(chore|ci|test|build)(\([[:word:]]+\))??!?:.+$'
+      order: 4
+    - title: "📦 Outras alterações"
+      order: 999
+
+release:
+  github:
+    owner: "{{ .Env.GITHUB_REPOSITORY_OWNER }}"
+    name: "{{ .Env.GITHUB_REPO_NAME }}"
+  draft: false
+  prerelease: auto
+  name_template: "Matiz {{ .Tag }}"
+  header: |
+    ## Matiz {{ .Tag }} 🌊
+
+    > Do nascer do sol na areia ao oceano profundo da noite: uma paleta tropical baiana, pensada para cuidar dos nossos olhos.
+
+    Vitrine interativa: **https://matiz.kirimure.io**
+  footer: |
+    ---
+    ### Pacotes incluídos nesta release
+    - **Linux**: `.tar.gz`, `.deb`, `.rpm`, `.AppImage` e `.flatpak`
+    - **macOS**: `.tar.gz` (arm64, amd64 e universal), `.pkg`, `.dmg` universal e Formula Homebrew (`matiz.rb`)
+    - **Windows**: `.zip` portátil, Winget (`kirimure.Matiz*.yaml`), Scoop (`matiz.json`) e Chocolatey (`.nupkg`)
+    - **Verificação**: `checksums.txt` (SHA-256)
