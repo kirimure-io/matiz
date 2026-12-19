@@ -43,7 +43,7 @@ func main() {
 	case "solar":
 		err = cmdSolar(os.Args[2:])
 	case "version", "-v", "--version":
-		fmt.Printf("matiz %s (100%% Go · zero dependências externas)\n", version)
+		fmt.Println(version)
 	case "help", "-h", "--help":
 		printHelp()
 	default:
