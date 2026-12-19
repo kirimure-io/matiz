@@ -36,6 +36,8 @@ Tudo vive em um **binário único em Go (`100% stdlib`, zero dependências exter
 
 ## Início Rápido (Binário Único em Go)
 
+Baixe o pacote para seu sistema na página de **Releases** (`.deb`, `.rpm`, `.AppImage`, `.flatpak`, `.dmg`/`.pkg` universal, `.zip`, `matiz.rb`, `matiz.json`, Winget e Chocolatey `.nupkg`) ou compile direto com Go:
+
 ```bash
 # Compilar o binário único (zero dependências externas)
 go build -o matiz ./cmd/matiz

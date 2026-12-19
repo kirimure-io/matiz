@@ -1,5 +1,29 @@
 # Guia Completo de Instalação
 
+## 1. Instalando o binário `matiz`
+
+Baixe os pacotes da versão desejada na página de **Releases** do GitHub e depois execute `matiz install` para abrir o instalador interativo TUI.
+
+### Linux
+- **Debian / Ubuntu (`.deb`)**: `sudo apt install ./matiz_<versao>_linux_amd64.deb`
+- **Fedora / RHEL / openSUSE (`.rpm`)**: `sudo dnf install ./matiz_<versao>_linux_amd64.rpm`
+- **AppImage**: `chmod +x matiz_<versao>_linux_amd64.AppImage && ./matiz_<versao>_linux_amd64.AppImage install`
+- **Flatpak**: `flatpak install --user ./io.kirimure.Matiz_<versao>_x86_64.flatpak`
+
+### macOS
+- **Instalador tradicional (`.dmg` / `.pkg` universal)**: abra `Matiz_<versao>_macos_universal.dmg` e execute o `.pkg` (instala em `/usr/local/bin/matiz`).
+- **Homebrew (manifest `matiz.rb` anexado na Release)**: `brew install --formula ./matiz.rb`
+
+### Windows
+- **Winget** (manifests `kirimure.Matiz*.yaml` anexados na Release): `winget install --manifest .`
+- **Scoop** (`matiz.json` anexado na Release): `scoop install ./matiz.json`
+- **Chocolatey** (`.nupkg` anexado na Release): `choco install matiz --source .`
+- **ZIP portátil**: baixe `matiz_<versao>_windows_amd64.zip` e extraia `matiz.exe`.
+
+---
+
+## 2. Configuração manual por ferramenta
+
 Substitua `noite` por `alvorada`, `dia` ou `entardecer` em qualquer exemplo abaixo para escolher sua variante.
 
 ---
