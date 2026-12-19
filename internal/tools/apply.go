@@ -301,8 +301,19 @@ func writeFile(dst string, data []byte, exec bool, dryRun bool, rep *Report) err
 		rep.log("[dry-run] copiaria %s", dst)
 		return nil
 	}
-	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+	dir := filepath.Dir(dst)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
+	}
+	if _, err := os.Stat(dir); err != nil {
+		return fmt.Errorf("diretório de destino inacessível ou symlink quebrado (%s): %w", dir, err)
+	}
+	// Se dst já existir como symlink (inclusive quebrado), remove antes de copiar
+	// para evitar erro "no such file or directory" ou escrita no alvo errado.
+	if fi, err := os.Lstat(dst); err == nil && fi.Mode()&os.ModeSymlink != 0 {
+		if err := os.Remove(dst); err != nil {
+			return err
+		}
 	}
 	mode := os.FileMode(0o644)
 	if exec {

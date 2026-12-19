@@ -139,3 +139,35 @@ func TestNeovimLuaBlockInstallSwitchUninstall(t *testing.T) {
 		t.Fatalf("init.lua inesperado após Uninstall:\n%s", string(got))
 	}
 }
+
+func TestInstallOverBrokenSymlink(t *testing.T) {
+	p, err := palette.LoadDefault()
+	if err != nil {
+		t.Fatalf("LoadDefault erro: %v", err)
+	}
+	home := filepath.Join(t.TempDir(), "home")
+	cfgDir := filepath.Join(home, ".config")
+	ghostty, _ := Find(All(home, cfgDir), "ghostty")
+
+	if err := os.MkdirAll(ghostty.ThemeDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	brokenDst := filepath.Join(ghostty.ThemeDir, "matiz-alvorada")
+	if err := os.Symlink("/caminho/inexistente/matiz-alvorada", brokenDst); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := Install(p, []Tool{ghostty}, Options{
+		Mode:    "copy",
+		Variant: "dia",
+	}); err != nil {
+		t.Fatalf("Install deveria substituir symlink quebrado, mas falhou: %v", err)
+	}
+	fi, err := os.Lstat(brokenDst)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fi.Mode()&os.ModeSymlink != 0 {
+		t.Fatal("esperado arquivo regular após cópia por cima de symlink quebrado")
+	}
+}
