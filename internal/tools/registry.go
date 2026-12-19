@@ -293,6 +293,42 @@ func All(home, configDir string) []Tool {
 				return fmt.Sprintf("Inclua %s no ~/.config/starship.toml e defina palette = \"matiz_%s\".", filepath.Join(dest, "matiz.toml"), variant)
 			},
 		},
+		{
+			ID:            "btop",
+			Name:          "btop",
+			Category:      "CLI / TUI",
+			Binary:        "btop",
+			ConfigFile:    filepath.Join(configDir, "btop", "btop.conf"),
+			ThemeDir:      filepath.Join(configDir, "btop", "themes"),
+			SupportsBlock: true,
+			CommentPrefix: "#",
+			ThemeFiles:    variants("cli/btop", ".theme"),
+			BlockFn: func(variant, _ string) string {
+				return fmt.Sprintf(`color_theme = "matiz-%s"`, variant)
+			},
+			HintFn: func(variant, _ string) string {
+				return fmt.Sprintf("Adicione ao ~/.config/btop/btop.conf:\n  color_theme = \"matiz-%s\"", variant)
+			},
+		},
+		{
+			ID:            "glow",
+			Name:          "glow",
+			Category:      "CLI / TUI",
+			Binary:        "glow",
+			ConfigFile:    filepath.Join(configDir, "glow", "glow.yml"),
+			ThemeDir:      filepath.Join(configDir, "glow", "themes"),
+			SupportsBlock: true,
+			CommentPrefix: "#",
+			ThemeFiles:    variants("cli/glow", ".json"),
+			BlockFn: func(variant, dest string) string {
+				return fmt.Sprintf(`style: "%s"`, filepath.Join(dest, "matiz-"+variant+".json"))
+			},
+			HintFn: func(variant, dest string) string {
+				return fmt.Sprintf("Use 'glow --style %s' ou adicione ao ~/.config/glow/glow.yml:\n  style: \"%s\"",
+					filepath.Join(dest, "matiz-"+variant+".json"),
+					filepath.Join(dest, "matiz-"+variant+".json"))
+			},
+		},
 	}
 }
 

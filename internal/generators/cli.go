@@ -226,14 +226,203 @@ func starship(p *palette.Palette) string {
 	return strings.Join(lines, "\n")
 }
 
+func btop(v *palette.Variant) string {
+	a := v.Accents
+	ab := v.AccentsBright
+	return strings.Join([]string{
+		fmt.Sprintf("# %s — %s", v.DisplayName(), v.Subtitle),
+		"# Coloque em ~/.config/btop/themes/ e use color_theme no btop.conf",
+		fmt.Sprintf(`theme[main_bg]="%s"`, v.BG()),
+		fmt.Sprintf(`theme[main_fg]="%s"`, v.FG()),
+		fmt.Sprintf(`theme[title]="%s"`, v.FGBright()),
+		fmt.Sprintf(`theme[hi_fg]="%s"`, a["farol"]),
+		fmt.Sprintf(`theme[selected_bg]="%s"`, v.BGVisual()),
+		fmt.Sprintf(`theme[selected_fg]="%s"`, v.FGBright()),
+		fmt.Sprintf(`theme[inactive_fg]="%s"`, v.FGSubtle()),
+		fmt.Sprintf(`theme[graph_text]="%s"`, v.FGMuted()),
+		fmt.Sprintf(`theme[meter_bg]="%s"`, v.BGAlt()),
+		fmt.Sprintf(`theme[proc_misc]="%s"`, a["lagoa"]),
+		fmt.Sprintf(`theme[cpu_box]="%s"`, a["oceano"]),
+		fmt.Sprintf(`theme[mem_box]="%s"`, a["coqueiro"]),
+		fmt.Sprintf(`theme[net_box]="%s"`, a["lagoa"]),
+		fmt.Sprintf(`theme[proc_box]="%s"`, a["jacaranda"]),
+		fmt.Sprintf(`theme[div_line]="%s"`, v.Border()),
+		fmt.Sprintf(`theme[temp_start]="%s"`, a["coqueiro"]),
+		fmt.Sprintf(`theme[temp_mid]="%s"`, a["farol"]),
+		fmt.Sprintf(`theme[temp_end]="%s"`, a["pitanga"]),
+		fmt.Sprintf(`theme[cpu_start]="%s"`, a["lagoa"]),
+		fmt.Sprintf(`theme[cpu_mid]="%s"`, a["oceano"]),
+		fmt.Sprintf(`theme[cpu_end]="%s"`, a["hibisco"]),
+		fmt.Sprintf(`theme[free_start]="%s"`, a["coqueiro"]),
+		fmt.Sprintf(`theme[free_mid]="%s"`, a["lagoa"]),
+		fmt.Sprintf(`theme[free_end]="%s"`, a["oceano"]),
+		fmt.Sprintf(`theme[cached_start]="%s"`, a["oceano"]),
+		fmt.Sprintf(`theme[cached_mid]="%s"`, a["jacaranda"]),
+		fmt.Sprintf(`theme[cached_end]="%s"`, a["hibisco"]),
+		fmt.Sprintf(`theme[available_start]="%s"`, a["farol"]),
+		fmt.Sprintf(`theme[available_mid]="%s"`, a["dende"]),
+		fmt.Sprintf(`theme[available_end]="%s"`, a["pitanga"]),
+		fmt.Sprintf(`theme[used_start]="%s"`, a["dende"]),
+		fmt.Sprintf(`theme[used_mid]="%s"`, ab["pitanga"]),
+		fmt.Sprintf(`theme[used_end]="%s"`, a["pitanga"]),
+		fmt.Sprintf(`theme[download_start]="%s"`, a["coqueiro"]),
+		fmt.Sprintf(`theme[download_mid]="%s"`, a["lagoa"]),
+		fmt.Sprintf(`theme[download_end]="%s"`, a["oceano"]),
+		fmt.Sprintf(`theme[upload_start]="%s"`, a["farol"]),
+		fmt.Sprintf(`theme[upload_mid]="%s"`, a["dende"]),
+		fmt.Sprintf(`theme[upload_end]="%s"`, a["hibisco"]),
+		fmt.Sprintf(`theme[process_start]="%s"`, a["lagoa"]),
+		fmt.Sprintf(`theme[process_mid]="%s"`, a["oceano"]),
+		fmt.Sprintf(`theme[process_end]="%s"`, a["jacaranda"]),
+	}, "\n")
+}
+
+func glow(v *palette.Variant) (string, error) {
+	a := v.Accents
+	doc := map[string]any{
+		"document": map[string]any{
+			"block_prefix": "\n",
+			"block_suffix": "\n",
+			"color":        v.FG(),
+			"margin":       2,
+		},
+		"block_quote": map[string]any{
+			"indent":       1,
+			"indent_token": "│ ",
+			"color":        v.FGMuted(),
+		},
+		"paragraph": map[string]any{},
+		"list": map[string]any{
+			"level_indent": 2,
+		},
+		"heading": map[string]any{
+			"block_suffix": "\n",
+			"color":        a["oceano"],
+			"bold":         true,
+		},
+		"h1": map[string]any{
+			"prefix":           " ",
+			"suffix":           " ",
+			"color":            v.CursorText(),
+			"background_color": a["oceano"],
+			"bold":             true,
+		},
+		"h2": map[string]any{"prefix": "## ", "color": a["lagoa"]},
+		"h3": map[string]any{"prefix": "### ", "color": a["farol"]},
+		"h4": map[string]any{"prefix": "#### ", "color": a["coqueiro"]},
+		"h5": map[string]any{"prefix": "##### ", "color": a["jacaranda"]},
+		"h6": map[string]any{"prefix": "###### ", "color": v.FGMuted()},
+		"text": map[string]any{},
+		"strikethrough": map[string]any{
+			"crossed_out": true,
+			"color":       v.FGSubtle(),
+		},
+		"emph": map[string]any{
+			"italic": true,
+			"color":  a["farol"],
+		},
+		"strong": map[string]any{
+			"bold":  true,
+			"color": v.FGBright(),
+		},
+		"hr": map[string]any{
+			"color":  v.Border(),
+			"format": "\n--------\n",
+		},
+		"item": map[string]any{
+			"block_prefix": "• ",
+		},
+		"enumeration": map[string]any{
+			"block_prefix": ". ",
+		},
+		"task": map[string]any{
+			"ticked":   "[✓] ",
+			"unticked": "[ ] ",
+		},
+		"link": map[string]any{
+			"color":     a["lagoa"],
+			"underline": true,
+		},
+		"link_text": map[string]any{
+			"color": a["oceano"],
+			"bold":  true,
+		},
+		"image": map[string]any{
+			"color":     a["hibisco"],
+			"underline": true,
+		},
+		"image_text": map[string]any{
+			"color":  v.FGMuted(),
+			"format": "Image: {{.text}} →",
+		},
+		"code": map[string]any{
+			"prefix":           " ",
+			"suffix":           " ",
+			"color":            a["dende"],
+			"background_color": v.BGAlt(),
+		},
+		"code_block": map[string]any{
+			"color":  v.FG(),
+			"margin": 2,
+			"chroma": map[string]any{
+				"text":                map[string]any{"color": v.FG()},
+				"error":               map[string]any{"color": v.Semantic["error"]},
+				"comment":             map[string]any{"color": v.FGSubtle()},
+				"comment_preproc":     map[string]any{"color": a["jacaranda"]},
+				"keyword":             map[string]any{"color": a["hibisco"]},
+				"keyword_reserved":    map[string]any{"color": a["hibisco"]},
+				"keyword_namespace":   map[string]any{"color": a["jacaranda"]},
+				"keyword_type":        map[string]any{"color": a["farol"]},
+				"operator":            map[string]any{"color": a["lagoa"]},
+				"punctuation":         map[string]any{"color": v.FGMuted()},
+				"name":                map[string]any{"color": v.FG()},
+				"name_builtin":        map[string]any{"color": a["pitanga"]},
+				"name_tag":            map[string]any{"color": a["oceano"]},
+				"name_attribute":      map[string]any{"color": a["lagoa"]},
+				"name_class":          map[string]any{"color": a["farol"]},
+				"name_constant":       map[string]any{"color": a["dende"]},
+				"name_decorator":      map[string]any{"color": a["farol"]},
+				"name_exception":      map[string]any{"color": a["pitanga"]},
+				"name_function":       map[string]any{"color": a["oceano"]},
+				"name_other":          map[string]any{"color": v.FG()},
+				"literal":             map[string]any{"color": a["dende"]},
+				"literal_number":      map[string]any{"color": a["dende"]},
+				"literal_date":        map[string]any{"color": a["dende"]},
+				"literal_string":      map[string]any{"color": a["coqueiro"]},
+				"literal_string_escape": map[string]any{"color": a["dende"]},
+				"generic_deleted":     map[string]any{"color": v.Semantic["diff_delete"]},
+				"generic_emph":        map[string]any{"italic": true},
+				"generic_inserted":    map[string]any{"color": v.Semantic["diff_add"]},
+				"generic_strong":      map[string]any{"bold": true},
+				"generic_subheading":  map[string]any{"color": a["lagoa"]},
+				"background":          map[string]any{"background_color": v.BGAlt()},
+			},
+		},
+		"table": map[string]any{
+			"center_separator": "┼",
+			"column_separator": "│",
+			"row_separator":    "─",
+		},
+		"definition_list":        map[string]any{},
+		"definition_term":        map[string]any{},
+		"definition_description": map[string]any{"block_prefix": "\n🠶 "},
+		"html_block":             map[string]any{},
+		"html_span":              map[string]any{},
+	}
+	return marshalPretty(doc)
+}
+
 func generateCLI(p *palette.Palette) []GeneratedFile {
 	var files []GeneratedFile
 	for _, v := range p.OrderedVariants() {
+		glowJSON, _ := glow(v)
 		files = append(files,
 			makeFile("themes/cli/tmux/"+v.Slug()+".conf", tmux(v), false),
 			makeFile("themes/cli/fzf/"+v.Slug()+".sh", fzf(v), false),
 			makeFile("themes/cli/bat/Matiz"+v.PascalName()+".tmTheme", batTMTheme(v), false),
 			makeFile("themes/cli/lazygit/"+v.Slug()+".yml", lazygit(v), false),
+			makeFile("themes/cli/btop/"+v.Slug()+".theme", btop(v), false),
+			makeFile("themes/cli/glow/"+v.Slug()+".json", glowJSON, false),
 		)
 	}
 	files = append(files,
