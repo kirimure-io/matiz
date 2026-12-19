@@ -140,3 +140,18 @@ func TestEnvConfigStateAndCurrentRoundTrip(t *testing.T) {
 		t.Fatalf("ReadCurrent got %q, want %q", cur, "entardecer")
 	}
 }
+
+func TestConfigHashDetectsChanges(t *testing.T) {
+	c1 := Config{InstallMode: "copy", EditConfigs: true, Tools: []string{"kitty", "plasma6"}}
+	c2 := Config{InstallMode: "copy", EditConfigs: true, Tools: []string{"plasma6", "kitty"}}
+	if ConfigHash("v0.6.0", c1) != ConfigHash("v0.6.0", c2) {
+		t.Fatalf("ConfigHash should be order-independent for tools")
+	}
+	if ConfigHash("v0.6.0", c1) == ConfigHash("v0.7.0", c1) {
+		t.Fatalf("ConfigHash should change when binary version changes")
+	}
+	c3 := Config{InstallMode: "copy", EditConfigs: true, Tools: []string{"kitty", "plasma6", "neovim"}}
+	if ConfigHash("v0.6.0", c1) == ConfigHash("v0.6.0", c3) {
+		t.Fatalf("ConfigHash should change when tools list changes")
+	}
+}

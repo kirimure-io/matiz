@@ -26,6 +26,7 @@ func RenderSystemdService(binPath string) string {
 		"",
 		"[Service]",
 		"Type=oneshot",
+		"PassEnvironment=DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DBUS_SESSION_BUS_ADDRESS",
 		fmt.Sprintf("ExecStart=%q solar", binPath),
 		"",
 	}, "\n")

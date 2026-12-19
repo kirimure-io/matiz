@@ -3,10 +3,13 @@
 package config
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 )
 
@@ -33,6 +36,24 @@ type State struct {
 	LastApplied   string `json:"last_applied"`
 	LastPeriodID  string `json:"last_period_id"`
 	SkippedPeriod string `json:"skipped_period"`
+	ConfigHash    string `json:"config_hash,omitempty"`
+}
+
+// ConfigHash gera uma assinatura determinística da especificação desejada
+// (versão do binário + configuração de ferramentas/modo), permitindo detectar
+// alterações em config.json ou atualizações do Matiz para reconciliação.
+func ConfigHash(version string, cfg Config) string {
+	toolsCopy := append([]string(nil), cfg.Tools...)
+	sort.Strings(toolsCopy)
+	payload := fmt.Sprintf("%s|%s|%s|%t|%s",
+		strings.TrimSpace(version),
+		strings.TrimSpace(cfg.InstallMode),
+		strings.TrimSpace(cfg.ThemesDir),
+		cfg.EditConfigs,
+		strings.Join(toolsCopy, ","),
+	)
+	sum := sha256.Sum256([]byte(payload))
+	return hex.EncodeToString(sum[:8])
 }
 
 // DefaultConfig retorna valores padrão (Salvador, BA).

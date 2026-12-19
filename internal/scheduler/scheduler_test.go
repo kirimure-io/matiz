@@ -32,6 +32,9 @@ func TestRenderTemplatesContentsAndQuoting(t *testing.T) {
 	if !strings.Contains(svc, "Type=oneshot") {
 		t.Fatalf("systemd service missing Type=oneshot:\n%s", svc)
 	}
+	if !strings.Contains(svc, "PassEnvironment=DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DBUS_SESSION_BUS_ADDRESS") {
+		t.Fatalf("systemd service missing PassEnvironment:\n%s", svc)
+	}
 
 	timer := RenderSystemdTimer()
 	for _, want := range []string{"OnBootSec=1min", "OnUnitActiveSec=5min", "Persistent=true", "WantedBy=timers.target"} {

@@ -79,8 +79,15 @@ func Reload(selected []Tool, variant, onSwitch string, dryRun bool) []string {
 				continue
 			}
 			if _, err := exec.LookPath("plasma-apply-colorscheme"); err == nil {
-				if err := exec.Command("plasma-apply-colorscheme", scheme).Run(); err == nil {
+				if out, err := exec.Command("plasma-apply-colorscheme", scheme).CombinedOutput(); err == nil {
 					notes = append(notes, "KDE Plasma 6 atualizado para "+scheme)
+				} else {
+					msg := strings.TrimSpace(string(out))
+					if msg != "" {
+						notes = append(notes, fmt.Sprintf("aviso: plasma-apply-colorscheme %s falhou: %v (%s)", scheme, err, msg))
+					} else {
+						notes = append(notes, fmt.Sprintf("aviso: plasma-apply-colorscheme %s falhou: %v", scheme, err))
+					}
 				}
 			}
 		}

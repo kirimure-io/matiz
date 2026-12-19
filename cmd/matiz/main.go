@@ -253,22 +253,25 @@ func cmdSolar(args []string) error {
 		return nil
 	}
 
+	cfgHash := config.ConfigHash(version, cfg)
+
 	if *applyVar != "" {
 		if !tools.ValidVariant(*applyVar) {
 			return fmt.Errorf("variante inválida: %q (use alvorada, dia, entardecer ou noite)", *applyVar)
 		}
-		return applyTransition(cfg, *applyVar, info.PeriodID, *dryRun)
+		return applyTransition(cfg, pal, *applyVar, info.PeriodID, cfgHash, true, *dryRun)
 	}
 
 	st, _ := config.LoadState()
-	if st.LastApplied == info.Variant && current == info.Variant {
+	configChanged := st.ConfigHash != cfgHash
+	if !configChanged && st.LastApplied == info.Variant && current == info.Variant {
 		return nil
 	}
-	if st.SkippedPeriod == info.PeriodID {
+	if !configChanged && st.SkippedPeriod == info.PeriodID {
 		return nil
 	}
 
-	if cfg.NotifyHydration && cfg.EditConfigs && !*noNotify && !*dryRun {
+	if cfg.NotifyHydration && cfg.EditConfigs && !*noNotify && !*dryRun && st.LastApplied != info.Variant {
 		home, _ := os.UserHomeDir()
 		cfgDir, _ := os.UserConfigDir()
 		all := tools.All(home, cfgDir)
@@ -290,10 +293,10 @@ func cmdSolar(args []string) error {
 		}
 	}
 
-	return applyTransition(cfg, info.Variant, info.PeriodID, *dryRun)
+	return applyTransition(cfg, pal, info.Variant, info.PeriodID, cfgHash, configChanged, *dryRun)
 }
 
-func applyTransition(cfg config.Config, variant, periodID string, dryRun bool) error {
+func applyTransition(cfg config.Config, pal *palette.Palette, variant, periodID, cfgHash string, reconcileInstall, dryRun bool) error {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return err
@@ -310,7 +313,21 @@ func applyTransition(cfg config.Config, variant, periodID string, dryRun bool) e
 		}
 	}
 
-	if cfg.EditConfigs && len(selected) > 0 {
+	if reconcileInstall && len(selected) > 0 {
+		rep, err := tools.Install(pal, selected, tools.Options{
+			Mode:        cfg.InstallMode,
+			ThemesDir:   cfg.ThemesDir,
+			EditConfigs: cfg.EditConfigs,
+			DryRun:      dryRun,
+			Variant:     variant,
+		})
+		if err != nil {
+			return err
+		}
+		for _, a := range rep.Actions {
+			fmt.Println("  •", a)
+		}
+	} else if cfg.EditConfigs && len(selected) > 0 {
 		rep, err := tools.SwitchVariant(selected, variant, dryRun)
 		if err != nil {
 			return err
@@ -329,6 +346,7 @@ func applyTransition(cfg config.Config, variant, periodID string, dryRun bool) e
 		_ = config.SaveState(config.State{
 			LastApplied:  variant,
 			LastPeriodID: periodID,
+			ConfigHash:   cfgHash,
 		})
 	}
 
