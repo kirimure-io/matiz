@@ -7,6 +7,26 @@ import (
 	"strings"
 )
 
+// NeedsRestart retorna os nomes das ferramentas selecionadas que não suportam
+// recarga automática silenciosa e precisam ser reiniciadas/recarregadas pelo usuário.
+func NeedsRestart(selected []Tool) []string {
+	var names []string
+	for _, t := range selected {
+		switch t.ID {
+		case "tmux", "kitty", "ghostty":
+			// Suportam recarga automática silenciosa.
+			continue
+		default:
+			// Apenas ferramentas cujas configs são alteradas (SupportsBlock)
+			// ou que o usuário configurou para seguir a variante atual.
+			if t.SupportsBlock {
+				names = append(names, t.Name)
+			}
+		}
+	}
+	return names
+}
+
 // Reload executa recargas leves e best-effort nos aplicativos configurados
 // e dispara o hook opcional on_switch do usuário.
 func Reload(selected []Tool, variant, onSwitch string, dryRun bool) []string {

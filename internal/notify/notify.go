@@ -1,5 +1,5 @@
-// Package notify exibe uma notificação gentil de hidratação na troca circadiana,
-// com botões OK (aplicar) e Pular (adiar a transição atual) e timeout seguro.
+// Package notify exibe uma notificação ao trocar de período apenas quando há
+// aplicativos configurados que precisam ser reiniciados para aplicar o novo tema.
 package notify
 
 import (
@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// Decision indica a resposta do usuário à notificação de hidratação.
+// Decision indica a resposta do usuário à notificação.
 type Decision int
 
 const (
@@ -19,12 +19,14 @@ const (
 	Skip
 )
 
-// PromptHydration exibe a notificação com timeout de 45s.
-// Retorna Apply em caso de confirmação ou ausência de suporte gráfico a ações;
-// retorna Skip apenas se o usuário clicar explicitamente em "Pular".
-func PromptHydration(variantLabel string) Decision {
-	title := "Matiz — Hora de ajustar as cores"
-	body := fmt.Sprintf("Transição para %s. Que tal uma pausa rápida para beber água enquanto recarregamos suas aplicações?", variantLabel)
+// PromptReload exibe uma notificação com os apps que precisam ser reiniciados
+// e botões OK (aplicar) / Pular (adiar a transição atual), com timeout de 45s.
+func PromptReload(variantLabel string, restartApps []string) Decision {
+	title := fmt.Sprintf("Matiz — Mudar para %s", variantLabel)
+	body := fmt.Sprintf(
+		"Reinicie para aplicar o novo tema: %s.",
+		strings.Join(restartApps, ", "),
+	)
 
 	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
 	defer cancel()
@@ -57,8 +59,7 @@ func notifyLinux(ctx context.Context, title, body string) Decision {
 	)
 	out, err := cmd.Output()
 	if err == nil {
-		ans := strings.TrimSpace(string(out))
-		if ans == "skip" {
+		if strings.TrimSpace(string(out)) == "skip" {
 			return Skip
 		}
 		return Apply

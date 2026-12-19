@@ -226,13 +226,25 @@ func cmdSolar(args []string) error {
 		return nil
 	}
 
-	if cfg.NotifyHydration && !*noNotify && !*dryRun {
-		label := pal.Variants[info.Variant].DisplayName()
-		if notify.PromptHydration(label) == notify.Skip {
-			st.SkippedPeriod = info.PeriodID
-			_ = config.SaveState(st)
-			fmt.Printf("Transição para %s pulada para esta janela.\n", label)
-			return nil
+	if cfg.NotifyHydration && cfg.EditConfigs && !*noNotify && !*dryRun {
+		home, _ := os.UserHomeDir()
+		cfgDir, _ := os.UserConfigDir()
+		all := tools.All(home, cfgDir)
+		var selected []tools.Tool
+		for _, id := range cfg.Tools {
+			if t, ok := tools.Find(all, id); ok {
+				selected = append(selected, t)
+			}
+		}
+		restartApps := tools.NeedsRestart(selected)
+		if len(restartApps) > 0 {
+			label := pal.Variants[info.Variant].DisplayName()
+			if notify.PromptReload(label, restartApps) == notify.Skip {
+				st.SkippedPeriod = info.PeriodID
+				_ = config.SaveState(st)
+				fmt.Printf("Transição para %s pulada para esta janela.\n", label)
+				return nil
+			}
 		}
 	}
 

@@ -91,8 +91,8 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 	// Etapa 3: Cópia vs Symlink.
 	fmt.Println("── Etapa 3/6: Método de instalação ──")
 	modeIdx, err := pr.ChooseOne("Como deseja instalar os arquivos de tema?", []string{
-		"Copiar (funciona mesmo sem manter o repositório — usa temas embutidos no binário)",
-		"Link simbólico / symlink (aponta para a pasta themes/ local)",
+		"Copiar (usa os temas embutidos no binário)",
+		"Link simbólico / symlink (aponta para uma pasta themes/ local)",
 	}, 0)
 	if err != nil {
 		return err
@@ -116,7 +116,7 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 	fmt.Println("── Etapa 4/6: Edição automática de configurações ──")
 	fmt.Println("  Quando ativada, o Matiz cria backup (.bak) antes da primeira edição")
 	fmt.Println("  e usa blocos demarcados (# >>> matiz >>>) fáceis de remover.")
-	editConfigs, err := pr.Confirm("Autoriza editar automaticamente configs simples suportadas (Ghostty, Kitty, Alacritty, Foot, Helix, tmux, fzf, delta)?", false)
+	editConfigs, err := pr.Confirm("Autoriza editar automaticamente configs simples suportadas (Ghostty, Kitty, Alacritty, Foot, Helix, tmux, fzf, delta, btop, glow)?", false)
 	if err != nil {
 		return err
 	}
@@ -151,7 +151,7 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 	}
 	notifyHydration := true
 	if installTimer {
-		notifyHydration, err = pr.Confirm("Mostrar notificação gentil de hidratação (OK / Pular) ao trocar de período?", true)
+		notifyHydration, err = pr.Confirm("Notificar ao trocar de período quando algum app precisar ser reiniciado (OK / Pular)?", true)
 		if err != nil {
 			return err
 		}
@@ -167,7 +167,7 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 	fmt.Printf("  Editar cfg  : %v\n", editConfigs)
 	fmt.Printf("  Localidade  : %s (%.4f, %.4f)\n", loc.Name, loc.Latitude, loc.Longitude)
 	fmt.Printf("  Variante    : %s (calculada para agora)\n", nowInfo.Variant)
-	fmt.Printf("  Timer solar : %v (notificação hidratação: %v)\n", installTimer, notifyHydration)
+	fmt.Printf("  Timer solar : %v (notificar reinício: %v)\n", installTimer, notifyHydration)
 	fmt.Println()
 
 	goAhead, err := pr.Confirm("Confirmar e aplicar?", true)
