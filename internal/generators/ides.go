@@ -714,8 +714,8 @@ func geanyConf(v *palette.Variant) string {
 	return strings.Join(lines, "\n")
 }
 
-// generateWave2 gera os 28 arquivos de tema da Onda 2 (7 editores/IDEs × 4 variantes).
-func generateWave2(p *palette.Palette) ([]GeneratedFile, error) {
+// generateIDEs gera os 28 arquivos de tema de editores/IDEs (7 ferramentas × 4 variantes).
+func generateIDEs(p *palette.Palette) ([]GeneratedFile, error) {
 	variants := p.OrderedVariants()
 	files := make([]GeneratedFile, 0, len(variants)*7)
 	for _, v := range variants {

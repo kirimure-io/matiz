@@ -834,7 +834,7 @@ func chromeManifestJSON(v *palette.Variant) (string, error) {
 	return marshalPretty(doc)
 }
 
-func generateWave3(p *palette.Palette) ([]GeneratedFile, error) {
+func generateDesktopAndApps(p *palette.Palette) ([]GeneratedFile, error) {
 	var files []GeneratedFile
 	// 1. Obsidian combinado (auto claro/escuro)
 	files = append(files, makeFile("themes/apps/obsidian/matiz.css", obsidianCombinedCSS(p), false))

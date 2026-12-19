@@ -490,8 +490,8 @@ func vimClassic(v *palette.Variant) string {
 	}, "\n")
 }
 
-// generateWave1 gera os 44 arquivos da Onda 1 (11 ferramentas x 4 variantes).
-func generateWave1(p *palette.Palette) ([]GeneratedFile, error) {
+// generateTerminalsAndShells gera os 44 arquivos de terminais e shells (11 ferramentas x 4 variantes).
+func generateTerminalsAndShells(p *palette.Palette) ([]GeneratedFile, error) {
 	variants := p.OrderedVariants()
 	files := make([]GeneratedFile, 0, len(variants)*11)
 	for _, v := range variants {

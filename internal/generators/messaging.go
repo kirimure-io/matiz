@@ -258,9 +258,9 @@ func telegramTheme(v *palette.Variant) string {
 	return strings.Join(lines, "\n")
 }
 
-// generateWave4 gera os temas da Onda 4 (Discord/Vesktop, Slack e Telegram Desktop)
+// generateMessaging gera os temas de mensageria (Discord/Vesktop, Slack e Telegram Desktop)
 // para todas as 4 variantes circadianas do Matiz.
-func generateWave4(p *palette.Palette) ([]GeneratedFile, error) {
+func generateMessaging(p *palette.Palette) ([]GeneratedFile, error) {
 	variants := p.OrderedVariants()
 	files := make([]GeneratedFile, 0, len(variants)*3)
 	for _, v := range variants {

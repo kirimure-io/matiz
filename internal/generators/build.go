@@ -40,22 +40,22 @@ func GenerateAllFiles(p *palette.Palette) ([]GeneratedFile, error) {
 		return nil, err
 	}
 	files = append(files, w...)
-	w1, err := generateWave1(p)
+	w1, err := generateTerminalsAndShells(p)
 	if err != nil {
 		return nil, err
 	}
 	files = append(files, w1...)
-	w2, err := generateWave2(p)
+	w2, err := generateIDEs(p)
 	if err != nil {
 		return nil, err
 	}
 	files = append(files, w2...)
-	w3, err := generateWave3(p)
+	w3, err := generateDesktopAndApps(p)
 	if err != nil {
 		return nil, err
 	}
 	files = append(files, w3...)
-	w4, err := generateWave4(p)
+	w4, err := generateMessaging(p)
 	if err != nil {
 		return nil, err
 	}
