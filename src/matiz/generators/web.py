@@ -45,7 +45,7 @@ def _css(palette: Palette) -> str:
     lines = [
         "/* ==========================================================================",
         "   MATIZ — Variáveis CSS (4 Variantes Circadianas)",
-        "   Origem: https://kirimure.io/style.css | https://matiz.kirimure.io",
+        "   Origem: https://kirimure.io | https://matiz.kirimure.io",
         "   ========================================================================== */",
         "",
         ":root {",
@@ -746,8 +746,8 @@ def _html_science(palette: Palette) -> str:
       O dourado original de <code>kirimure.io</code> (<code>#d3a859</code>, <em>Pôr do Sol no Farol</em>) tem ótimo contraste no escuro (<strong>6.76:1</strong> em Entardecer e <strong>7.64:1</strong> em Noite), mas contraste baixo como <em>texto</em> sobre areia clara. Em <strong>Alvorada</strong> e <strong>Dia</strong>, <code>#d3a859</code> continua sendo usado em elementos decorativos/UI, enquanto o texto usa <code>#825b18</code> (mesma matiz dourada, <strong>5.33:1 / 5.52:1</strong>).
     </div>
 
-    <h2>5. As 21 Âncoras de kirimure.io</h2>
-    <p class="lead" style="margin-bottom:0.85rem;">Todas as cores originais de <code>kirimure.io/style.css</code> são preservadas literalmente como âncoras no <code>palette/matiz.toml</code>. Clique para copiar.</p>
+    <h2>5. As 21 Cores-mãe da kirimure.io</h2>
+    <p class="lead" style="margin-bottom:0.85rem;">Os tons que deram origem a toda a família — a mesma mistura de areia, espuma, mar profundo e sol dourado que mora na <code>kirimure.io</code>. Clique em qualquer cor para copiar.</p>
     <div class="surfaces">
 {anchors_html}
     </div>

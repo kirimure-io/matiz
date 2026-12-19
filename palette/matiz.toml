@@ -1,7 +1,7 @@
 # =============================================================================
 # MATIZ — Fonte Única de Verdade
 # =============================================================================
-# Inspirada no equilíbrio perceptual do Solarized, ancorada em kirimure.io/style.css
+# Inspirada no equilíbrio do Solarized e na luz de Salvador, Bahia (kirimure.io),
 # e ajustada para conforto em monitores OLED em 4 variantes circadianas:
 #   - alvorada   (Nascer do Sol / Manhã)   — Areia Suave quente e leve
 #   - dia        (Luz Plena do Dia)        — Crista da Onda nítida
@@ -18,7 +18,7 @@ license = "MIT"
 url = "https://matiz.kirimure.io"
 description = "Família de esquemas de cores costeira circadiana inspirada em Salvador, Bahia e otimizada para monitores OLED."
 
-# Âncoras literais preservadas de https://kirimure.io/style.css
+# As 21 cores-mãe da identidade visual de kirimure.io
 [anchors]
 oceano-azul = "#2c4f6e"
 oceano-profundo = "#1b354d"

@@ -1,6 +1,6 @@
 # Matiz
 
-Uma **família de esquemas de cores costeira e circadiana, inspirada no Solarized e otimizada para monitores OLED**, enraizada no litoral tropical de Salvador, Bahia e ancorada diretamente em [`kirimure.io/style.css`](https://kirimure.io/style.css).
+Uma **família de esquemas de cores costeira e circadiana**, inspirada no equilíbrio do Solarized e nascida do mesmo horizonte de luz, areia e mar que dá vida à [`kirimure.io`](https://kirimure.io) — em Salvador, na Baía de Todos-os-Santos.
 
 Vitrine interativa: **[matiz.kirimure.io](https://matiz.kirimure.io)**
 

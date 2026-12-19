@@ -1,6 +1,6 @@
 # Conceitos, Filosofia e Ciência das Cores
 
-A família **Matiz** nasceu da vontade de ter um esquema de cores com a **disciplina perceptual do Solarized**, mas ancorado na luz, no mar e na cultura visual de **Salvador, Bahia** — partindo das cores originais de [`kirimure.io/style.css`](https://kirimure.io/style.css).
+A família **Matiz** nasceu do desejo de juntar o rigor silencioso do Solarized com o que se vê quando o dia vira na **Baía de Todos-os-Santos**: o dourado da tarde no Farol, o azul manso da maré, o branco morno da areia e o escuro calmo da noite sobre a água — a mesma alma visual que acompanha a [`kirimure.io`](https://kirimure.io).
 
 ---
 

@@ -7,7 +7,7 @@ e este projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 ## [0.1.0] — 2026-12-19
 
 ### Adicionado
-- Fonte única de verdade em [`palette/matiz.toml`](palette/matiz.toml) com **21 âncoras literais** preservadas de [`kirimure.io/style.css`](https://kirimure.io/style.css).
+- Fonte única de verdade em [`palette/matiz.toml`](palette/matiz.toml) com **21 cores-mãe** trazidas da identidade visual da [`kirimure.io`](https://kirimure.io).
 - Família circadiana com **4 variantes** otimizadas para monitores OLED:
   - **Alvorada** (`05:30–09:30`) — base *Areia Suave* quente (`#f7efe4`).
   - **Dia** (`09:30–16:30`) — base *Crista da Onda* nítida (`#f5f4f0`).
