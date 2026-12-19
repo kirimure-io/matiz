@@ -58,6 +58,31 @@ go build -o matiz ./cmd/matiz
 ./matiz install --uninstall
 ```
 
+### Autocomplete no Shell (`matiz completion`)
+
+Suporte para **`bash`**, **`zsh`**, **`fish`** e **`powershell`** (`pwsh`), cobrindo subcomandos, flags, variantes circadianas e formatos de exportação:
+
+```bash
+# Bash (sessão atual) / permanente por usuário
+source <(matiz completion bash)
+mkdir -p ~/.local/share/bash-completion/completions && matiz completion bash > ~/.local/share/bash-completion/completions/matiz
+
+# Zsh (sessão atual) / permanente no sistema (Debian/Linux/macOS)
+autoload -Uz compinit && compinit && source <(matiz completion zsh)
+sudo mkdir -p /usr/local/share/zsh/site-functions && matiz completion zsh | sudo tee /usr/local/share/zsh/site-functions/_matiz > /dev/null
+
+# Fish (sessão atual) / permanente por usuário
+matiz completion fish | source
+mkdir -p ~/.config/fish/completions && matiz completion fish > ~/.config/fish/completions/matiz.fish
+```
+
+```powershell
+# PowerShell (sessão atual)
+matiz completion powershell | Out-String | Invoke-Expression
+```
+
+> Veja instruções completas (incluindo `~/.zsh/completions`, Oh My Zsh e `$PROFILE` do PowerShell) em [docs/INSTALACAO.md](docs/INSTALACAO.md#autocomplete-no-shell-matiz-completion).
+
 ### Desenvolvimento, Auditoria e Testes
 
 ```bash

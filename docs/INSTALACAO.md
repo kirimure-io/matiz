@@ -154,7 +154,7 @@ glow --style ~/.config/glow/themes/matiz-noite.json README.md
 ```
 Ou no `~/.config/glow/glow.yml`:
 ```yaml
-style: "/caminho/para/.config/glow/themes/matiz-noite.json"
+style: "~/.config/glow/themes/matiz-noite.json"
 ```
 
 ### Antigravity CLI (`agy`)
@@ -164,32 +164,84 @@ Copie `themes/cli/agy/matiz-*.json` para `~/.gemini/antigravity-cli/themes/` e, 
 
 ## Autocomplete no Shell (`matiz completion`)
 
-O binário `matiz` gera scripts de autocompletar para subcomandos, flags, variantes e formatos:
+O binário `matiz` gera scripts de autocompletar para subcomandos, flags, variantes circadianas (`alvorada`, `dia`, `entardecer`, `noite`) e formatos de exportação nos shells **`bash`**, **`zsh`**, **`fish`** e **`powershell`** (alias `pwsh`).
+
+> **Pré-requisito:** o binário `matiz` precisa estar no seu `$PATH`.
 
 ### Bash
+Para testar apenas na sessão atual:
 ```bash
 source <(matiz completion bash)
-# ou salve de forma permanente:
+```
+Para instalar permanentemente por usuário (sem `sudo`):
+```bash
+mkdir -p ~/.local/share/bash-completion/completions
+matiz completion bash > ~/.local/share/bash-completion/completions/matiz
+```
+Ou para todo o sistema (com `sudo`):
+```bash
 matiz completion bash | sudo tee /etc/bash_completion.d/matiz > /dev/null
 ```
 
 ### Zsh
+Para testar apenas na sessão atual:
 ```zsh
+autoload -Uz compinit && compinit
 source <(matiz completion zsh)
-# ou salve no seu fpath (ex.: ~/.zsh/completions/_matiz):
+```
+Para instalar permanentemente para todo o sistema (recomendado no Debian/Linux e macOS, pois `/usr/local/share/zsh/site-functions` já faz parte do `$fpath` padrão):
+```zsh
+sudo mkdir -p /usr/local/share/zsh/site-functions
+matiz completion zsh | sudo tee /usr/local/share/zsh/site-functions/_matiz > /dev/null
+exec zsh
+```
+Para instalar permanentemente apenas para o seu usuário (sem `sudo`):
+```zsh
+mkdir -p ~/.zsh/completions
 matiz completion zsh > ~/.zsh/completions/_matiz
+```
+E adicione ao seu `~/.zshrc` (antes de outras chamadas a `compinit`, se houver):
+```zsh
+fpath=(~/.zsh/completions $fpath)
+autoload -Uz compinit && compinit
+```
+Depois recarregue o shell com `exec zsh`.
+
+Se usar **Oh My Zsh**:
+```zsh
+mkdir -p "${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/completions"
+matiz completion zsh > "${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/completions/_matiz"
+exec zsh
 ```
 
 ### Fish
+Para testar apenas na sessão atual:
 ```fish
 matiz completion fish | source
-# ou permanente:
+```
+Para instalar permanentemente por usuário:
+```fish
+mkdir -p ~/.config/fish/completions
 matiz completion fish > ~/.config/fish/completions/matiz.fish
 ```
+Ou para todo o sistema:
+```fish
+sudo mkdir -p /usr/share/fish/vendor_completions.d
+matiz completion fish | sudo tee /usr/share/fish/vendor_completions.d/matiz.fish > /dev/null
+```
 
-### PowerShell
+### PowerShell (`powershell` ou `pwsh`)
+Para testar apenas na sessão atual:
 ```powershell
 matiz completion powershell | Out-String | Invoke-Expression
+```
+Para instalar permanentemente no seu `$PROFILE`:
+```powershell
+if (!(Test-Path -Path $PROFILE)) {
+    New-Item -ItemType File -Path $PROFILE -Force | Out-Null
+}
+Add-Content -Path $PROFILE -Value "`nmatiz completion powershell | Out-String | Invoke-Expression"
+. $PROFILE
 ```
 
 ---
