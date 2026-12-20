@@ -50,6 +50,10 @@ func main() {
 		fmt.Print(manpage.Generate(version))
 	case "install":
 		err = cmdInstall(os.Args[2:])
+	case "uninstall":
+		err = cmdUninstall(os.Args[2:])
+	case "apply":
+		err = cmdApply(os.Args[2:])
 	case "solar":
 		err = cmdSolar(os.Args[2:])
 	case "version", "-v", "--version":
@@ -78,23 +82,34 @@ func printHelp() {
 	fmt.Println("Uso:")
 	fmt.Println("  matiz <comando> [opções]")
 	fmt.Println()
-	fmt.Println("Comandos:")
 	w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
+	fmt.Fprintln(w, "Principais:")
 	fmt.Fprintln(w, "  install\tInstalador interativo TUI (4 variantes + localidade + timer solar)")
-	fmt.Fprintln(w, "  \tOpções: --dry-run, --uninstall, --themes-dir <caminho>")
-	fmt.Fprintln(w, "  solar\tAjusta as cores conforme o nascer/pôr do sol (100% offline)")
-	fmt.Fprintln(w, "  \tOpções: --status, --json, --apply <variante>, --no-notify, --log-level <nível>, --dry-run")
-	fmt.Fprintln(w, "  audit\tExecuta as 64 verificações de WCAG 2.1, OKLCH e ergonomia OLED")
-	fmt.Fprintln(w, "  \tOpções: --json")
+	fmt.Fprintln(w, "  \tOpções: --dry-run, --themes-dir <caminho>")
+	fmt.Fprintln(w, "  uninstall\tRemove temas, blocos demarcados e timer (preserva backups .bak)")
+	fmt.Fprintln(w, "  \tOpções: --dry-run")
+	fmt.Fprintln(w, "  apply <variante>\tAplica uma variante imediatamente (alvorada|dia|entardecer|noite)")
+	fmt.Fprintln(w, "  \tOpções: --dry-run, --no-notify, --log-level <nível>")
+	fmt.Fprintln(w, "  solar\tReconcilia as cores conforme o nascer/pôr do sol (100% offline)")
+	fmt.Fprintln(w, "  \tOpções: --status, --json, --no-notify, --log-level <nível>, --dry-run")
+	fmt.Fprintln(w, "  preview\tMostra uma prévia truecolor das 4 variantes no terminal")
+	fmt.Fprintln(w, "  export <ferramenta>\tExporta um tema para stdout (aceita --variant <variante>)")
+	fmt.Fprintln(w, "")
+	fmt.Fprintln(w, "Diagnóstico:")
 	fmt.Fprintln(w, "  doctor\tDiagnostica config, convergência, ferramentas, timer e autocomplete")
 	fmt.Fprintln(w, "  \tOpções: --json")
-	fmt.Fprintln(w, "  preview\tMostra uma prévia truecolor das 4 variantes no terminal")
-	fmt.Fprintln(w, "  build\tGera os 246 arquivos em themes/ e docs/ (index.html, ciencia.html e favicon.svg)")
-	fmt.Fprintln(w, "  \tOpções: --out <diretório> (padrão: .)")
-	fmt.Fprintln(w, "  export\tExporta um formato/variante específico para stdout")
-	fmt.Fprintln(w, "  \tOpções: --format <ferramenta> --variant <alvorada|dia|entardecer|noite>")
-	fmt.Fprintln(w, "  completion\tGera script de autocomplete para o shell (bash|zsh|fish|powershell)")
+	fmt.Fprintln(w, "")
+	fmt.Fprintln(w, "Shell e Manual:")
+	fmt.Fprintln(w, "  completion <shell>\tGera autocomplete (bash|zsh|fish|powershell)")
 	fmt.Fprintln(w, "  man\tGera a página de manual matiz(1) em formato roff")
+	fmt.Fprintln(w, "")
+	fmt.Fprintln(w, "Desenvolvimento:")
+	fmt.Fprintln(w, "  audit\tExecuta as 64 verificações de WCAG 2.1, OKLCH e ergonomia OLED")
+	fmt.Fprintln(w, "  \tOpções: --json")
+	fmt.Fprintln(w, "  build\tGera os 246 arquivos em themes/ e docs/")
+	fmt.Fprintln(w, "  \tOpções: --out <diretório> (padrão: .)")
+	fmt.Fprintln(w, "")
+	fmt.Fprintln(w, "Outros:")
 	fmt.Fprintln(w, "  version\tExibe a versão do binário")
 	fmt.Fprintln(w, "  help\tExibe esta ajuda")
 	_ = w.Flush()
@@ -112,7 +127,7 @@ func cmdPreview() error {
 }
 
 func suggestCommand(input string) string {
-	candidates := []string{"install", "solar", "audit", "doctor", "preview", "build", "export", "completion", "man", "version", "help"}
+	candidates := []string{"install", "uninstall", "apply", "solar", "preview", "export", "doctor", "completion", "man", "audit", "build", "version", "help"}
 	s := strings.ToLower(strings.TrimPrefix(strings.TrimPrefix(input, "--"), "-"))
 	best, bestDist := "", 3
 	for _, c := range candidates {
@@ -225,14 +240,18 @@ func cmdExport(args []string) error {
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
-	if *format == "" {
-		return fmt.Errorf("informe --format <ferramenta>")
+	target := *format
+	if target == "" && fs.NArg() > 0 {
+		target = fs.Arg(0)
+	}
+	if target == "" {
+		return fmt.Errorf("uso: matiz export <ferramenta> [--variant <variante>]")
 	}
 	pal, err := palette.LoadDefault()
 	if err != nil {
 		return err
 	}
-	out, err := generators.Export(pal, *format, *variant)
+	out, err := generators.Export(pal, target, *variant)
 	if err != nil {
 		return err
 	}
@@ -255,14 +274,9 @@ func cmdCompletion(args []string) error {
 func cmdInstall(args []string) error {
 	fs := flag.NewFlagSet("install", flag.ContinueOnError)
 	dryRun := fs.Bool("dry-run", false, "simula tudo sem alterar arquivos")
-	uninstall := fs.Bool("uninstall", false, "remove temas, blocos demarcados e timer")
 	themesDir := fs.String("themes-dir", "", "pasta themes/ local (para modo symlink)")
 	if err := fs.Parse(args); err != nil {
 		return err
-	}
-
-	if *uninstall {
-		return runUninstall(*dryRun)
 	}
 
 	pal, err := palette.LoadDefault()
@@ -274,6 +288,61 @@ func cmdInstall(args []string) error {
 		ThemesDir: *themesDir,
 		Version:   version,
 	})
+}
+
+func cmdUninstall(args []string) error {
+	fs := flag.NewFlagSet("uninstall", flag.ContinueOnError)
+	dryRun := fs.Bool("dry-run", false, "simula tudo sem alterar arquivos")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	return runUninstall(*dryRun)
+}
+
+func cmdApply(args []string) error {
+	fs := flag.NewFlagSet("apply", flag.ContinueOnError)
+	dryRun := fs.Bool("dry-run", false, "simula a troca sem alterar arquivos")
+	noNotify := fs.Bool("no-notify", false, "não exibe notificação de hidratação")
+	logLevelFlag := fs.String("log-level", "", "nível de log (error|warn|info|debug); sobrescreve config.json")
+	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
+		variant := args[0]
+		if err := fs.Parse(args[1:]); err != nil {
+			return err
+		}
+		return applyVariantNow(variant, *logLevelFlag, *noNotify, *dryRun)
+	}
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() == 0 {
+		return fmt.Errorf("uso: matiz apply <alvorada|dia|entardecer|noite> [--dry-run]")
+	}
+	return applyVariantNow(fs.Arg(0), *logLevelFlag, *noNotify, *dryRun)
+}
+
+func applyVariantNow(variant, logLevelFlag string, _ bool, dryRun bool) error {
+	if !tools.ValidVariant(variant) {
+		return fmt.Errorf("variante inválida: %q (use alvorada, dia, entardecer ou noite)", variant)
+	}
+	cfg, err := config.Load()
+	if err != nil {
+		return err
+	}
+	logLevel := config.NormalizeLogLevel(cfg.LogLevel)
+	if logLevelFlag != "" {
+		logLevel = config.NormalizeLogLevel(logLevelFlag)
+	}
+	pal, err := palette.LoadDefault()
+	if err != nil {
+		return err
+	}
+	info := solar.CurrentPeriod(time.Now(), cfg.Location.Latitude, cfg.Location.Longitude)
+	cfgHash := config.ConfigHash(version, cfg)
+	solarLog(logLevel, "info", "aplicando variante %s manualmente", variant)
+	if len(cfg.Tools) == 0 {
+		solarLog(logLevel, "warn", "nenhuma ferramenta configurada em config.json — execute 'matiz install' para aplicar nos seus apps")
+	}
+	return applyTransition(cfg, pal, variant, info.PeriodID, cfgHash, true, logLevel, dryRun)
 }
 
 func runUninstall(dryRun bool) error {
@@ -321,7 +390,6 @@ func cmdSolar(args []string) error {
 	fs := flag.NewFlagSet("solar", flag.ContinueOnError)
 	status := fs.Bool("status", false, "exibe horários solares e variante atual")
 	asJSON := fs.Bool("json", false, "emite o status em JSON (use com --status)")
-	applyVar := fs.String("apply", "", "força aplicação de uma variante (alvorada|dia|entardecer|noite)")
 	noNotify := fs.Bool("no-notify", false, "não exibe notificação de hidratação")
 	logLevelFlag := fs.String("log-level", "", "nível de log (error|warn|info|debug); sobrescreve config.json")
 	dryRun := fs.Bool("dry-run", false, "simula a troca sem alterar arquivos")
@@ -400,17 +468,6 @@ func cmdSolar(args []string) error {
 		cfg.Tools, cfg.EditConfigs, cfg.InstallMode, cfgHash)
 	solarLog(logLevel, "debug", "env DISPLAY=%q WAYLAND_DISPLAY=%q DBUS_SESSION_BUS_ADDRESS=%t",
 		os.Getenv("DISPLAY"), os.Getenv("WAYLAND_DISPLAY"), os.Getenv("DBUS_SESSION_BUS_ADDRESS") != "")
-
-	if *applyVar != "" {
-		if !tools.ValidVariant(*applyVar) {
-			return fmt.Errorf("variante inválida: %q (use alvorada, dia, entardecer ou noite)", *applyVar)
-		}
-		solarLog(logLevel, "info", "reconciliando manualmente (--apply=%s)", *applyVar)
-		if len(cfg.Tools) == 0 {
-			solarLog(logLevel, "warn", "nenhuma ferramenta configurada em config.json — execute 'matiz install' para aplicar nos seus apps")
-		}
-		return applyTransition(cfg, pal, *applyVar, info.PeriodID, cfgHash, true, logLevel, *dryRun)
-	}
 
 	st, _ := config.LoadState()
 	solarLog(logLevel, "debug", "state last_applied=%q last_period=%q skipped_period=%q config_hash=%q current=%q",

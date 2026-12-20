@@ -8,7 +8,7 @@ Escolha o arquivo apropriado por categoria (`terminals.go`, `terminals_shells.go
 
 ## 2. Registre no catálogo `internal/tools/registry.go`
 
-Para que a nova ferramenta apareça automaticamente em `matiz install`, `matiz solar` e `matiz install --uninstall`, adicione uma entrada `Tool{...}` em `tools.All(...)` com `ID`, `Name`, `Category`, `Binary`, `ThemeDir`, `ThemeFiles` e, se suportar bloco demarcado `# >>> matiz >>>`, `SupportsBlock: true`, `ConfigFile` e `BlockFn`.
+Para que a nova ferramenta apareça automaticamente em `matiz install`, `matiz solar` e `matiz uninstall`, adicione uma entrada `Tool{...}` em `tools.All(...)` com `ID`, `Name`, `Category`, `Binary`, `ThemeDir`, `ThemeFiles` e, se suportar bloco demarcado `# >>> matiz >>>`, `SupportsBlock: true`, `ConfigFile` e `BlockFn`.
 
 Se a ferramenta suportar recarga ao vivo (como `tmux`, `kitty`, `ghostty` ou `plasma6`), adicione o caso correspondente em `Reload(...)` e `NeedsRestart(...)` em `internal/tools/reload.go`.
 

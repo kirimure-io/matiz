@@ -47,12 +47,15 @@ func TestRunSolarReconcileAndConverge(t *testing.T) {
 		t.Fatalf("cmdSolar --status --json failed: %v", err)
 	}
 
-	// 4. --apply deve forçar variante solicitada.
-	if err := cmdSolar([]string{"--apply", "alvorada", "--no-notify"}); err != nil {
-		t.Fatalf("cmdSolar --apply failed: %v", err)
+	// 4. apply deve forçar variante solicitada.
+	if err := cmdApply([]string{"alvorada", "--no-notify"}); err != nil {
+		t.Fatalf("cmdApply failed: %v", err)
 	}
 	if cur := config.ReadCurrent(); cur != "alvorada" {
-		t.Fatalf("expected current=alvorada after --apply, got %q", cur)
+		t.Fatalf("expected current=alvorada after apply, got %q", cur)
+	}
+	if err := cmdUninstall([]string{"--dry-run"}); err != nil {
+		t.Fatalf("cmdUninstall --dry-run failed: %v", err)
 	}
 }
 
@@ -100,8 +103,14 @@ func TestCmdBuildAndValidationErrors(t *testing.T) {
 	if err := cmdBuild([]string{"--out", outDir}); err != nil {
 		t.Fatalf("cmdBuild failed: %v", err)
 	}
-	if err := cmdSolar([]string{"--apply", "invalida"}); err == nil {
-		t.Fatalf("expected error for invalid solar variant")
+	if err := cmdApply([]string{"invalida"}); err == nil {
+		t.Fatalf("expected error for invalid apply variant")
+	}
+	if err := cmdApply(nil); err == nil {
+		t.Fatalf("expected error for missing apply variant")
+	}
+	if err := cmdExport([]string{"ghostty", "--variant", "noite"}); err != nil {
+		t.Fatalf("cmdExport positional failed: %v", err)
 	}
 	if err := cmdExport([]string{"--format", "inexistente", "--variant", "noite"}); err == nil {
 		t.Fatalf("expected error for invalid export format")

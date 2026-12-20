@@ -28,10 +28,16 @@ Ele oferece instalação interativa (TUI), reconciliação declarativa baseada n
 auditoria automática WCAG 2.1 / OKLCH / OLED, geração determinística de temas e scripts de autocomplete para shells.
 .SH COMANDOS
 .TP
-.B install \fR[\fB--dry-run\fR] [\fB--uninstall\fR] [\fB--themes-dir\fR \fIcaminho\fR]
+.B install \fR[\fB--dry-run\fR] [\fB--themes-dir\fR \fIcaminho\fR]
 Abre o instalador interativo TUI em 6 etapas (variantes, ferramentas, cópia ou symlink, blocos demarcados e timer solar).
 .TP
-.B solar \fR[\fB--status\fR] [\fB--apply\fR \fIvariante\fR] [\fB--no-notify\fR] [\fB--log-level\fR \fInível\fR] [\fB--dry-run\fR]
+.B uninstall \fR[\fB--dry-run\fR]
+Remove temas instalados, blocos demarcados e o timer solar (preservando backups \fI.bak\fR).
+.TP
+.B apply \fIvariante\fR \fR[\fB--dry-run\fR] [\fB--no-notify\fR] [\fB--log-level\fR \fInível\fR]
+Aplica imediatamente uma das variantes (\fBalvorada\fR, \fBdia\fR, \fBentardecer\fR ou \fBnoite\fR).
+.TP
+.B solar \fR[\fB--status\fR] [\fB--json\fR] [\fB--no-notify\fR] [\fB--log-level\fR \fInível\fR] [\fB--dry-run\fR]
 Reconcilia as ferramentas configuradas conforme o horário solar local e \fI~/.config/matiz/config.json\fR.
 .TP
 .B audit \fR[\fB--json\fR]
@@ -91,11 +97,12 @@ Repassadas via \fBPassEnvironment\fR ao serviço \fBsystemd --user\fR para notif
 .SH EXEMPLOS
 .EX
 matiz install
+matiz apply noite
 matiz solar --status
 matiz solar --dry-run --log-level debug
-matiz solar --apply noite
-matiz export --format ghostty --variant alvorada
+matiz export ghostty --variant alvorada
 matiz completion zsh
+matiz uninstall
 .EE
 .SH VEJA TAMBÉM
 .UR https://matiz.kirimure.io

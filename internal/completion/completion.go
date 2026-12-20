@@ -61,16 +61,16 @@ _matiz_completions() {
   cmd="${COMP_WORDS[1]:-}"
 
   if [[ ${COMP_CWORD} -eq 1 ]]; then
-    COMPREPLY=( $(compgen -W "install solar audit doctor preview build export completion man version help" -- "${cur}") )
+    COMPREPLY=( $(compgen -W "install uninstall apply solar preview export doctor completion man audit build version help" -- "${cur}") )
     return 0
   fi
 
   case "${prev}" in
-    --apply|--variant)
+    apply|--variant)
       COMPREPLY=( $(compgen -W "%s" -- "${cur}") )
       return 0
       ;;
-    --format)
+    export|--format)
       COMPREPLY=( $(compgen -W "%s" -- "${cur}") )
       return 0
       ;;
@@ -86,10 +86,16 @@ _matiz_completions() {
 
   case "${cmd}" in
     install)
-      COMPREPLY=( $(compgen -W "--dry-run --uninstall --themes-dir" -- "${cur}") )
+      COMPREPLY=( $(compgen -W "--dry-run --themes-dir" -- "${cur}") )
+      ;;
+    uninstall)
+      COMPREPLY=( $(compgen -W "--dry-run" -- "${cur}") )
+      ;;
+    apply)
+      COMPREPLY=( $(compgen -W "%s --dry-run --no-notify --log-level" -- "${cur}") )
       ;;
     solar)
-      COMPREPLY=( $(compgen -W "--status --json --apply --no-notify --log-level --dry-run" -- "${cur}") )
+      COMPREPLY=( $(compgen -W "--status --json --no-notify --log-level --dry-run" -- "${cur}") )
       ;;
     audit|doctor)
       COMPREPLY=( $(compgen -W "--json" -- "${cur}") )
@@ -107,7 +113,7 @@ _matiz_completions() {
 }
 
 complete -F _matiz_completions matiz
-`, variants, formats, logLevels, shells, shells)
+`, variants, formats, logLevels, shells, variants, shells)
 }
 
 func zshScript() string {
@@ -123,14 +129,16 @@ _matiz() {
   local -a commands
   commands=(
     'install:Instalador interativo TUI'
-    'solar:Ajusta as cores conforme o nascer e pôr do sol'
-    'audit:Executa as verificações WCAG 2.1, OKLCH e OLED'
-    'doctor:Diagnostica config, convergência, ferramentas e timer solar'
+    'uninstall:Remove temas, blocos demarcados e timer solar'
+    'apply:Aplica uma variante circadiana imediatamente'
+    'solar:Reconcilia as cores conforme o nascer e pôr do sol'
     'preview:Exibe prévia truecolor das 4 variantes circadianas'
-    'build:Gera todos os arquivos em themes/ e docs/'
-    'export:Exporta um formato e variante para stdout'
+    'export:Exporta um tema para stdout'
+    'doctor:Diagnostica config, convergência, ferramentas e timer solar'
     'completion:Gera script de autocomplete para o shell'
     'man:Gera a página de manual matiz(1)'
+    'audit:Executa as verificações WCAG 2.1, OKLCH e OLED'
+    'build:Gera todos os arquivos em themes/ e docs/'
     'version:Exibe a versão do binário'
     'help:Exibe a ajuda'
   )
@@ -148,14 +156,23 @@ _matiz() {
         install)
           _arguments \
             '--dry-run[Simula tudo sem alterar arquivos]' \
-            '--uninstall[Remove temas, blocos demarcados e timer]' \
             '--themes-dir[Pasta themes/ local para modo symlink]:diretório:_files -/'
+          ;;
+        uninstall)
+          _arguments \
+            '--dry-run[Simula tudo sem alterar arquivos]'
+          ;;
+        apply)
+          _arguments \
+            '1:variante:(%s)' \
+            '--dry-run[Simula a troca sem alterar arquivos]' \
+            '--no-notify[Não exibe notificação ao trocar]' \
+            '--log-level[Nível de log]:nível:(%s)'
           ;;
         solar)
           _arguments \
             '--status[Exibe horários solares e variante atual]' \
             '--json[Emite status em JSON]' \
-            '--apply[Força aplicação de uma variante]:variante:(%s)' \
             '--no-notify[Não exibe notificação ao trocar]' \
             '--log-level[Nível de log do serviço]:nível:(%s)' \
             '--dry-run[Simula a troca sem alterar arquivos]'
@@ -186,7 +203,7 @@ if [ "$funcstack[1]" = "_matiz" ]; then
 else
   compdef _matiz matiz
 fi
-`, variants, logLevels, formats, variants, shells)
+`, variants, logLevels, logLevels, formats, variants, shells)
 }
 
 func fishScript() string {
@@ -197,7 +214,9 @@ func fishScript() string {
 		"",
 		"complete -c matiz -f",
 		"complete -c matiz -n '__fish_use_subcommand' -a install -d 'Instalador interativo TUI'",
-		"complete -c matiz -n '__fish_use_subcommand' -a solar -d 'Ajusta as cores conforme o horário solar'",
+		"complete -c matiz -n '__fish_use_subcommand' -a uninstall -d 'Remove temas, blocos e timer'",
+		"complete -c matiz -n '__fish_use_subcommand' -a apply -d 'Aplica uma variante imediatamente'",
+		"complete -c matiz -n '__fish_use_subcommand' -a solar -d 'Reconcilia as cores conforme o horário solar'",
 		"complete -c matiz -n '__fish_use_subcommand' -a audit -d 'Executa verificações WCAG 2.1, OKLCH e OLED'",
 		"complete -c matiz -n '__fish_use_subcommand' -a doctor -d 'Diagnostica config, convergência e timer'",
 		"complete -c matiz -n '__fish_use_subcommand' -a preview -d 'Mostra prévia truecolor das 4 variantes'",
@@ -208,15 +227,18 @@ func fishScript() string {
 		"complete -c matiz -n '__fish_use_subcommand' -a version -d 'Exibe a versão do binário'",
 		"complete -c matiz -n '__fish_use_subcommand' -a help -d 'Exibe a ajuda'",
 		"",
-		"# install",
+		"# install / uninstall / apply",
 		"complete -c matiz -n '__fish_seen_subcommand_from install' -l dry-run -d 'Simula sem alterar arquivos'",
-		"complete -c matiz -n '__fish_seen_subcommand_from install' -l uninstall -d 'Remove temas, blocos e timer'",
 		"complete -c matiz -n '__fish_seen_subcommand_from install' -l themes-dir -r -d 'Pasta themes/ local'",
+		"complete -c matiz -n '__fish_seen_subcommand_from uninstall' -l dry-run -d 'Simula sem alterar arquivos'",
+		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from apply' -xa '%s' -d 'Variante circadiana'", strings.Join(Variants, " ")),
+		"complete -c matiz -n '__fish_seen_subcommand_from apply' -l dry-run -d 'Simula sem alterar arquivos'",
+		"complete -c matiz -n '__fish_seen_subcommand_from apply' -l no-notify -d 'Não exibe notificação'",
+		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from apply' -l log-level -xa '%s' -d 'Nível de log'", strings.Join(LogLevels, " ")),
 		"",
 		"# solar",
 		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l status -d 'Exibe horários solares e variante atual'",
 		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l json -d 'Emite status em JSON'",
-		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from solar' -l apply -xa '%s' -d 'Força uma variante'", strings.Join(Variants, " ")),
 		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l no-notify -d 'Não exibe notificação'",
 		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from solar' -l log-level -xa '%s' -d 'Nível de log'", strings.Join(LogLevels, " ")),
 		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l dry-run -d 'Simula sem alterar arquivos'",
@@ -253,7 +275,7 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
     param($wordToComplete, $commandAst, $cursorPosition)
 
     $tokens = $commandAst.CommandElements | ForEach-Object { $_.Extent.Text }
-    $subcommands = @('install', 'solar', 'audit', 'doctor', 'preview', 'build', 'export', 'completion', 'man', 'version', 'help')
+    $subcommands = @('install', 'uninstall', 'apply', 'solar', 'preview', 'export', 'doctor', 'completion', 'man', 'audit', 'build', 'version', 'help')
     $variants = @(%s)
     $formats = @(%s)
     $shells = @(%s)
@@ -267,13 +289,13 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
     }
 
     $prev = if ($tokens.Count -ge 2) { $tokens[-1] } else { '' }
-    if ($prev -eq '--apply' -or $prev -eq '--variant') {
+    if ($prev -eq 'apply' -or $prev -eq '--variant') {
         $variants | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
         return
     }
-    if ($prev -eq '--format') {
+    if ($prev -eq 'export' -or $prev -eq '--format') {
         $formats | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
             [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
         }
@@ -288,8 +310,10 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
 
     $cmd = $tokens[1]
     $opts = switch ($cmd) {
-        'install'    { @('--dry-run', '--uninstall', '--themes-dir') }
-        'solar'      { @('--status', '--json', '--apply', '--no-notify', '--log-level', '--dry-run') }
+        'install'    { @('--dry-run', '--themes-dir') }
+        'uninstall'  { @('--dry-run') }
+        'apply'      { $variants + @('--dry-run', '--no-notify', '--log-level') }
+        'solar'      { @('--status', '--json', '--no-notify', '--log-level', '--dry-run') }
         'audit'      { @('--json') }
         'doctor'     { @('--json') }
         'build'      { @('--out') }

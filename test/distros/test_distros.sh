@@ -73,9 +73,9 @@ printf "s\na\n\n1\nn\n1\nn\ns\n" | matiz install
 test -f /home/matiztest/.config/alacritty/themes/matiz-alvorada.toml
 test -f /home/matiztest/.config/ghostty/themes/matiz-alvorada
 
-echo "--- [${DISTRO_NAME}] Cenário 2: instalador editando todas as configs + solar noite ---"
+echo "--- [${DISTRO_NAME}] Cenário 2: instalador editando todas as configs + apply noite ---"
 printf "n\na\n\n1\ns\n1\nn\ns\n" | matiz install
-matiz solar --apply noite --no-notify
+matiz apply noite --no-notify
 
 # Asserções reais pós-instalação e troca solar
 grep -q "matiz-noite" /home/matiztest/.config/ghostty/config
@@ -83,7 +83,7 @@ grep -q "matiz-noite" /home/matiztest/.config/alacritty/alacritty.toml
 test "$(cat /home/matiztest/.config/matiz/current)" = "noite"
 
 echo "--- [${DISTRO_NAME}] Cenário 3: uninstall preserva arquivo sem bloco matiz ---"
-matiz install --uninstall
+matiz uninstall
 if grep -q ">>> matiz >>>" /home/matiztest/.config/ghostty/config 2>/dev/null; then
   echo "ERRO: bloco matiz ainda presente após --uninstall" >&2
   exit 1

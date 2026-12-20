@@ -66,11 +66,11 @@ go build -o matiz ./cmd/matiz
 # Executar reconciliação solar com log detalhado (ou configurar "log_level" no config.json)
 ./matiz solar --dry-run --log-level debug
 
-# Forçar uma variante específica
-./matiz solar --apply noite
+# Aplicar uma variante imediatamente
+./matiz apply noite
 
 # Desinstalar temas, blocos demarcados e timer (preservando backups .bak)
-./matiz install --uninstall
+./matiz uninstall
 ```
 
 ### Autocomplete no Shell (`matiz completion`)
