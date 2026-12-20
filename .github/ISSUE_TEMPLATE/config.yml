@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vitrine interativa e documentação
+    url: https://matiz.kirimure.io
+    about: Visualize as 4 variantes circadianas, os fundamentos técnicos e o catálogo de apps.
+  - name: Guia completo de instalação
+    url: https://github.com/kirimure/matiz/blob/main/docs/INSTALACAO.md
+    about: Instruções para pacotes, configuração manual, autocomplete e daemon solar.

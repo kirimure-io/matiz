@@ -1,0 +1,55 @@
+name: Reportar um bug
+description: Informe um erro no binário matiz, nos temas gerados, no autocomplete ou no daemon solar.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o **Matiz**! 🌊
+        Preencha as informações abaixo para facilitar a reprodução do problema.
+
+  - type: input
+    id: version
+    attributes:
+      label: Versão do Matiz
+      description: Saída de `matiz version`
+      placeholder: "Ex.: 0.6.0"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Sistema Operacional / Distro e Desktop
+      placeholder: "Ex.: Debian 13 (Trixie) — KDE Plasma 6 (Wayland)"
+    validations:
+      required: true
+
+  - type: input
+    id: shell
+    attributes:
+      label: Shell e ferramenta afetada
+      placeholder: "Ex.: zsh / plasma6 / kitty"
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. Executei '...'
+        2. Esperava '...'
+        3. Aconteceu '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Saída de diagnóstico
+      description: Se o problema envolver o daemon solar, cole a saída de `matiz solar --status` e `journalctl --user -u matiz-solar.service -n 30 --no-pager`.
+      render: text
+    validations:
+      required: false
