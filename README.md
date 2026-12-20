@@ -1,5 +1,9 @@
 # Matiz
 
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Matiz — Paleta tropical baiana e circadiana" width="100%" />
+</p>
+
 [![Release](https://img.shields.io/github/v/release/kirimure/matiz?style=flat-square&color=d3a859)](https://github.com/kirimure/matiz/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/kirimure/matiz/ci.yml?style=flat-square&branch=main)](https://github.com/kirimure/matiz/actions/workflows/ci.yml)
 [![Go](https://img.shields.io/github/go-mod/go-version/kirimure/matiz?style=flat-square&color=56b6b2)](go.mod)
