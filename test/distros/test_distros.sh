@@ -14,10 +14,18 @@ run_all() {
     PKG="$(ls /dist/*.deb | head -n1)"
     echo "[${DISTRO_NAME}] Instalando pacote: ${PKG}"
     dpkg -i "${PKG}"
+    test -f /usr/share/bash-completion/completions/matiz
+    test -f /usr/share/zsh/vendor-completions/_matiz
+    test -f /usr/share/fish/vendor_completions.d/matiz.fish
+    test -f /usr/share/man/man1/matiz.1.gz
   elif command -v rpm >/dev/null 2>&1 && ls /dist/*.rpm >/dev/null 2>&1; then
     PKG="$(ls /dist/*.rpm | head -n1)"
     echo "[${DISTRO_NAME}] Instalando pacote: ${PKG}"
     rpm -ivh "${PKG}"
+    test -f /usr/share/bash-completion/completions/matiz
+    test -f /usr/share/zsh/site-functions/_matiz
+    test -f /usr/share/fish/vendor_completions.d/matiz.fish
+    test -f /usr/share/man/man1/matiz.1.gz
   elif [ -x /out/matiz ]; then
     echo "[${DISTRO_NAME}] Usando binário estático /out/matiz"
     cp /out/matiz /usr/local/bin/matiz

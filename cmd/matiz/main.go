@@ -13,6 +13,7 @@ import (
 	"github.com/kirimure/matiz/internal/completion"
 	"github.com/kirimure/matiz/internal/config"
 	"github.com/kirimure/matiz/internal/generators"
+	"github.com/kirimure/matiz/internal/manpage"
 	"github.com/kirimure/matiz/internal/notify"
 	"github.com/kirimure/matiz/internal/palette"
 	"github.com/kirimure/matiz/internal/scheduler"
@@ -40,6 +41,8 @@ func main() {
 		err = cmdExport(os.Args[2:])
 	case "completion":
 		err = cmdCompletion(os.Args[2:])
+	case "man":
+		fmt.Print(manpage.Generate(version))
 	case "install":
 		err = cmdInstall(os.Args[2:])
 	case "solar":
@@ -78,6 +81,7 @@ func printHelp() {
 	fmt.Fprintln(w, "  export\tExporta um formato/variante específico para stdout")
 	fmt.Fprintln(w, "  \tOpções: --format <ferramenta> --variant <alvorada|dia|entardecer|noite>")
 	fmt.Fprintln(w, "  completion\tGera script de autocomplete para o shell (bash|zsh|fish|powershell)")
+	fmt.Fprintln(w, "  man\tGera a página de manual matiz(1) em formato roff")
 	fmt.Fprintln(w, "  version\tExibe a versão do binário")
 	fmt.Fprintln(w, "  help\tExibe esta ajuda")
 	_ = w.Flush()
