@@ -2,12 +2,14 @@ package tui
 
 import (
 	"bytes"
+	"fmt"
 	"math"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/kirimure/matiz/internal/config"
 	"github.com/kirimure/matiz/internal/palette"
 )
 
@@ -130,5 +132,51 @@ func TestRunInstallDryRunWithScriptedStdin(t *testing.T) {
 	}
 	if err := RunInstall(pal, InstallParams{DryRun: true, Version: "test"}); err != nil {
 		t.Fatalf("RunInstall dry-run failed: %v", err)
+	}
+}
+
+func TestRunInstallWithDetectionHistoryAndCustomCity(t *testing.T) {
+	tmp := t.TempDir()
+	binDir := t.TempDir()
+	t.Setenv("HOME", tmp)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(tmp, ".config"))
+	t.Setenv("PATH", binDir)
+	t.Setenv("HISTFILE", "")
+	t.Setenv("ZDOTDIR", "")
+	t.Setenv("XDG_DATA_HOME", filepath.Join(tmp, ".local", "share"))
+	t.Setenv("NO_COLOR", "1")
+
+	// Cria um binário falso (kitty) e um histórico bash com kitty e btop.
+	if err := os.WriteFile(filepath.Join(binDir, "kitty"), []byte("#!/bin/sh\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(tmp, ".bash_history"), []byte("kitty\nbtop\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	oldStdin := os.Stdin
+	os.Stdin = r
+	defer func() { os.Stdin = oldStdin }()
+
+	// detectar (s) -> ler histórico (s) -> confirmar detectadas (Enter) -> abrir catálogo completo (s) -> Enter ->
+	// modo symlink (2) -> pasta themes (Enter) -> editar configs (s) -> cidade custom (11) -> nome -> lat -> lon ->
+	// timer (s) -> confirmar instalação (s)
+	cityChoice := len(config.Cities) + 1
+	input := fmt.Sprintf("s\ns\n\ns\n\n2\n\ns\n%d\nMinhaCidade\n-12,97\n-38,50\ns\ns\n", cityChoice)
+	if _, err := w.WriteString(input); err != nil {
+		t.Fatal(err)
+	}
+	_ = w.Close()
+
+	pal, err := palette.LoadDefault()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := RunInstall(pal, InstallParams{DryRun: true, Version: "test"}); err != nil {
+		t.Fatalf("RunInstall detection/history dry-run failed: %v", err)
 	}
 }

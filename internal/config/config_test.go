@@ -202,3 +202,66 @@ func TestLoadFromInvalidAndLegacyJSON(t *testing.T) {
 		t.Fatalf("unexpected tools from legacy config: %+v", cfg.Tools)
 	}
 }
+
+func TestStateAndCurrentEdgeCases(t *testing.T) {
+	tmp := t.TempDir()
+	t.Setenv("HOME", tmp)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(tmp, ".config"))
+
+	if st, err := LoadState(); err != nil || st.LastApplied != "" {
+		t.Fatalf("expected empty state when missing, got %+v, %v", st, err)
+	}
+	if cur := ReadCurrent(); cur != "" {
+		t.Fatalf("expected empty current when missing, got %q", cur)
+	}
+
+	stPath, err := StatePath()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Dir(stPath), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(stPath, []byte("{bad-json"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LoadState(); err == nil {
+		t.Fatalf("expected error for invalid state.json")
+	}
+
+	// writeAtomic deve falhar quando o diretório pai é um arquivo regular.
+	blocker := filepath.Join(tmp, "blocker")
+	if err := os.WriteFile(blocker, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := SaveTo(filepath.Join(blocker, "config.json"), DefaultConfig()); err == nil {
+		t.Fatalf("expected error writing under regular file")
+	}
+
+	// Paths com HOME válido devem sempre funcionar.
+	if _, err := Dir(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ConfigPath(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := CurrentPath(); err != nil {
+		t.Fatal(err)
+	}
+
+	// Sem HOME e sem XDG_CONFIG_HOME: exercita caminhos de erro de os.UserConfigDir.
+	t.Setenv("HOME", "")
+	t.Setenv("XDG_CONFIG_HOME", "")
+	if _, err := Dir(); err == nil {
+		t.Fatalf("expected error from Dir without HOME/XDG_CONFIG_HOME")
+	}
+	if _, err := ConfigPath(); err == nil {
+		t.Fatalf("expected error from ConfigPath without HOME/XDG_CONFIG_HOME")
+	}
+	if _, err := StatePath(); err == nil {
+		t.Fatalf("expected error from StatePath without HOME/XDG_CONFIG_HOME")
+	}
+	if _, err := CurrentPath(); err == nil {
+		t.Fatalf("expected error from CurrentPath without HOME/XDG_CONFIG_HOME")
+	}
+}

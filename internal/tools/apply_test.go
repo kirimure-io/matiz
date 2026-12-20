@@ -171,3 +171,92 @@ func TestInstallOverBrokenSymlink(t *testing.T) {
 		t.Fatal("esperado arquivo regular após cópia por cima de symlink quebrado")
 	}
 }
+
+func TestSymlinkInstallDetectAndErrors(t *testing.T) {
+	pal, err := palette.LoadDefault()
+	if err != nil {
+		t.Fatal(err)
+	}
+	tmp := t.TempDir()
+	home := filepath.Join(tmp, "home")
+	cfgDir := filepath.Join(home, ".config")
+	themesDir := filepath.Join(tmp, "themes")
+
+	for _, rel := range []string{
+		"terminals/ghostty/matiz-alvorada",
+		"terminals/ghostty/matiz-dia",
+		"terminals/ghostty/matiz-entardecer",
+		"terminals/ghostty/matiz-noite",
+		"editors/vscode/package.json",
+		"editors/neovim/lua/matiz/init.lua",
+		"editors/neovim/colors/matiz-alvorada.lua",
+		"editors/neovim/colors/matiz-dia.lua",
+		"editors/neovim/colors/matiz-entardecer.lua",
+		"editors/neovim/colors/matiz-noite.lua",
+	} {
+		p := filepath.Join(themesDir, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte("ok"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	all := All(home, cfgDir)
+	var subset []Tool
+	for _, id := range []string{"ghostty", "neovim", "vscode"} {
+		if tool, ok := Find(all, id); ok {
+			subset = append(subset, tool)
+		}
+	}
+
+	if _, err := Install(pal, subset, Options{Mode: "symlink", ThemesDir: themesDir, DryRun: true, Variant: "noite"}); err != nil {
+		t.Fatalf("symlink dry-run failed: %v", err)
+	}
+	if _, err := Install(pal, subset, Options{Mode: "symlink", ThemesDir: themesDir, EditConfigs: true, Variant: "noite"}); err != nil {
+		t.Fatalf("symlink install failed: %v", err)
+	}
+	if _, err := Install(pal, subset, Options{Mode: "symlink", ThemesDir: themesDir, EditConfigs: true, Variant: "dia"}); err != nil {
+		t.Fatalf("symlink reinstall failed: %v", err)
+	}
+	if _, err := Uninstall(subset, false); err != nil {
+		t.Fatalf("symlink uninstall failed: %v", err)
+	}
+	if _, err := SwitchVariant(subset, "invalida", false); err == nil {
+		t.Fatalf("expected error for invalid variant")
+	}
+	rep := &Report{}
+	if err := RemoveBlock(filepath.Join(tmp, "missing.conf"), "#", false, rep); err != nil {
+		t.Fatalf("RemoveBlock missing file failed: %v", err)
+	}
+	if err := UpsertBlock(filepath.Join(tmp, "dry.conf"), "#", "theme = matiz-noite", true, rep); err != nil {
+		t.Fatalf("UpsertBlock dry-run failed: %v", err)
+	}
+
+	t.Setenv("HOME", home)
+	t.Setenv("XDG_CONFIG_HOME", cfgDir)
+	t.Setenv("PATH", t.TempDir())
+	if err := os.MkdirAll(filepath.Join(cfgDir, "rofi", "themes"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	detected := Detect(all)
+	if !detected["rofi"] {
+		t.Fatalf("expected rofi detected via dedicated ThemeDir")
+	}
+	if detected["tmux"] {
+		t.Fatalf("did not expect tmux detected just because $HOME exists")
+	}
+	if err := os.WriteFile(filepath.Join(home, ".tmux.conf"), []byte("# ok\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if !Detect(all)["tmux"] {
+		t.Fatalf("expected tmux detected when ~/.tmux.conf exists")
+	}
+	if _, err := Uninstall(subset, true); err != nil {
+		t.Fatalf("Uninstall dry-run failed: %v", err)
+	}
+	if err := RemoveBlock(filepath.Join(tmp, "dry.conf"), "#", true, rep); err != nil {
+		t.Fatalf("RemoveBlock dry-run failed: %v", err)
+	}
+}

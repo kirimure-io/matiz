@@ -78,3 +78,32 @@ func TestAuditDetectsViolationsAndLoadErrors(t *testing.T) {
 		t.Fatalf("expected non-empty audit report")
 	}
 }
+
+func TestVariantAccessorsAndLoadFromFile(t *testing.T) {
+	p, err := LoadDefault()
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := p.Variants["noite"]
+	if !v.IsDark() || v.PascalName() != "Noite" || v.Slug() != "matiz-noite" || v.DisplayName() == "" {
+		t.Fatalf("unexpected metadata for noite: dark=%v pascal=%q slug=%q display=%q", v.IsDark(), v.PascalName(), v.Slug(), v.DisplayName())
+	}
+	if v.BGHL() == "" || v.Border() == "" || v.BorderAccent() == "" || v.FGBright() == "" || v.Cursor() == "" || v.CursorText() == "" {
+		t.Fatalf("expected non-empty color accessors on noite")
+	}
+	if ansi := v.ANSIList(); len(ansi) != 16 {
+		t.Fatalf("expected 16 ANSI colors, got %d", len(ansi))
+	}
+	if b16 := v.Base16Slots(); len(b16) != 16 {
+		t.Fatalf("expected 16 Base16 slots, got %d", len(b16))
+	}
+	if b24 := v.Base24Slots(); len(b24) != 24 {
+		t.Fatalf("expected 24 Base24 slots, got %d", len(b24))
+	}
+	if p.Variants["dia"].IsDark() {
+		t.Fatalf("expected dia to be light")
+	}
+	if _, err := LoadFromFile("/nonexistent/matiz.toml"); err == nil {
+		t.Fatalf("expected error loading nonexistent file")
+	}
+}

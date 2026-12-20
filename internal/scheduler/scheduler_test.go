@@ -170,5 +170,37 @@ func TestDarwinAndWindowsSchedulerHelpers(t *testing.T) {
 		if _, err := uninstallWindows(false); err != nil {
 			t.Fatalf("uninstallWindows with stub failed: %v", err)
 		}
+
+		// Caminho de falha nos executáveis stubados
+		failDir := t.TempDir()
+		for _, name := range []string{"systemctl", "launchctl", "schtasks"} {
+			p := filepath.Join(failDir, name)
+			if err := os.WriteFile(p, []byte("#!/bin/sh\nexit 1\n"), 0o755); err != nil {
+				t.Fatal(err)
+			}
+		}
+		t.Setenv("PATH", failDir)
+		t.Setenv("HOME", t.TempDir())
+		t.Setenv("XDG_CONFIG_HOME", filepath.Join(t.TempDir(), ".config"))
+		if notes, err := installLinux(t.TempDir(), "/usr/bin/matiz", false); err != nil || !strings.Contains(strings.Join(notes, "\n"), "aviso:") {
+			t.Fatalf("expected warning note when systemctl fails, got %v, %v", notes, err)
+		}
+		if notes, err := installDarwin(t.TempDir(), "/usr/bin/matiz", false); err != nil || !strings.Contains(strings.Join(notes, "\n"), "aviso:") {
+			t.Fatalf("expected warning note when launchctl fails, got %v, %v", notes, err)
+		}
+		if _, err := installWindows(`C:\matiz.exe`, false); err == nil {
+			t.Fatalf("expected error when schtasks fails")
+		}
+		// Diretório pai é arquivo regular -> erro em MkdirAll
+		blocker := filepath.Join(t.TempDir(), "file")
+		if err := os.WriteFile(blocker, []byte("x"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := installLinux(blocker, "/usr/bin/matiz", false); err == nil {
+			t.Fatalf("expected error when linux systemd dir parent is a file")
+		}
+		if _, err := installDarwin(blocker, "/usr/bin/matiz", false); err == nil {
+			t.Fatalf("expected error when darwin LaunchAgents dir parent is a file")
+		}
 	}
 }
