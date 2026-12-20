@@ -147,7 +147,7 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 	fmt.Println()
 
 	// Agendamento e notificação de hidratação.
-	installTimer, err := pr.Confirm("Instalar timer nativo do SO (matiz solar a cada 5 min)?", true)
+	installTimer, err := pr.Confirm("Instalar timer nativo do SO (matiz sync a cada 5 min)?", true)
 	if err != nil {
 		return err
 	}

@@ -11,7 +11,7 @@ Set Padding 24
 Set Theme "Catppuccin Mocha"
 Set TypingSpeed 45ms
 
-Type "matiz solar --status"
+Type "matiz status"
 Enter
 Sleep 2s
 
@@ -19,7 +19,7 @@ Type "matiz audit | tail -n 12"
 Enter
 Sleep 2.5s
 
-Type "matiz solar --dry-run --log-level debug"
+Type "matiz sync --dry-run --log-level debug"
 Enter
 Sleep 2.5s
 

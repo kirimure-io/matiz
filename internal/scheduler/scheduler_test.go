@@ -10,7 +10,7 @@ import (
 
 func TestRenderTemplates(t *testing.T) {
 	svc := RenderSystemdService("/usr/local/bin/matiz")
-	if !strings.Contains(svc, `ExecStart="/usr/local/bin/matiz" solar`) {
+	if !strings.Contains(svc, `ExecStart="/usr/local/bin/matiz" sync`) {
 		t.Fatalf("service inválido:\n%s", svc)
 	}
 	tmr := RenderSystemdTimer()
@@ -26,7 +26,7 @@ func TestRenderTemplates(t *testing.T) {
 func TestRenderTemplatesContentsAndQuoting(t *testing.T) {
 	bin := `/home/user/my tools/matiz`
 	svc := RenderSystemdService(bin)
-	if !strings.Contains(svc, `ExecStart="/home/user/my tools/matiz" solar`) {
+	if !strings.Contains(svc, `ExecStart="/home/user/my tools/matiz" sync`) {
 		t.Fatalf("systemd service did not quote binary path with spaces:\n%s", svc)
 	}
 	if !strings.Contains(svc, "Type=oneshot") {
@@ -44,7 +44,7 @@ func TestRenderTemplatesContentsAndQuoting(t *testing.T) {
 	}
 
 	plist := RenderLaunchdPlist(bin)
-	for _, want := range []string{launchdLabel, "<integer>300</integer>", "<string>solar</string>", "<true/>"} {
+	for _, want := range []string{launchdLabel, "<integer>300</integer>", "<string>sync</string>", "<true/>"} {
 		if !strings.Contains(plist, want) {
 			t.Errorf("launchd plist missing %q:\n%s", want, plist)
 		}

@@ -1,4 +1,4 @@
-// Package scheduler gera, instala e remove o agendamento nativo do `matiz solar`
+// Package scheduler gera, instala e remove o agendamento nativo do `matiz sync`
 // (systemd --user no Linux, launchd no macOS, schtasks no Windows) — sem processo residente.
 package scheduler
 
@@ -27,7 +27,7 @@ func RenderSystemdService(binPath string) string {
 		"[Service]",
 		"Type=oneshot",
 		"PassEnvironment=DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DBUS_SESSION_BUS_ADDRESS",
-		fmt.Sprintf("ExecStart=%q solar", binPath),
+		fmt.Sprintf("ExecStart=%q sync", binPath),
 		"",
 	}, "\n")
 }
@@ -60,7 +60,7 @@ func RenderLaunchdPlist(binPath string) string {
   <key>ProgramArguments</key>
   <array>
     <string>%s</string>
-    <string>solar</string>
+    <string>sync</string>
   </array>
   <key>StartInterval</key>
   <integer>300</integer>
@@ -85,7 +85,7 @@ func Install(binPath string, dryRun bool) ([]string, error) {
 	case "windows":
 		return installWindows(binPath, dryRun)
 	default:
-		return []string{fmt.Sprintf("SO %s sem agendador automático; execute '%s solar' via cron.", runtime.GOOS, binPath)}, nil
+		return []string{fmt.Sprintf("SO %s sem agendador automático; execute '%s sync' via cron.", runtime.GOOS, binPath)}, nil
 	}
 }
 
@@ -136,7 +136,7 @@ func installLinux(home, binPath string, dryRun bool) ([]string, error) {
 			notes = append(notes, "timer ativado via systemctl --user")
 		}
 	} else {
-		notes = append(notes, "systemctl não encontrado; execute 'matiz solar' via cron a cada 5 min")
+		notes = append(notes, "systemctl não encontrado; execute 'matiz sync' via cron a cada 5 min")
 	}
 	return notes, nil
 }

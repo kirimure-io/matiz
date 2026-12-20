@@ -92,10 +92,14 @@ func cmdDoctor(args []string) error {
 			svcPath := filepath.Join(home, ".config", "systemd", "user", "matiz-solar.service")
 			tmrPath := filepath.Join(home, ".config", "systemd", "user", "matiz-solar.timer")
 			if data, err := os.ReadFile(svcPath); err == nil {
-				if strings.Contains(string(data), "PassEnvironment=") {
-					record("ok", "systemd service", svcPath)
-				} else {
+				content := string(data)
+				switch {
+				case !strings.Contains(content, " sync"):
+					record("warn", "systemd service", "ExecStart antigo (re-execute 'matiz install' para usar 'matiz sync')")
+				case !strings.Contains(content, "PassEnvironment="):
 					record("warn", "systemd service", "sem PassEnvironment= (re-execute 'matiz install' para atualizar)")
+				default:
+					record("ok", "systemd service", svcPath)
 				}
 			} else {
 				record("warn", "systemd service", "não encontrado (execute 'matiz install')")

@@ -62,7 +62,7 @@ EOF
   cat >> /tmp/run_matiz_tests.sh <<'EOF'
 echo "-> matiz version: $(matiz version)"
 matiz audit >/dev/null
-matiz solar --status >/dev/null
+matiz status >/dev/null
 matiz export --format alacritty --variant alvorada | grep -q "Matiz"
 matiz export --format ghostty --variant noite | grep -q "background"
 matiz completion bash | grep -q "_matiz_completions"

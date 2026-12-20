@@ -60,11 +60,11 @@ go build -o matiz ./cmd/matiz
 # Simular a instalação sem alterar nenhum arquivo
 ./matiz install --dry-run
 
-# Ver nascer/pôr do sol de hoje e a variante recomendada
-./matiz solar --status
+# Ver nascer/pôr do sol de hoje, variante ativa e convergência
+./matiz status
 
-# Executar reconciliação solar com log detalhado (ou configurar "log_level" no config.json)
-./matiz solar --dry-run --log-level debug
+# Reconciliar com config.json e horário solar (com log detalhado opcional)
+./matiz sync --dry-run --log-level debug
 
 # Aplicar uma variante imediatamente
 ./matiz apply noite

@@ -37,7 +37,10 @@ Remove temas instalados, blocos demarcados e o timer solar (preservando backups 
 .B apply \fIvariante\fR \fR[\fB--dry-run\fR] [\fB--no-notify\fR] [\fB--log-level\fR \fInível\fR]
 Aplica imediatamente uma das variantes (\fBalvorada\fR, \fBdia\fR, \fBentardecer\fR ou \fBnoite\fR).
 .TP
-.B solar \fR[\fB--status\fR] [\fB--json\fR] [\fB--no-notify\fR] [\fB--log-level\fR \fInível\fR] [\fB--dry-run\fR]
+.B status \fR[\fB--json\fR]
+Exibe variante ativa, recomendada, horários do nascer/pôr do sol, convergência e \fBlog_level\fR.
+.TP
+.B sync \fR[\fB--no-notify\fR] [\fB--log-level\fR \fInível\fR] [\fB--dry-run\fR]
 Reconcilia as ferramentas configuradas conforme o horário solar local e \fI~/.config/matiz/config.json\fR.
 .TP
 .B audit \fR[\fB--json\fR]
@@ -72,7 +75,7 @@ modo de instalação (\fBinstall_mode\fR), ferramentas ativas (\fBtools\fR), edi
 notificações (\fBnotify_hydration\fR), hook pós-troca (\fBon_switch\fR) e verbosidade (\fBlog_level\fR:
 \fBerror\fR, \fBwarn\fR, \fBinfo\fR ou \fBdebug\fR).
 .PP
-Quando \fBconfig.json\fR é alterado ou o binário é atualizado, a próxima execução de \fBmatiz solar\fR
+Quando \fBconfig.json\fR é alterado ou o binário é atualizado, a próxima execução de \fBmatiz sync\fR
 reconcilia automaticamente os temas e grava a assinatura em \fI~/.config/matiz/state.json\fR.
 .SH ARQUIVOS
 .TP
@@ -98,8 +101,8 @@ Repassadas via \fBPassEnvironment\fR ao serviço \fBsystemd --user\fR para notif
 .EX
 matiz install
 matiz apply noite
-matiz solar --status
-matiz solar --dry-run --log-level debug
+matiz status
+matiz sync --dry-run --log-level debug
 matiz export ghostty --variant alvorada
 matiz completion zsh
 matiz uninstall

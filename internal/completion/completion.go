@@ -13,7 +13,7 @@ var Shells = []string{"bash", "zsh", "fish", "powershell"}
 // Variants lista as 4 variantes circadianas.
 var Variants = []string{"alvorada", "dia", "entardecer", "noite"}
 
-// LogLevels lista os níveis de log aceitos por `matiz solar --log-level`.
+// LogLevels lista os níveis de log aceitos por `matiz sync --log-level` e `matiz apply --log-level`.
 var LogLevels = []string{"error", "warn", "info", "debug"}
 
 // ExportFormats lista os principais formatos aceitos por `matiz export --format`.
@@ -61,7 +61,7 @@ _matiz_completions() {
   cmd="${COMP_WORDS[1]:-}"
 
   if [[ ${COMP_CWORD} -eq 1 ]]; then
-    COMPREPLY=( $(compgen -W "install uninstall apply solar preview export doctor completion man audit build version help" -- "${cur}") )
+    COMPREPLY=( $(compgen -W "install uninstall apply status sync preview export doctor completion man audit build version help" -- "${cur}") )
     return 0
   fi
 
@@ -94,8 +94,11 @@ _matiz_completions() {
     apply)
       COMPREPLY=( $(compgen -W "%s --dry-run --no-notify --log-level" -- "${cur}") )
       ;;
-    solar)
-      COMPREPLY=( $(compgen -W "--status --json --no-notify --log-level --dry-run" -- "${cur}") )
+    status)
+      COMPREPLY=( $(compgen -W "--json" -- "${cur}") )
+      ;;
+    sync)
+      COMPREPLY=( $(compgen -W "--no-notify --log-level --dry-run" -- "${cur}") )
       ;;
     audit|doctor)
       COMPREPLY=( $(compgen -W "--json" -- "${cur}") )
@@ -131,7 +134,8 @@ _matiz() {
     'install:Instalador interativo TUI'
     'uninstall:Remove temas, blocos demarcados e timer solar'
     'apply:Aplica uma variante circadiana imediatamente'
-    'solar:Reconcilia as cores conforme o nascer e pôr do sol'
+    'status:Exibe variante ativa, horários do sol e convergência'
+    'sync:Reconcilia as ferramentas com config.json e o horário solar'
     'preview:Exibe prévia truecolor das 4 variantes circadianas'
     'export:Exporta um tema para stdout'
     'doctor:Diagnostica config, convergência, ferramentas e timer solar'
@@ -169,10 +173,12 @@ _matiz() {
             '--no-notify[Não exibe notificação ao trocar]' \
             '--log-level[Nível de log]:nível:(%s)'
           ;;
-        solar)
+        status)
           _arguments \
-            '--status[Exibe horários solares e variante atual]' \
-            '--json[Emite status em JSON]' \
+            '--json[Emite status em JSON]'
+          ;;
+        sync)
+          _arguments \
             '--no-notify[Não exibe notificação ao trocar]' \
             '--log-level[Nível de log do serviço]:nível:(%s)' \
             '--dry-run[Simula a troca sem alterar arquivos]'
@@ -216,7 +222,8 @@ func fishScript() string {
 		"complete -c matiz -n '__fish_use_subcommand' -a install -d 'Instalador interativo TUI'",
 		"complete -c matiz -n '__fish_use_subcommand' -a uninstall -d 'Remove temas, blocos e timer'",
 		"complete -c matiz -n '__fish_use_subcommand' -a apply -d 'Aplica uma variante imediatamente'",
-		"complete -c matiz -n '__fish_use_subcommand' -a solar -d 'Reconcilia as cores conforme o horário solar'",
+		"complete -c matiz -n '__fish_use_subcommand' -a status -d 'Exibe variante ativa e horários do sol'",
+		"complete -c matiz -n '__fish_use_subcommand' -a sync -d 'Reconcilia com config.json e horário solar'",
 		"complete -c matiz -n '__fish_use_subcommand' -a audit -d 'Executa verificações WCAG 2.1, OKLCH e OLED'",
 		"complete -c matiz -n '__fish_use_subcommand' -a doctor -d 'Diagnostica config, convergência e timer'",
 		"complete -c matiz -n '__fish_use_subcommand' -a preview -d 'Mostra prévia truecolor das 4 variantes'",
@@ -236,12 +243,11 @@ func fishScript() string {
 		"complete -c matiz -n '__fish_seen_subcommand_from apply' -l no-notify -d 'Não exibe notificação'",
 		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from apply' -l log-level -xa '%s' -d 'Nível de log'", strings.Join(LogLevels, " ")),
 		"",
-		"# solar",
-		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l status -d 'Exibe horários solares e variante atual'",
-		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l json -d 'Emite status em JSON'",
-		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l no-notify -d 'Não exibe notificação'",
-		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from solar' -l log-level -xa '%s' -d 'Nível de log'", strings.Join(LogLevels, " ")),
-		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l dry-run -d 'Simula sem alterar arquivos'",
+		"# status / sync",
+		"complete -c matiz -n '__fish_seen_subcommand_from status' -l json -d 'Emite status em JSON'",
+		"complete -c matiz -n '__fish_seen_subcommand_from sync' -l no-notify -d 'Não exibe notificação'",
+		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from sync' -l log-level -xa '%s' -d 'Nível de log'", strings.Join(LogLevels, " ")),
+		"complete -c matiz -n '__fish_seen_subcommand_from sync' -l dry-run -d 'Simula sem alterar arquivos'",
 		"",
 		"# audit / doctor",
 		"complete -c matiz -n '__fish_seen_subcommand_from audit' -l json -d 'Emite resultado em JSON'",
@@ -275,7 +281,7 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
     param($wordToComplete, $commandAst, $cursorPosition)
 
     $tokens = $commandAst.CommandElements | ForEach-Object { $_.Extent.Text }
-    $subcommands = @('install', 'uninstall', 'apply', 'solar', 'preview', 'export', 'doctor', 'completion', 'man', 'audit', 'build', 'version', 'help')
+    $subcommands = @('install', 'uninstall', 'apply', 'status', 'sync', 'preview', 'export', 'doctor', 'completion', 'man', 'audit', 'build', 'version', 'help')
     $variants = @(%s)
     $formats = @(%s)
     $shells = @(%s)
@@ -313,7 +319,8 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
         'install'    { @('--dry-run', '--themes-dir') }
         'uninstall'  { @('--dry-run') }
         'apply'      { $variants + @('--dry-run', '--no-notify', '--log-level') }
-        'solar'      { @('--status', '--json', '--no-notify', '--log-level', '--dry-run') }
+        'status'     { @('--json') }
+        'sync'       { @('--no-notify', '--log-level', '--dry-run') }
         'audit'      { @('--json') }
         'doctor'     { @('--json') }
         'build'      { @('--out') }

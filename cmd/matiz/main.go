@@ -54,8 +54,10 @@ func main() {
 		err = cmdUninstall(os.Args[2:])
 	case "apply":
 		err = cmdApply(os.Args[2:])
-	case "solar":
-		err = cmdSolar(os.Args[2:])
+	case "status":
+		err = cmdStatus(os.Args[2:])
+	case "sync":
+		err = cmdSync(os.Args[2:])
 	case "version", "-v", "--version":
 		fmt.Println(version)
 	case "help", "-h", "--help":
@@ -90,8 +92,10 @@ func printHelp() {
 	fmt.Fprintln(w, "  \tOpções: --dry-run")
 	fmt.Fprintln(w, "  apply <variante>\tAplica uma variante imediatamente (alvorada|dia|entardecer|noite)")
 	fmt.Fprintln(w, "  \tOpções: --dry-run, --no-notify, --log-level <nível>")
-	fmt.Fprintln(w, "  solar\tReconcilia as cores conforme o nascer/pôr do sol (100% offline)")
-	fmt.Fprintln(w, "  \tOpções: --status, --json, --no-notify, --log-level <nível>, --dry-run")
+	fmt.Fprintln(w, "  status\tExibe variante ativa, horários do sol, convergência e log_level")
+	fmt.Fprintln(w, "  \tOpções: --json")
+	fmt.Fprintln(w, "  sync\tReconcilia as ferramentas com config.json e o horário solar (100% offline)")
+	fmt.Fprintln(w, "  \tOpções: --dry-run, --no-notify, --log-level <nível>")
 	fmt.Fprintln(w, "  preview\tMostra uma prévia truecolor das 4 variantes no terminal")
 	fmt.Fprintln(w, "  export <ferramenta>\tExporta um tema para stdout (aceita --variant <variante>)")
 	fmt.Fprintln(w, "")
@@ -127,7 +131,7 @@ func cmdPreview() error {
 }
 
 func suggestCommand(input string) string {
-	candidates := []string{"install", "uninstall", "apply", "solar", "preview", "export", "doctor", "completion", "man", "audit", "build", "version", "help"}
+	candidates := []string{"install", "uninstall", "apply", "status", "sync", "preview", "export", "doctor", "completion", "man", "audit", "build", "version", "help"}
 	s := strings.ToLower(strings.TrimPrefix(strings.TrimPrefix(input, "--"), "-"))
 	best, bestDist := "", 3
 	for _, c := range candidates {
@@ -386,10 +390,74 @@ func runUninstall(dryRun bool) error {
 	return nil
 }
 
-func cmdSolar(args []string) error {
-	fs := flag.NewFlagSet("solar", flag.ContinueOnError)
-	status := fs.Bool("status", false, "exibe horários solares e variante atual")
-	asJSON := fs.Bool("json", false, "emite o status em JSON (use com --status)")
+func cmdStatus(args []string) error {
+	fs := flag.NewFlagSet("status", flag.ContinueOnError)
+	asJSON := fs.Bool("json", false, "emite o status em JSON")
+	if err := fs.Parse(args); err != nil {
+		if err == flag.ErrHelp {
+			return nil
+		}
+		return err
+	}
+
+	cfg, err := config.Load()
+	if err != nil {
+		return err
+	}
+	logLevel := config.NormalizeLogLevel(cfg.LogLevel)
+	now := time.Now()
+	info := solar.CurrentPeriod(now, cfg.Location.Latitude, cfg.Location.Longitude)
+	current := config.ReadCurrent()
+	cfgHash := config.ConfigHash(version, cfg)
+	s := info.Schedule
+	st, _ := config.LoadState()
+	converged := st.ConfigHash == cfgHash && st.LastApplied == info.Variant && current == info.Variant
+
+	if *asJSON {
+		payload := map[string]any{
+			"location":       cfg.Location,
+			"timestamp":      now.Format(time.RFC3339),
+			"sunrise":        s.Sunrise.Format("15:04"),
+			"sunset":         s.Sunset.Format("15:04"),
+			"recommended":    info.Variant,
+			"current":        current,
+			"last_applied":   st.LastApplied,
+			"config_hash":    cfgHash,
+			"converged":      converged,
+			"log_level":      logLevel,
+			"polar_fallback": s.PolarFallback,
+		}
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		return enc.Encode(payload)
+	}
+
+	fmt.Printf("Matiz Status — %s (%.4f, %.4f)\n", cfg.Location.Name, cfg.Location.Latitude, cfg.Location.Longitude)
+	fmt.Printf("  Agora            : %s\n", now.Format("2006-01-02 15:04"))
+	fmt.Printf("  Nascer do sol    : %s\n", s.Sunrise.Format("15:04"))
+	fmt.Printf("  Pôr do sol       : %s\n", s.Sunset.Format("15:04"))
+	fmt.Printf("  Alvorada         : %s – %s\n", s.AlvoradaStart.Format("15:04"), s.DiaStart.Format("15:04"))
+	fmt.Printf("  Dia              : %s – %s\n", s.DiaStart.Format("15:04"), s.EntardecerStart.Format("15:04"))
+	fmt.Printf("  Entardecer       : %s – %s\n", s.EntardecerStart.Format("15:04"), s.NoiteStart.Format("15:04"))
+	fmt.Printf("  Noite            : %s – %s\n", s.NoiteStart.Format("15:04"), s.AlvoradaStart.Format("15:04"))
+	fmt.Printf("  Recomendada      : %s\n", info.Variant)
+	if current != "" {
+		fmt.Printf("  Ativa (current)  : %s\n", current)
+	}
+	if st.LastApplied != "" {
+		fmt.Printf("  Estado (state)   : %s (convergido: %t)\n", st.LastApplied, converged)
+	} else {
+		fmt.Printf("  Estado (state)   : não reconciliado\n")
+	}
+	fmt.Printf("  Log level        : %s\n", logLevel)
+	if s.PolarFallback {
+		fmt.Println("  Nota             : latitude polar extrema (fallback 06:00/18:00)")
+	}
+	return nil
+}
+
+func cmdSync(args []string) error {
+	fs := flag.NewFlagSet("sync", flag.ContinueOnError)
 	noNotify := fs.Bool("no-notify", false, "não exibe notificação de hidratação")
 	logLevelFlag := fs.String("log-level", "", "nível de log (error|warn|info|debug); sobrescreve config.json")
 	dryRun := fs.Bool("dry-run", false, "simula a troca sem alterar arquivos")
@@ -412,54 +480,7 @@ func cmdSolar(args []string) error {
 	now := time.Now()
 	info := solar.CurrentPeriod(now, cfg.Location.Latitude, cfg.Location.Longitude)
 	current := config.ReadCurrent()
-
 	cfgHash := config.ConfigHash(version, cfg)
-
-	if *status {
-		s := info.Schedule
-		st, _ := config.LoadState()
-		converged := st.ConfigHash == cfgHash && st.LastApplied == info.Variant && current == info.Variant
-		if *asJSON {
-			payload := map[string]any{
-				"location":       cfg.Location,
-				"timestamp":      now.Format(time.RFC3339),
-				"sunrise":        s.Sunrise.Format("15:04"),
-				"sunset":         s.Sunset.Format("15:04"),
-				"recommended":    info.Variant,
-				"current":        current,
-				"last_applied":   st.LastApplied,
-				"config_hash":    cfgHash,
-				"converged":      converged,
-				"log_level":      logLevel,
-				"polar_fallback": s.PolarFallback,
-			}
-			enc := json.NewEncoder(os.Stdout)
-			enc.SetIndent("", "  ")
-			return enc.Encode(payload)
-		}
-		fmt.Printf("Matiz Solar — %s (%.4f, %.4f)\n", cfg.Location.Name, cfg.Location.Latitude, cfg.Location.Longitude)
-		fmt.Printf("  Agora            : %s\n", now.Format("2006-01-02 15:04"))
-		fmt.Printf("  Nascer do sol    : %s\n", s.Sunrise.Format("15:04"))
-		fmt.Printf("  Pôr do sol       : %s\n", s.Sunset.Format("15:04"))
-		fmt.Printf("  Alvorada         : %s – %s\n", s.AlvoradaStart.Format("15:04"), s.DiaStart.Format("15:04"))
-		fmt.Printf("  Dia              : %s – %s\n", s.DiaStart.Format("15:04"), s.EntardecerStart.Format("15:04"))
-		fmt.Printf("  Entardecer       : %s – %s\n", s.EntardecerStart.Format("15:04"), s.NoiteStart.Format("15:04"))
-		fmt.Printf("  Noite            : %s – %s\n", s.NoiteStart.Format("15:04"), s.AlvoradaStart.Format("15:04"))
-		fmt.Printf("  Recomendada      : %s\n", info.Variant)
-		if current != "" {
-			fmt.Printf("  Ativa (current)  : %s\n", current)
-		}
-		if st.LastApplied != "" {
-			fmt.Printf("  Estado (state)   : %s (convergido: %t)\n", st.LastApplied, converged)
-		} else {
-			fmt.Printf("  Estado (state)   : não reconciliado\n")
-		}
-		fmt.Printf("  Log level        : %s\n", logLevel)
-		if s.PolarFallback {
-			fmt.Println("  Nota             : latitude polar extrema (fallback 06:00/18:00)")
-		}
-		return nil
-	}
 
 	solarLog(logLevel, "debug", "local=%q (%.4f, %.4f) nascer=%s por=%s periodo=%s",
 		cfg.Location.Name, cfg.Location.Latitude, cfg.Location.Longitude,

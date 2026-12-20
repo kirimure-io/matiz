@@ -11,7 +11,7 @@ func TestGenerateAllShells(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Generate(%q) erro: %v", sh, err)
 		}
-		for _, must := range []string{"install", "solar", "audit", "build", "export", "completion", "alvorada", "noite"} {
+		for _, must := range []string{"install", "status", "sync", "audit", "build", "export", "completion", "alvorada", "noite"} {
 			if !strings.Contains(out, must) {
 				t.Fatalf("script %s não contém %q", sh, must)
 			}
@@ -27,10 +27,10 @@ func TestGenerateShellsAndErrors(t *testing.T) {
 		name     string
 		contains []string
 	}{
-		{"bash", []string{"_matiz_completions", "complete -F", "install", "solar", "audit", "build", "export", "completion", "version", "help", "alvorada", "dia", "entardecer", "noite"}},
-		{"zsh", []string{"#compdef matiz", "_matiz", "install", "solar", "audit", "build", "export", "completion", "version", "help", "alvorada", "dia", "entardecer", "noite"}},
-		{"fish", []string{"complete -c matiz", "install", "solar", "audit", "build", "export", "completion", "version", "help"}},
-		{"powershell", []string{"Register-ArgumentCompleter", "matiz", "install", "solar", "audit", "build", "export", "completion", "version", "help"}},
+		{"bash", []string{"_matiz_completions", "complete -F", "install", "status", "sync", "audit", "build", "export", "completion", "version", "help", "alvorada", "dia", "entardecer", "noite"}},
+		{"zsh", []string{"#compdef matiz", "_matiz", "install", "status", "sync", "audit", "build", "export", "completion", "version", "help", "alvorada", "dia", "entardecer", "noite"}},
+		{"fish", []string{"complete -c matiz", "install", "status", "sync", "audit", "build", "export", "completion", "version", "help"}},
+		{"powershell", []string{"Register-ArgumentCompleter", "matiz", "install", "status", "sync", "audit", "build", "export", "completion", "version", "help"}},
 	}
 
 	for _, tc := range shells {

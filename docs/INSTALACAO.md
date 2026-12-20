@@ -269,7 +269,7 @@ Importe `themes/web/tailwind.css` no seu CSS principal após `@import "tailwindc
 
 O `matiz install` salva suas preferências em `~/.config/matiz/config.json` e ativa um timer periódico (`matiz-solar.timer` no Linux via `systemd --user`).
 
-A cada execução, o `matiz solar` opera em modo de **reconciliação declarativa**: se você editar o `config.json` (por exemplo, adicionando `"plasma6"` ou outra ferramenta) ou atualizar o binário do Matiz, o daemon detecta a mudança e reaplica o tema automaticamente.
+A cada execução, o `matiz sync` opera em modo de **reconciliação declarativa**: se você editar o `config.json` (por exemplo, adicionando `"plasma6"` ou outra ferramenta) ou atualizar o binário do Matiz, o daemon detecta a mudança e reaplica o tema automaticamente.
 
 ### Níveis de log (`log_level`)
 Você pode controlar a verbosidade do serviço em `~/.config/matiz/config.json` com o campo `log_level`:
@@ -290,7 +290,7 @@ Exemplo de `config.json`:
 
 Você também pode sobrescrever pontualmente pela linha de comando e inspecionar os logs do serviço:
 ```bash
-matiz solar --dry-run --log-level debug
+matiz sync --dry-run --log-level debug
 journalctl --user -u matiz-solar.service -n 30 --no-pager
 ```
 

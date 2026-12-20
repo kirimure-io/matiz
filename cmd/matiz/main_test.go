@@ -20,8 +20,8 @@ func TestRunSolarReconcileAndConverge(t *testing.T) {
 	}
 
 	// 1. Primeira execução reconcilia e grava state.json com ConfigHash.
-	if err := cmdSolar([]string{"--no-notify"}); err != nil {
-		t.Fatalf("first cmdSolar failed: %v", err)
+	if err := cmdSync([]string{"--no-notify"}); err != nil {
+		t.Fatalf("first cmdSync failed: %v", err)
 	}
 	st, err := config.LoadState()
 	if err != nil {
@@ -35,16 +35,16 @@ func TestRunSolarReconcileAndConverge(t *testing.T) {
 	}
 
 	// 2. Segunda execução com mesma config e janela deve convergir sem erro.
-	if err := cmdSolar([]string{"--no-notify", "--log-level", "debug"}); err != nil {
-		t.Fatalf("converged cmdSolar failed: %v", err)
+	if err := cmdSync([]string{"--no-notify", "--log-level", "debug"}); err != nil {
+		t.Fatalf("converged cmdSync failed: %v", err)
 	}
 
-	// 3. --status e --status --json não devem falhar.
-	if err := cmdSolar([]string{"--status"}); err != nil {
-		t.Fatalf("cmdSolar --status failed: %v", err)
+	// 3. status e status --json não devem falhar.
+	if err := cmdStatus(nil); err != nil {
+		t.Fatalf("cmdStatus failed: %v", err)
 	}
-	if err := cmdSolar([]string{"--status", "--json"}); err != nil {
-		t.Fatalf("cmdSolar --status --json failed: %v", err)
+	if err := cmdStatus([]string{"--json"}); err != nil {
+		t.Fatalf("cmdStatus --json failed: %v", err)
 	}
 
 	// 4. apply deve forçar variante solicitada.
@@ -87,8 +87,11 @@ func TestOtherCommandsAndDoctor(t *testing.T) {
 	if err := cmdPreview(); err != nil {
 		t.Fatalf("cmdPreview failed: %v", err)
 	}
-	if got := suggestCommand("soral"); got != "solar" {
-		t.Fatalf("suggestCommand(soral) = %q, want solar", got)
+	if got := suggestCommand("sats"); got != "status" {
+		t.Fatalf("suggestCommand(sats) = %q, want status", got)
+	}
+	if got := suggestCommand("snyc"); got != "sync" {
+		t.Fatalf("suggestCommand(snyc) = %q, want sync", got)
 	}
 	if got := suggestCommand("doctr"); got != "doctor" {
 		t.Fatalf("suggestCommand(doctr) = %q, want doctor", got)
