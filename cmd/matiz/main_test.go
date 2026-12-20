@@ -39,9 +39,12 @@ func TestRunSolarReconcileAndConverge(t *testing.T) {
 		t.Fatalf("converged cmdSolar failed: %v", err)
 	}
 
-	// 3. --status não deve falhar.
+	// 3. --status e --status --json não devem falhar.
 	if err := cmdSolar([]string{"--status"}); err != nil {
 		t.Fatalf("cmdSolar --status failed: %v", err)
+	}
+	if err := cmdSolar([]string{"--status", "--json"}); err != nil {
+		t.Fatalf("cmdSolar --status --json failed: %v", err)
 	}
 
 	// 4. --apply deve forçar variante solicitada.
@@ -50,5 +53,26 @@ func TestRunSolarReconcileAndConverge(t *testing.T) {
 	}
 	if cur := config.ReadCurrent(); cur != "alvorada" {
 		t.Fatalf("expected current=alvorada after --apply, got %q", cur)
+	}
+}
+
+func TestOtherCommandsAndDoctor(t *testing.T) {
+	tmp := t.TempDir()
+	t.Setenv("HOME", tmp)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(tmp, ".config"))
+
+	printHelp()
+
+	if err := cmdAudit([]string{"--json"}); err != nil {
+		t.Fatalf("cmdAudit --json failed: %v", err)
+	}
+	if err := cmdExport([]string{"--format", "ghostty", "--variant", "noite"}); err != nil {
+		t.Fatalf("cmdExport failed: %v", err)
+	}
+	if err := cmdCompletion([]string{"zsh"}); err != nil {
+		t.Fatalf("cmdCompletion zsh failed: %v", err)
+	}
+	if err := cmdDoctor(); err != nil {
+		t.Fatalf("cmdDoctor failed: %v", err)
 	}
 }

@@ -3,6 +3,7 @@
 package main
 
 import (
+	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
@@ -34,13 +35,15 @@ func main() {
 	var err error
 	switch os.Args[1] {
 	case "audit":
-		err = cmdAudit()
+		err = cmdAudit(os.Args[2:])
 	case "build":
 		err = cmdBuild(os.Args[2:])
 	case "export":
 		err = cmdExport(os.Args[2:])
 	case "completion":
 		err = cmdCompletion(os.Args[2:])
+	case "doctor":
+		err = cmdDoctor()
 	case "man":
 		fmt.Print(manpage.Generate(version))
 	case "install":
@@ -74,8 +77,10 @@ func printHelp() {
 	fmt.Fprintln(w, "  install\tInstalador interativo TUI (4 variantes + localidade + timer solar)")
 	fmt.Fprintln(w, "  \tOpções: --dry-run, --uninstall, --themes-dir <caminho>")
 	fmt.Fprintln(w, "  solar\tAjusta as cores conforme o nascer/pôr do sol (100% offline)")
-	fmt.Fprintln(w, "  \tOpções: --status, --apply <variante>, --no-notify, --log-level <nível>, --dry-run")
+	fmt.Fprintln(w, "  \tOpções: --status, --json, --apply <variante>, --no-notify, --log-level <nível>, --dry-run")
 	fmt.Fprintln(w, "  audit\tExecuta as 64 verificações de WCAG 2.1, OKLCH e ergonomia OLED")
+	fmt.Fprintln(w, "  \tOpções: --json")
+	fmt.Fprintln(w, "  doctor\tDiagnostica config, convergência, ferramentas, timer e sessão gráfica")
 	fmt.Fprintln(w, "  build\tGera os 246 arquivos em themes/ e docs/ (index.html, ciencia.html e favicon.svg)")
 	fmt.Fprintln(w, "  \tOpções: --out <diretório> (padrão: .)")
 	fmt.Fprintln(w, "  export\tExporta um formato/variante específico para stdout")
@@ -87,13 +92,43 @@ func printHelp() {
 	_ = w.Flush()
 }
 
-func cmdAudit() error {
+func cmdAudit(args []string) error {
+	fs := flag.NewFlagSet("audit", flag.ContinueOnError)
+	asJSON := fs.Bool("json", false, "emite o resultado em JSON")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
 	pal, err := palette.LoadDefault()
 	if err != nil {
 		return err
 	}
 	ok, results := palette.AuditPalette(pal)
-	fmt.Println(palette.FormatReport(results))
+	if *asJSON {
+		passed := 0
+		for _, r := range results {
+			if r.Passed {
+				passed++
+			}
+		}
+		payload := struct {
+			OK      bool                   `json:"ok"`
+			Passed  int                    `json:"passed"`
+			Total   int                    `json:"total"`
+			Results []palette.CheckResult  `json:"results"`
+		}{
+			OK:      ok,
+			Passed:  passed,
+			Total:   len(results),
+			Results: results,
+		}
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		if err := enc.Encode(payload); err != nil {
+			return err
+		}
+	} else {
+		fmt.Println(palette.FormatReport(results))
+	}
 	if !ok {
 		os.Exit(1)
 	}
@@ -223,6 +258,7 @@ func runUninstall(dryRun bool) error {
 func cmdSolar(args []string) error {
 	fs := flag.NewFlagSet("solar", flag.ContinueOnError)
 	status := fs.Bool("status", false, "exibe horários solares e variante atual")
+	asJSON := fs.Bool("json", false, "emite o status em JSON (use com --status)")
 	applyVar := fs.String("apply", "", "força aplicação de uma variante (alvorada|dia|entardecer|noite)")
 	noNotify := fs.Bool("no-notify", false, "não exibe notificação de hidratação")
 	logLevelFlag := fs.String("log-level", "", "nível de log (error|warn|info|debug); sobrescreve config.json")
@@ -253,6 +289,24 @@ func cmdSolar(args []string) error {
 		s := info.Schedule
 		st, _ := config.LoadState()
 		converged := st.ConfigHash == cfgHash && st.LastApplied == info.Variant && current == info.Variant
+		if *asJSON {
+			payload := map[string]any{
+				"location":       cfg.Location,
+				"timestamp":      now.Format(time.RFC3339),
+				"sunrise":        s.Sunrise.Format("15:04"),
+				"sunset":         s.Sunset.Format("15:04"),
+				"recommended":    info.Variant,
+				"current":        current,
+				"last_applied":   st.LastApplied,
+				"config_hash":    cfgHash,
+				"converged":      converged,
+				"log_level":      logLevel,
+				"polar_fallback": s.PolarFallback,
+			}
+			enc := json.NewEncoder(os.Stdout)
+			enc.SetIndent("", "  ")
+			return enc.Encode(payload)
+		}
 		fmt.Printf("Matiz Solar — %s (%.4f, %.4f)\n", cfg.Location.Name, cfg.Location.Latitude, cfg.Location.Longitude)
 		fmt.Printf("  Agora            : %s\n", now.Format("2006-01-02 15:04"))
 		fmt.Printf("  Nascer do sol    : %s\n", s.Sunrise.Format("15:04"))
