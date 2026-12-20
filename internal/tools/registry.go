@@ -16,11 +16,12 @@ import (
 type Tool struct {
 	ID            string
 	Name          string
-	Category      string // Terminal | Editor | CLI / TUI
-	Binary        string // usado na detecção apenas após consentimento
-	ConfigFile    string // caminho absoluto da config pessoal (opcional)
-	ThemeDir      string // diretório de destino dos arquivos de tema
-	SupportsBlock bool   // true se aceita bloco demarcado seguro # >>> matiz >>>
+	Category      string   // Terminal | Shell | Editor | CLI / TUI | Apps | Desktop
+	Binary        string   // usado na detecção apenas após consentimento
+	AltBinaries   []string // nomes alternativos do binário (ex.: batcat no Debian)
+	ConfigFile    string   // caminho absoluto da config pessoal (opcional)
+	ThemeDir      string   // diretório de destino dos arquivos de tema
+	SupportsBlock bool     // true se aceita bloco demarcado seguro # >>> matiz >>>
 	ThemeFiles    func(v string) string
 	BlockFn       func(variant, destThemeDir string) string
 	HintFn        func(variant, destThemeDir string) string
@@ -100,6 +101,7 @@ func All(home, configDir string) []Tool {
 			Name:          "WezTerm",
 			Category:      "Terminal",
 			Binary:        "wezterm",
+			AltBinaries:   []string{"wezterm-gui"},
 			ConfigFile:    filepath.Join(configDir, "wezterm", "wezterm.lua"),
 			ThemeDir:      filepath.Join(configDir, "wezterm", "colors"),
 			SupportsBlock: false,
@@ -171,6 +173,7 @@ func All(home, configDir string) []Tool {
 			Name:          "Helix",
 			Category:      "Editor",
 			Binary:        "hx",
+			AltBinaries:   []string{"helix"},
 			ConfigFile:    filepath.Join(configDir, "helix", "config.toml"),
 			ThemeDir:      filepath.Join(configDir, "helix", "themes"),
 			SupportsBlock: true,
@@ -203,6 +206,7 @@ func All(home, configDir string) []Tool {
 			Name:     "VS Code",
 			Category: "Editor",
 			Binary:   "code",
+			AltBinaries: []string{"code-insiders", "codium", "vscodium"},
 			ThemeDir: filepath.Join(home, ".vscode", "extensions", "matiz-0.1.0"),
 			HintFn: func(variant, _ string) string {
 				return fmt.Sprintf("Reinicie o VS Code e escolha 'Matiz %s' em Color Theme.", pascal(variant))
@@ -247,6 +251,7 @@ func All(home, configDir string) []Tool {
 			Name:     "bat",
 			Category: "CLI / TUI",
 			Binary:   "bat",
+			AltBinaries: []string{"batcat"},
 			ThemeDir: filepath.Join(configDir, "bat", "themes"),
 			ThemeFiles: func(v string) string {
 				return "cli/bat/Matiz" + pascal(v) + ".tmTheme"
@@ -260,6 +265,7 @@ func All(home, configDir string) []Tool {
 			Name:          "git-delta",
 			Category:      "CLI / TUI",
 			Binary:        "delta",
+			AltBinaries:   []string{"git-delta"},
 			ConfigFile:    filepath.Join(home, ".gitconfig"),
 			ThemeDir:      filepath.Join(configDir, "matiz", "delta"),
 			SupportsBlock: true,
@@ -357,6 +363,271 @@ func All(home, configDir string) []Tool {
 			HintFn: func(variant, _ string) string {
 				return fmt.Sprintf("Aplique com: plasma-apply-colorscheme Matiz%s (ou em Configurações do Sistema → Cores e Temas).", pascal(variant))
 			},
+		},
+		// ── Terminais adicionais ────────────────────────────────────────────────
+		{
+			ID:         "terminator",
+			Name:       "Terminator",
+			Category:   "Terminal",
+			Binary:     "terminator",
+			ThemeDir:   filepath.Join(configDir, "terminator", "themes"),
+			ThemeFiles: variants("terminals/terminator", ".conf"),
+			HintFn: func(variant, dest string) string {
+				return fmt.Sprintf("Inclua o trecho de %s no seu ~/.config/terminator/config.", filepath.Join(dest, "matiz-"+variant+".conf"))
+			},
+		},
+		{
+			ID:         "termux",
+			Name:       "Termux",
+			Category:   "Terminal",
+			Binary:     "termux-info",
+			ThemeDir:   filepath.Join(home, ".termux", "matiz"),
+			ThemeFiles: variants("terminals/termux", ".properties"),
+			HintFn: func(variant, dest string) string {
+				return fmt.Sprintf("Copie %s para ~/.termux/colors.properties e execute 'termux-reload-settings'.", filepath.Join(dest, "matiz-"+variant+".properties"))
+			},
+		},
+		// ── Shells ──────────────────────────────────────────────────────────────
+		{
+			ID:         "fish",
+			Name:       "Fish",
+			Category:   "Shell",
+			Binary:     "fish",
+			ThemeDir:   filepath.Join(configDir, "fish", "themes"),
+			ThemeFiles: variants("shells/fish", ".theme"),
+			HintFn: func(variant, _ string) string {
+				return fmt.Sprintf("Ative com: fish_config theme save \"Matiz %s\"", pascal(variant))
+			},
+		},
+		{
+			ID:         "zsh",
+			Name:       "Zsh (syntax)",
+			Category:   "Shell",
+			Binary:     "zsh",
+			ThemeDir:   filepath.Join(configDir, "zsh", "themes"),
+			ThemeFiles: variants("shells/zsh", ".zsh"),
+			HintFn: func(variant, dest string) string {
+				return fmt.Sprintf("Adicione ao ~/.zshrc: source %s", filepath.Join(dest, "matiz-"+variant+".zsh"))
+			},
+		},
+		{
+			ID:         "oh-my-posh",
+			Name:       "Oh My Posh",
+			Category:   "Shell",
+			Binary:     "oh-my-posh",
+			ThemeDir:   filepath.Join(configDir, "oh-my-posh", "themes"),
+			ThemeFiles: variants("shells/oh-my-posh", ".omp.json"),
+			HintFn: func(variant, dest string) string {
+				return fmt.Sprintf("Use '--config %s' ao inicializar oh-my-posh.", filepath.Join(dest, "matiz-"+variant+".omp.json"))
+			},
+		},
+		// ── Editores e IDEs adicionais ──────────────────────────────────────────
+		{
+			ID:         "vim",
+			Name:       "Vim",
+			Category:   "Editor",
+			Binary:     "vim",
+			ThemeDir:   filepath.Join(home, ".vim", "colors"),
+			ThemeFiles: variants("editors/vim/colors", ".vim"),
+			HintFn: func(variant, _ string) string {
+				return fmt.Sprintf("Adicione ao ~/.vimrc: colorscheme matiz-%s", variant)
+			},
+		},
+		{
+			ID:       "emacs",
+			Name:     "Emacs",
+			Category: "Editor",
+			Binary:   "emacs",
+			ThemeDir: filepath.Join(configDir, "emacs", "themes"),
+			ThemeFiles: func(v string) string {
+				return "editors/emacs/matiz-" + v + "-theme.el"
+			},
+			HintFn: func(variant, dest string) string {
+				return fmt.Sprintf("Adicione %s a custom-theme-load-path e carregue 'matiz-%s.", dest, variant)
+			},
+		},
+		{
+			ID:          "sublime-text",
+			Name:        "Sublime Text",
+			Category:    "Editor",
+			Binary:      "subl",
+			AltBinaries: []string{"sublime_text"},
+			ThemeDir:    filepath.Join(configDir, "sublime-text", "Packages", "User"),
+			ThemeFiles: func(v string) string {
+				return "editors/sublime-text/Matiz" + pascal(v) + ".sublime-color-scheme"
+			},
+			HintFn: func(variant, _ string) string {
+				return fmt.Sprintf("Selecione 'Matiz%s' em UI: Select Color Scheme.", pascal(variant))
+			},
+		},
+		{
+			ID:         "kate",
+			Name:       "Kate",
+			Category:   "Editor",
+			Binary:     "kate",
+			ThemeDir:   filepath.Join(localData, "org.kde.syntax-highlighting", "themes"),
+			ThemeFiles: variants("editors/kate", ".theme"),
+			HintFn: func(variant, _ string) string {
+				return fmt.Sprintf("Selecione 'Matiz %s' em Configurações → Fontes e Cores.", pascal(variant))
+			},
+		},
+		{
+			ID:         "geany",
+			Name:       "Geany",
+			Category:   "Editor",
+			Binary:     "geany",
+			ThemeDir:   filepath.Join(configDir, "geany", "colorschemes"),
+			ThemeFiles: variants("editors/geany", ".conf"),
+			HintFn: func(variant, _ string) string {
+				return fmt.Sprintf("Selecione 'Matiz %s' em Exibir → Mudar Esquema de Cores.", pascal(variant))
+			},
+		},
+		// ── CLI / TUI adicionais ────────────────────────────────────────────────
+		{
+			ID:         "yazi",
+			Name:       "Yazi",
+			Category:   "CLI / TUI",
+			Binary:     "yazi",
+			ThemeDir:   filepath.Join(configDir, "yazi", "themes"),
+			ThemeFiles: variants("cli/yazi", ".toml"),
+			HintFn: func(variant, dest string) string {
+				return fmt.Sprintf("Copie %s para ~/.config/yazi/theme.toml.", filepath.Join(dest, "matiz-"+variant+".toml"))
+			},
+		},
+		{
+			ID:         "zellij",
+			Name:       "Zellij",
+			Category:   "CLI / TUI",
+			Binary:     "zellij",
+			ThemeDir:   filepath.Join(configDir, "zellij", "themes"),
+			ThemeFiles: variants("cli/zellij", ".kdl"),
+			HintFn: func(variant, _ string) string {
+				return fmt.Sprintf("No ~/.config/zellij/config.kdl, defina: theme \"matiz-%s\"", variant)
+			},
+		},
+		// ── Desktop Linux ───────────────────────────────────────────────────────
+		{
+			ID:         "rofi",
+			Name:       "Rofi",
+			Category:   "Desktop",
+			Binary:     "rofi",
+			ThemeDir:   filepath.Join(configDir, "rofi", "themes"),
+			ThemeFiles: variants("desktop/rofi", ".rasi"),
+		},
+		{
+			ID:         "fuzzel",
+			Name:       "Fuzzel",
+			Category:   "Desktop",
+			Binary:     "fuzzel",
+			ThemeDir:   filepath.Join(configDir, "fuzzel", "themes"),
+			ThemeFiles: variants("desktop/fuzzel", ".ini"),
+		},
+		{
+			ID:         "wofi",
+			Name:       "Wofi",
+			Category:   "Desktop",
+			Binary:     "wofi",
+			ThemeDir:   filepath.Join(configDir, "wofi", "themes"),
+			ThemeFiles: variants("desktop/wofi", ".css"),
+		},
+		{
+			ID:         "waybar",
+			Name:       "Waybar",
+			Category:   "Desktop",
+			Binary:     "waybar",
+			ThemeDir:   filepath.Join(configDir, "waybar", "themes"),
+			ThemeFiles: variants("desktop/waybar", ".css"),
+		},
+		{
+			ID:         "polybar",
+			Name:       "Polybar",
+			Category:   "Desktop",
+			Binary:     "polybar",
+			ThemeDir:   filepath.Join(configDir, "polybar", "themes"),
+			ThemeFiles: variants("desktop/polybar", ".ini"),
+		},
+		{
+			ID:         "i3",
+			Name:       "i3",
+			Category:   "Desktop",
+			Binary:     "i3",
+			ThemeDir:   filepath.Join(configDir, "i3", "themes"),
+			ThemeFiles: variants("desktop/i3", ".conf"),
+		},
+		{
+			ID:         "sway",
+			Name:       "Sway",
+			Category:   "Desktop",
+			Binary:     "sway",
+			ThemeDir:   filepath.Join(configDir, "sway", "themes"),
+			ThemeFiles: variants("desktop/sway", ".conf"),
+		},
+		{
+			ID:         "hyprland",
+			Name:       "Hyprland",
+			Category:   "Desktop",
+			Binary:     "Hyprland",
+			AltBinaries: []string{"hyprland"},
+			ThemeDir:   filepath.Join(configDir, "hypr", "themes"),
+			ThemeFiles: variants("desktop/hyprland", ".conf"),
+		},
+		{
+			ID:         "dunst",
+			Name:       "Dunst",
+			Category:   "Desktop",
+			Binary:     "dunst",
+			ThemeDir:   filepath.Join(configDir, "dunst", "themes"),
+			ThemeFiles: variants("desktop/dunst", ".conf"),
+		},
+		{
+			ID:         "mako",
+			Name:       "Mako",
+			Category:   "Desktop",
+			Binary:     "mako",
+			ThemeDir:   filepath.Join(configDir, "mako", "themes"),
+			ThemeFiles: variants("desktop/mako", ".conf"),
+		},
+		{
+			ID:         "gtk",
+			Name:       "GTK 3/4",
+			Category:   "Desktop",
+			ThemeDir:   filepath.Join(configDir, "gtk-3.0", "themes"),
+			ThemeFiles: variants("desktop/gtk", ".css"),
+		},
+		// ── Apps & Comunicação ──────────────────────────────────────────────────
+		{
+			ID:         "obsidian",
+			Name:       "Obsidian",
+			Category:   "Apps",
+			Binary:     "obsidian",
+			ThemeDir:   filepath.Join(configDir, "obsidian", "snippets"),
+			ThemeFiles: variants("apps/obsidian", ".css"),
+		},
+		{
+			ID:         "typora",
+			Name:       "Typora",
+			Category:   "Apps",
+			Binary:     "typora",
+			ThemeDir:   filepath.Join(configDir, "Typora", "themes"),
+			ThemeFiles: variants("apps/typora", ".css"),
+		},
+		{
+			ID:          "discord",
+			Name:        "Discord",
+			Category:    "Apps",
+			Binary:      "discord",
+			AltBinaries: []string{"vesktop"},
+			ThemeDir:    filepath.Join(configDir, "vesktop", "themes"),
+			ThemeFiles:  variants("apps/discord", ".theme.css"),
+		},
+		{
+			ID:          "telegram",
+			Name:        "Telegram",
+			Category:    "Apps",
+			Binary:      "telegram-desktop",
+			AltBinaries: []string{"Telegram"},
+			ThemeDir:    filepath.Join(localData, "TelegramDesktop", "themes"),
+			ThemeFiles:  variants("apps/telegram", ".tdesktop-theme"),
 		},
 	}
 }

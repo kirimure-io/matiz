@@ -4,31 +4,84 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 )
 
-// Detect identifica quais ferramentas estão instaladas no sistema.
-// Só deve ser chamada após consentimento explícito do usuário.
+// Detect verifica quais ferramentas estão instaladas via PATH, arquivo de config
+// ou diretório dedicado — evitando falsos positivos em pastas compartilhadas ($HOME, ~/.config).
 func Detect(list []Tool) map[string]bool {
 	found := make(map[string]bool, len(list))
+	home, _ := os.UserHomeDir()
+	cfgDir, _ := os.UserConfigDir()
+	localData := filepath.Join(home, ".local", "share")
+
 	for _, t := range list {
-		if t.Binary != "" {
-			if _, err := exec.LookPath(t.Binary); err == nil {
+		if hasBinary(t.Binary, t.AltBinaries) {
+			found[t.ID] = true
+			continue
+		}
+		if t.ConfigFile != "" {
+			if _, err := os.Stat(t.ConfigFile); err == nil {
 				found[t.ID] = true
 				continue
 			}
-		}
-		if t.ConfigFile != "" {
-			if _, err := os.Stat(filepath.Dir(t.ConfigFile)); err == nil {
-				found[t.ID] = true
-				continue
+			dir := filepath.Dir(t.ConfigFile)
+			if !isSharedDir(dir, home, cfgDir, localData) {
+				if _, err := os.Stat(dir); err == nil {
+					found[t.ID] = true
+					continue
+				}
 			}
 		}
 		if t.ThemeDir != "" {
-			if _, err := os.Stat(filepath.Dir(t.ThemeDir)); err == nil && t.ID != "konsole" {
-				// Apenas marca por existência direta da pasta da ferramenta quando há binário conhecido
-				continue
+			if !isSharedDir(t.ThemeDir, home, cfgDir, localData) {
+				if _, err := os.Stat(t.ThemeDir); err == nil {
+					found[t.ID] = true
+					continue
+				}
+			}
+			parent := filepath.Dir(t.ThemeDir)
+			if !isSharedDir(parent, home, cfgDir, localData) {
+				if _, err := os.Stat(parent); err == nil {
+					found[t.ID] = true
+					continue
+				}
 			}
 		}
 	}
 	return found
+}
+
+func hasBinary(primary string, alts []string) bool {
+	if primary != "" {
+		if _, err := exec.LookPath(primary); err == nil {
+			return true
+		}
+	}
+	for _, alt := range alts {
+		if alt != "" {
+			if _, err := exec.LookPath(alt); err == nil {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func isSharedDir(dir, home, cfgDir, localData string) bool {
+	clean := filepath.Clean(dir)
+	if clean == "." || clean == string(filepath.Separator) {
+		return true
+	}
+	for _, shared := range []string{home, cfgDir, localData} {
+		if shared != "" && clean == filepath.Clean(shared) {
+			return true
+		}
+	}
+	base := strings.ToLower(filepath.Base(clean))
+	switch base {
+	case "themes", "colors", "color-schemes", "extensions", "snippets", "styles", "config", ".config", "share", "applications":
+		return true
+	}
+	return false
 }

@@ -62,26 +62,76 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 
 	// Etapa 2: Seleção múltipla das ferramentas.
 	fmt.Println("── Etapa 2/6: Selecione onde instalar as 4 variantes ──")
-	labels := make([]string, len(allTools))
-	preselected := make([]bool, len(allTools))
-	for i, t := range allTools {
-		tag := ""
+	selectedMap := make(map[string]bool)
+	var detectedList []tools.Tool
+	for _, t := range allTools {
 		if detected[t.ID] {
-			tag = " (detectado)"
-			preselected[i] = true
+			detectedList = append(detectedList, t)
 		}
-		labels[i] = fmt.Sprintf("%-15s [%-8s]%s", t.Name, t.Category, tag)
 	}
-	chosenFlags, err := pr.MultiSelect("Ferramentas disponíveis:", labels, preselected)
-	if err != nil {
-		return err
+
+	showFullList := len(detectedList) == 0
+	if len(detectedList) > 0 {
+		labels := make([]string, len(detectedList))
+		pre := make([]bool, len(detectedList))
+		for i, t := range detectedList {
+			labels[i] = fmt.Sprintf("%-21s [%-9s]", t.Name, t.Category)
+			pre[i] = true
+		}
+		chosenDetected, err := pr.MultiSelect("Ferramentas detectadas no seu sistema:", labels, pre)
+		if err != nil {
+			return err
+		}
+		for i, ok := range chosenDetected {
+			if ok {
+				selectedMap[detectedList[i].ID] = true
+			}
+		}
+		fmt.Println()
+		more, err := pr.Confirm("Deseja incluir outras ferramentas não detectadas?", false)
+		if err != nil {
+			return err
+		}
+		showFullList = more
+		fmt.Println()
 	}
+
+	if showFullList {
+		catOrder := []string{"Terminal", "Shell", "Editor", "CLI / TUI", "Desktop", "Apps"}
+		ordered := make([]tools.Tool, 0, len(allTools))
+		byCat := make(map[string][]tools.Tool)
+		for _, t := range allTools {
+			byCat[t.Category] = append(byCat[t.Category], t)
+		}
+		for _, cat := range catOrder {
+			ordered = append(ordered, byCat[cat]...)
+		}
+		labels := make([]string, len(ordered))
+		pre := make([]bool, len(ordered))
+		for i, t := range ordered {
+			tag := ""
+			if detected[t.ID] {
+				tag = " (detectado)"
+			}
+			labels[i] = fmt.Sprintf("[%-9s] %-21s%s", t.Category, t.Name, tag)
+			pre[i] = selectedMap[t.ID] || detected[t.ID]
+		}
+		chosen, err := pr.MultiSelect("Catálogo completo por categoria:", labels, pre)
+		if err != nil {
+			return err
+		}
+		for i, ok := range chosen {
+			selectedMap[ordered[i].ID] = ok
+		}
+		fmt.Println()
+	}
+
 	var selected []tools.Tool
 	var selectedIDs []string
-	for i, ok := range chosenFlags {
-		if ok {
-			selected = append(selected, allTools[i])
-			selectedIDs = append(selectedIDs, allTools[i].ID)
+	for _, t := range allTools {
+		if selectedMap[t.ID] {
+			selected = append(selected, t)
+			selectedIDs = append(selectedIDs, t.ID)
 		}
 	}
 	if len(selected) == 0 {
