@@ -32,6 +32,15 @@ func Colorize(hex, text string, useColor bool) string {
 // RenderPalettePreview gera uma prévia compacta das 4 variantes circadianas
 // em truecolor ANSI (ou texto simples quando useColor é false / NO_COLOR está ativo).
 func RenderPalettePreview(pal *palette.Palette, useColor bool) string {
+	maxName := 0
+	for _, key := range palette.VariantOrder {
+		if v := pal.Variants[key]; v != nil {
+			if n := len([]rune(v.DisplayName())); n > maxName {
+				maxName = n
+			}
+		}
+	}
+
 	var b strings.Builder
 	for _, key := range palette.VariantOrder {
 		v := pal.Variants[key]
@@ -41,12 +50,12 @@ func RenderPalettePreview(pal *palette.Palette, useColor bool) string {
 		bg := v.Surfaces["bg"]
 		fg := v.Text["fg"]
 		if !useColor {
-			fmt.Fprintf(&b, "  %-10s bg=%s fg=%s\n", v.DisplayName(), bg, fg)
+			fmt.Fprintf(&b, "  %-*s bg=%s fg=%s\n", maxName, v.DisplayName(), bg, fg)
 			continue
 		}
 		br, bgc, bb := color.HexToRGB(bg)
 		fr, fgC, fb := color.HexToRGB(fg)
-		fmt.Fprintf(&b, "  \x1b[48;2;%d;%d;%dm\x1b[38;2;%d;%d;%dm %-10s %s \x1b[0m ", br, bgc, bb, fr, fgC, fb, v.DisplayName(), bg)
+		fmt.Fprintf(&b, "  \x1b[48;2;%d;%d;%dm\x1b[38;2;%d;%d;%dm %-*s  %s \x1b[0m ", br, bgc, bb, fr, fgC, fb, maxName, v.DisplayName(), bg)
 		for _, acc := range palette.AccentOrder {
 			hx := v.Accents[acc]
 			ar, ag, ab := color.HexToRGB(hx)
