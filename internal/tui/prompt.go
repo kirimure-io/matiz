@@ -117,19 +117,63 @@ func (p *Prompter) ChooseOne(title string, options []string, defaultIdx int) (in
 }
 
 // MultiSelect permite alternar itens digitando números separados por espaço/vírgula
-// ("a" marca todos, "n" desmarca todos, Enter confirma).
+// ("a"/"t" marca todos, "n" desmarca todos, Enter confirma).
 func (p *Prompter) MultiSelect(title string, items []string, selected []bool) ([]bool, error) {
+	return p.MultiSelectColumns(title, items, selected, 1)
+}
+
+// MultiSelectColumns exibe os itens em múltiplas colunas alinhadas (leitura vertical por coluna).
+func (p *Prompter) MultiSelectColumns(title string, items []string, selected []bool, cols int) ([]bool, error) {
+	if cols < 1 {
+		cols = 1
+	}
+	if len(items) < 6 {
+		cols = 1
+	}
 	state := make([]bool, len(items))
 	copy(state, selected)
 
+	// Calcula largura de cada célula para alinhar colunas corretamente.
+	maxItemLen := 0
+	for _, it := range items {
+		if n := len([]rune(it)); n > maxItemLen {
+			maxItemLen = n
+		}
+	}
+	// Prefixo: "  [x] 48) " -> 10 caracteres.
+	cellWidth := maxItemLen + 2
+
 	for {
 		fmt.Fprintln(p.Out, title)
-		for i, item := range items {
-			mark := " "
-			if state[i] {
-				mark = "x"
+		if cols == 1 {
+			for i, item := range items {
+				mark := " "
+				if state[i] {
+					mark = "x"
+				}
+				fmt.Fprintf(p.Out, "  [%s] %2d) %s\n", mark, i+1, item)
 			}
-			fmt.Fprintf(p.Out, "  [%s] %2d) %s\n", mark, i+1, item)
+		} else {
+			rows := (len(items) + cols - 1) / cols
+			for r := 0; r < rows; r++ {
+				var line strings.Builder
+				for c := 0; c < cols; c++ {
+					idx := c*rows + r
+					if idx >= len(items) {
+						continue
+					}
+					mark := " "
+					if state[idx] {
+						mark = "x"
+					}
+					pad := cellWidth
+					if c == cols-1 {
+						pad = 0
+					}
+					fmt.Fprintf(&line, "  [%s] %2d) %-*s", mark, idx+1, pad, items[idx])
+				}
+				fmt.Fprintln(p.Out, strings.TrimRight(line.String(), " "))
+			}
 		}
 		ans, err := p.line("Números para alternar (ex.: 1 3 5), 't' todos, 'n' nenhum, Enter confirma: ")
 		if err != nil {

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/kirimure/matiz/internal/config"
@@ -52,9 +53,36 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 		return err
 	}
 	detected := map[string]bool{}
+	fromHistory := map[string]bool{}
 	if allowDetect {
 		detected = tools.Detect(allTools)
-		fmt.Printf("  %d ferramenta(s) detectada(s).\n\n", len(detected))
+		fmt.Printf("  %d ferramenta(s) detectada(s).\n", len(detected))
+
+		histFiles := tools.FindHistoryFiles(home, cfgDir)
+		if len(histFiles) > 0 {
+			shells := make([]string, len(histFiles))
+			for i, hf := range histFiles {
+				shells[i] = hf.Shell
+			}
+			allowHist, err := pr.Confirm(fmt.Sprintf("Encontrados históricos de [%s]. Autoriza lê-los localmente para ratificar a detecção?", strings.Join(shells, ", ")), false)
+			if err != nil {
+				return err
+			}
+			if allowHist {
+				fromHistory = tools.DetectFromHistory(allTools, histFiles)
+				ratified, extras := 0, 0
+				for id := range fromHistory {
+					if detected[id] {
+						ratified++
+					} else {
+						detected[id] = true
+						extras++
+					}
+				}
+				fmt.Printf("  Histórico verificado (%d arquivo(s)): %d ratificada(s), %d nova(s) encontrada(s).\n", len(histFiles), ratified, extras)
+			}
+		}
+		fmt.Println()
 	} else {
 		fmt.Println("  Detecção automática pulada — escolha manualmente abaixo.")
 		fmt.Println()
@@ -75,10 +103,14 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 		labels := make([]string, len(detectedList))
 		pre := make([]bool, len(detectedList))
 		for i, t := range detectedList {
-			labels[i] = fmt.Sprintf("%-21s [%-9s]", t.Name, t.Category)
+			origin := ""
+			if fromHistory[t.ID] {
+				origin = " ✓"
+			}
+			labels[i] = fmt.Sprintf("%-19s [%-9s]%s", t.Name, t.Category, origin)
 			pre[i] = true
 		}
-		chosenDetected, err := pr.MultiSelect("Ferramentas detectadas no seu sistema:", labels, pre)
+		chosenDetected, err := pr.MultiSelectColumns("Ferramentas detectadas no seu sistema:", labels, pre, 2)
 		if err != nil {
 			return err
 		}
@@ -116,7 +148,7 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 			labels[i] = fmt.Sprintf("[%-9s] %-21s%s", t.Category, t.Name, tag)
 			pre[i] = selectedMap[t.ID] || detected[t.ID]
 		}
-		chosen, err := pr.MultiSelect("Catálogo completo por categoria:", labels, pre)
+		chosen, err := pr.MultiSelectColumns("Catálogo completo por categoria:", labels, pre, 2)
 		if err != nil {
 			return err
 		}
