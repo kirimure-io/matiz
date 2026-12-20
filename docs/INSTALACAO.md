@@ -4,6 +4,12 @@
 
 Baixe os pacotes da versão desejada na página de **Releases** do GitHub e depois execute `matiz install` para abrir o instalador interativo TUI.
 
+O instalador:
+- Exibe uma **prévia truecolor alinhada** das 4 variantes (*Alvorada*, *Dia*, *Entardecer*, *Noite*) — respeitando `NO_COLOR`.
+- Mediante consentimento, detecta automaticamente até **48 ferramentas** (incluindo nomes alternativos como `batcat`, `wezterm-gui`, `codium` e `vesktop`, sem falsos positivos em `$HOME` ou `~/.config`).
+- Opcionalmente (**padrão `não`**), pode ler localmente apenas o nome dos comandos nos históricos de **Bash**, **Zsh**, **Fish** e **PowerShell** para ratificar a detecção (`✓`).
+- Mostra primeiro apenas as ferramentas encontradas e pergunta se você quer abrir o catálogo completo por categoria em **2 colunas**.
+
 ### Linux
 - **Debian / Ubuntu (`.deb`)**: `sudo apt install ./matiz_<versao>_linux_amd64.deb`
 - **Fedora / RHEL / openSUSE (`.rpm`)**: `sudo dnf install ./matiz_<versao>_linux_amd64.rpm`

@@ -60,7 +60,7 @@ go build -o matiz ./cmd/matiz
 # Visualizar as 4 variantes circadianas em truecolor no terminal
 ./matiz preview
 
-# Abrir o instalador interativo TUI (4 variantes + localidade + timer solar)
+# Abrir o instalador interativo TUI (detecta até 48 apps, ratificação opt-in via histórico e catálogo em colunas)
 ./matiz install
 
 # Simular a instalação sem alterar nenhum arquivo

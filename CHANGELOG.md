@@ -6,6 +6,17 @@ e este projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Adicionado
+- **Detecção ampliada para 48 ferramentas** (`internal/tools/registry.go`) com suporte a binários alternativos (`batcat`, `wezterm-gui`, `codium`, `git-delta`, `sublime_text`, `vesktop`, `Telegram`, etc.) e correção de falsos positivos em pastas compartilhadas (`$HOME`, `~/.config`).
+- **Ratificação opt-in via histórico de comandos** (`internal/tools/history.go`): pergunta com padrão `não` se pode ler localmente os históricos de **Bash**, **Zsh**, **Fish** e **PowerShell** para confirmar ferramentas já detectadas (`✓`) e sugerir extras usados recentemente.
+- **Fluxo de seleção aprimorado na TUI** (`matiz install`): exibe primeiro apenas as ferramentas detectadas, pergunta se deseja incluir outras e apresenta o catálogo completo por categoria em **2 colunas alinhadas**.
+
+### Corrigido
+- Alinhamento dinâmico de nomes, códigos hex e blocos de cor na prévia das 4 variantes (`matiz preview` e `matiz install`).
+- Assets de empacotamento movidos de `dist/pkg-assets` para `.pkg-assets` para evitar erro `dist is not empty` no GoReleaser.
+
+## [0.8.0] — 2026-12-19
+
 ### Alterado *(breaking changes — próxima minor `0.8.0`)*
 - **`matiz install --uninstall`** substituído pelo subcomando dedicado **`matiz uninstall [--dry-run]`**.
 - **`matiz solar --apply <variante>`** substituído por **`matiz apply <variante>`**.
