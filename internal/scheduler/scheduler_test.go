@@ -101,3 +101,32 @@ func TestInstallAndUninstallLinuxRealFiles(t *testing.T) {
 		t.Fatalf("expected timer removed after Uninstall")
 	}
 }
+
+func TestInstallAndUninstallWithFakeSystemctl(t *testing.T) {
+	if runtime.GOOS != "linux" {
+		t.Skip("teste específico de systemd no Linux")
+	}
+	tmp := t.TempDir()
+	binDir := t.TempDir()
+	fakeCtl := filepath.Join(binDir, "systemctl")
+	if err := os.WriteFile(fakeCtl, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("HOME", tmp)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(tmp, ".config"))
+	t.Setenv("PATH", binDir)
+
+	notes, err := Install("/usr/local/bin/matiz", false)
+	if err != nil {
+		t.Fatalf("Install failed: %v", err)
+	}
+	if !strings.Contains(strings.Join(notes, "\n"), "timer ativado via systemctl --user") {
+		t.Fatalf("expected systemctl activation note, got %v", notes)
+	}
+	if _, err := Uninstall(false); err != nil {
+		t.Fatalf("Uninstall failed: %v", err)
+	}
+	if _, err := Uninstall(true); err != nil {
+		t.Fatalf("Uninstall dry-run failed: %v", err)
+	}
+}

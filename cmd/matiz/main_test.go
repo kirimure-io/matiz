@@ -76,3 +76,22 @@ func TestOtherCommandsAndDoctor(t *testing.T) {
 		t.Fatalf("cmdDoctor failed: %v", err)
 	}
 }
+
+func TestCmdBuildAndValidationErrors(t *testing.T) {
+	outDir := t.TempDir()
+	if err := cmdBuild([]string{"--out", outDir}); err != nil {
+		t.Fatalf("cmdBuild failed: %v", err)
+	}
+	if err := cmdSolar([]string{"--apply", "invalida"}); err == nil {
+		t.Fatalf("expected error for invalid solar variant")
+	}
+	if err := cmdExport([]string{"--format", "inexistente", "--variant", "noite"}); err == nil {
+		t.Fatalf("expected error for invalid export format")
+	}
+	if err := cmdCompletion(nil); err == nil {
+		t.Fatalf("expected error for missing completion shell")
+	}
+	if err := cmdCompletion([]string{"csh"}); err == nil {
+		t.Fatalf("expected error for unsupported completion shell")
+	}
+}
