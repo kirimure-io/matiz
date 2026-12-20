@@ -176,3 +176,29 @@ func TestLogLevelHelpers(t *testing.T) {
 		t.Fatalf("error should not allow info")
 	}
 }
+
+func TestLoadFromInvalidAndLegacyJSON(t *testing.T) {
+	tmp := t.TempDir()
+	bad := filepath.Join(tmp, "bad.json")
+	if err := os.WriteFile(bad, []byte("{not-json"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LoadFrom(bad); err == nil {
+		t.Fatalf("expected error for invalid JSON")
+	}
+
+	legacy := filepath.Join(tmp, "legacy.json")
+	if err := os.WriteFile(legacy, []byte(`{"tools":["kitty"],"edit_configs":true}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	cfg, err := LoadFrom(legacy)
+	if err != nil {
+		t.Fatalf("unexpected error loading legacy config: %v", err)
+	}
+	if NormalizeLogLevel(cfg.LogLevel) != "info" {
+		t.Fatalf("expected default log level info, got %q", cfg.LogLevel)
+	}
+	if len(cfg.Tools) != 1 || cfg.Tools[0] != "kitty" {
+		t.Fatalf("unexpected tools from legacy config: %+v", cfg.Tools)
+	}
+}

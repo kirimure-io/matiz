@@ -32,6 +32,11 @@ func TestPromptReloadWithFakeNotifySend(t *testing.T) {
 			script: "#!/bin/sh\nfor a in \"$@\"; do [ \"$a\" = \"--wait\" ] && exit 1; done\nexit 0\n",
 			want:   Apply,
 		},
+		{
+			name:   "unknown_output_defaults_to_apply",
+			script: "#!/bin/sh\necho maybe\n",
+			want:   Apply,
+		},
 	}
 
 	for _, tc := range tests {
