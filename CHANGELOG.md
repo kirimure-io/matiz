@@ -6,17 +6,40 @@ e este projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+### Alterado *(breaking changes — próxima minor `0.8.0`)*
+- **`matiz install --uninstall`** substituído pelo subcomando dedicado **`matiz uninstall [--dry-run]`**.
+- **`matiz solar --apply <variante>`** substituído por **`matiz apply <variante>`**.
+- **`matiz solar`** dividido em **`matiz status [--json]`** e **`matiz sync [--dry-run] [--no-notify] [--log-level]`**.
+- **`matiz export <ferramenta>`** agora aceita o formato como argumento posicional (mantendo `--format` opcional).
+- Ajuda (`--help`) agrupada por categoria (*Principais*, *Diagnóstico*, *Shell e Manual*, *Desenvolvimento*, *Outros*).
+
 ### Adicionado
-- Reconciliação declarativa no `matiz solar` (estilo Kubernetes) usando `config_hash` em `state.json`.
-- Suporte a `log_level` (`error`, `warn`, `info`, `debug`) em `~/.config/matiz/config.json` e flag `matiz solar --log-level`.
-- Status de convergência e `log_level` ativo na saída de `matiz solar --status`.
+- Subcomando **`matiz preview`** com prévia truecolor das 4 variantes no terminal (respeita `NO_COLOR`).
+- `matiz doctor --json`, saída colorida com a paleta do Matiz (*coqueiro*, *farol*, *pitanga*) e checagem de autocomplete para `$SHELL`.
+- `matiz doctor` avisa caso `matiz-solar.service` ainda utilize `ExecStart` antigo (`solar`) em vez de `sync`.
+- Sugestão *"Você quis dizer...?"* (distância de edição) para subcomandos desconhecidos.
+- Dica contextual em `matiz apply` quando nenhuma ferramenta está configurada em `config.json`.
+
+## [0.7.0] — 2026-12-19
+
+### Adicionado
+- Reconciliação declarativa (estilo Kubernetes) usando `config_hash` em `state.json`.
+- Suporte a `log_level` (`error`, `warn`, `info`, `debug`) em `~/.config/matiz/config.json` e flag `--log-level`.
+- Status de convergência e `log_level` ativo no status solar.
 - `PassEnvironment=DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DBUS_SESSION_BUS_ADDRESS` no `matiz-solar.service`.
 - Avisos uniformes de falha em `tools.Reload` para `tmux`, `plasma6` e hook `on_switch`.
-- Testes unitários para `cmdSolar` em `cmd/matiz/main_test.go`.
+- Subcomando `matiz man` e script `packaging/scripts/build_assets.sh` embutindo completions e `matiz.1.gz` nos pacotes `.deb` e `.rpm`.
+- Subcomando `matiz doctor` e saída `--json` em `audit` e `status`.
+- `flake.nix` com completions e man page automáticos.
+- Banner SVG (`docs/assets/banner.svg`) e roteiro VHS (`docs/assets/demo.tape`).
+- Prévia ANSI truecolor das 4 variantes na TUI (`matiz install`) com suporte a `NO_COLOR`.
+- Governança OSS completa: `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/bug_report.yml`, `config.yml`, `.github/pull_request_template.md` e `.github/dependabot.yml`.
+- Testes unitários ampliados em `cmd/matiz`, `internal/tools`, `internal/scheduler`, `internal/tui`, `internal/config`, `internal/notify` e `internal/manpage`.
 
 ### Documentação
 - Instruções detalhadas e revisadas de autocomplete (Bash, Zsh, Fish e PowerShell) em `README.md` e `docs/INSTALACAO.md`.
 - Documentação de `log_level`, reconciliação declarativa e fluxo de adição de novas ferramentas (`docs/ADICIONAR-FERRAMENTA.md`).
+- Alinhamento de `README.md` (badges, `go install`, `246` arquivos, Plasma 6 e `agy`), `printHelp()` (`64` verificações) e `docs/ROADMAP.md`.
 
 ## [0.6.0] — 2026-12-19
 

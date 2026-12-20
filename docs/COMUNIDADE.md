@@ -78,17 +78,17 @@ O [flavours](https://github.com/Misterio77/flavours) é um gerenciador simples e
 Se você está escrevendo um script próprio, testando uma integração nova ou contribuindo com um novo formato para o Matiz, use o comando `export` da CLI para imprimir a paleta diretamente no formato desejado:
 
 ```bash
-matiz export --format <formato> --variant <variante>
+matiz export <formato> --variant <variante>
 ```
 
 Por exemplo:
 
 ```bash
 # Exporta a variante Noite em Base16 para usar em um pipe ou redirecionamento
-matiz export --format base16 --variant noite > meu-matiz-noite.yaml
+matiz export base16 --variant noite > meu-matiz-noite.yaml
 
 # Exporta a variante Alvorada em Base24
-matiz export --format base24 --variant alvorada
+matiz export base24 --variant alvorada
 ```
 
 Quer adicionar suporte nativo a uma nova ferramenta no repositório? Veja o guia [ADICIONAR-FERRAMENTA.md](ADICIONAR-FERRAMENTA.md) e abra uma contribuição!

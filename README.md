@@ -51,8 +51,14 @@ Baixe o pacote para seu sistema na página de **Releases** (`.deb`, `.rpm`, `.Ap
 # Instalar direto com Go (binário único, zero dependências externas)
 go install github.com/kirimure/matiz/cmd/matiz@latest
 
+# Ou executar via Nix (já inclui completions e man page)
+nix run github:kirimure/matiz -- preview
+
 # Ou compilar localmente a partir do repositório
 go build -o matiz ./cmd/matiz
+
+# Visualizar as 4 variantes circadianas em truecolor no terminal
+./matiz preview
 
 # Abrir o instalador interativo TUI (4 variantes + localidade + timer solar)
 ./matiz install
@@ -68,6 +74,9 @@ go build -o matiz ./cmd/matiz
 
 # Aplicar uma variante imediatamente
 ./matiz apply noite
+
+# Diagnosticar config, convergência, ferramentas, timer e autocomplete
+./matiz doctor
 
 # Desinstalar temas, blocos demarcados e timer (preservando backups .bak)
 ./matiz uninstall
@@ -96,7 +105,7 @@ mkdir -p ~/.config/fish/completions && matiz completion fish > ~/.config/fish/co
 matiz completion powershell | Out-String | Invoke-Expression
 ```
 
-> Veja instruções completas (incluindo `~/.zsh/completions`, Oh My Zsh e `$PROFILE` do PowerShell) em [docs/INSTALACAO.md](docs/INSTALACAO.md#autocomplete-no-shell-matiz-completion).
+> **Dica:** quem instala via `.deb`, `.rpm` ou Nix já recebe os scripts de autocomplete e a página de manual (`man matiz`) configurados automaticamente. Para instalação manual ou outros shells (incluindo `~/.zsh/completions`, Oh My Zsh e `$PROFILE` do PowerShell), veja [docs/INSTALACAO.md](docs/INSTALACAO.md#autocomplete-no-shell-matiz-completion).
 
 ### Desenvolvimento, Auditoria e Testes
 
@@ -119,7 +128,7 @@ go test -v ./...
 - **Desktop Linux e Navegadores** (`themes/desktop/`, `themes/browsers/`): KDE Plasma 6, Rofi, Fuzzel, Wofi, Waybar, Polybar, i3, Sway, Hyprland, Dunst, Mako, GTK 3/4, Firefox, Chrome
 - **Web e Padrões** (`themes/web/`, `themes/base16/`, `themes/base24/`): variáveis CSS (`[data-theme]`), Tailwind CSS v4 (`@theme`), W3C DTCG `tokens.json`, Base16, Base24, `docs/index.html`, `docs/ciencia.html` e `docs/favicon.svg`
 
-> Veja também `matiz export --format <ferramenta> --variant <variante>` e o guia [docs/COMUNIDADE.md](docs/COMUNIDADE.md) para integrar com `tinted-theming`, `stylix` e `flavours`.
+> Veja também `matiz export <ferramenta> --variant <variante>` e o guia [docs/COMUNIDADE.md](docs/COMUNIDADE.md) para integrar com `tinted-theming`, `stylix` e `flavours`.
 
 ---
 
@@ -129,7 +138,7 @@ go test -v ./...
 - [Acessibilidade e Auditoria](docs/ACESSIBILIDADE.md) — critérios WCAG 2.1, limites OLED e tabela de contrastes
 - [Guia Completo de Instalação](docs/INSTALACAO.md) — instalador TUI, ajuste solar e instalação manual
 - [Como Adicionar uma Nova Ferramenta](docs/ADICIONAR-FERRAMENTA.md) — guia rápido para novos geradores
-- [Contribuindo](CONTRIBUTING.md) · [Comunidade e Base16/24](docs/COMUNIDADE.md) · [Roadmap](docs/ROADMAP.md) · [Histórico de Alterações](CHANGELOG.md)
+- [Contribuindo](CONTRIBUTING.md) · [Código de Conduta](CODE_OF_CONDUCT.md) · [Segurança](SECURITY.md) · [Comunidade e Base16/24](docs/COMUNIDADE.md) · [Roadmap](docs/ROADMAP.md) · [Histórico de Alterações](CHANGELOG.md)
 
 ## Licença
 

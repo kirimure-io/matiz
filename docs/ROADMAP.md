@@ -57,22 +57,27 @@ Este roadmap organiza a expansão do **Matiz** em ondas, inspirado no alcance do
 - [x] Discord (Vesktop / BetterDiscord CSS)
 - [x] Slack (paleta de 8 cores)
 - [x] Telegram Desktop (`.tdesktop-theme`)
-- [x] Subcomando genérico `matiz export --format ...` para facilitar contribuições externas
+- [x] Subcomando genérico `matiz export <ferramenta> --variant <variante>` para facilitar contribuições externas
 
 ---
 
 ## Próximos Marcos
 
-### `v0.7.0` — Distribuição e Ergonomia
-- [ ] `man` page (`matiz.1.gz`) e completions (Bash/Zsh/Fish) embutidos nos pacotes `.deb`, `.rpm` e `.pkg`
-- [ ] Subcomando `matiz doctor` para diagnóstico em 1 comando
-- [ ] Saída estruturada `--json` em `matiz solar --status` e `matiz audit`
-- [ ] Governança OSS completa (`CODE_OF_CONDUCT.md`, `SECURITY.md`, templates de bug/PR, Dependabot)
-- [ ] Banner SVG e GIF de demonstração (`vhs`) no `README.md`
+### `v0.7.0` — Distribuição, Diagnóstico e Governança ✅
+- [x] `man` page (`matiz.1.gz`) e completions (Bash/Zsh/Fish) embutidos nos pacotes `.deb` e `.rpm`
+- [x] Subcomando `matiz doctor` para diagnóstico em 1 comando
+- [x] Saída estruturada `--json` em `matiz status`, `matiz doctor` e `matiz audit`
+- [x] Governança OSS completa (`CODE_OF_CONDUCT.md`, `SECURITY.md`, templates de bug/PR, Dependabot)
+- [x] Banner SVG (`docs/assets/banner.svg`) e roteiro VHS (`docs/assets/demo.tape`)
+- [x] `flake.nix` com completions e man page automáticos
 
-### `v0.8.0` — Taps Oficiais e Alcance Global
-- [ ] Homebrew Tap (`kirimure/homebrew-tap`), Scoop Bucket (`kirimure/scoop-bucket`), AUR (`matiz-bin`) e `flake.nix`
-- [ ] Documentação principal em inglês (`README.md`) com versão em português (`README.pt-BR.md`)
+### `v0.8.0` — Nova CLI e Polimento de UX
+- [x] Reorganização da CLI: `uninstall`, `apply <variante>`, `status`, `sync`, `preview` e `export <ferramenta>`
+- [x] `matiz doctor --json`, saída colorida com a paleta Matiz (`NO_COLOR`) e checagem de autocomplete
+- [x] Sugestão *"Você quis dizer...?"* para subcomandos digitados errado
+- [ ] Completions e man page no `.pkg`/`.dmg` de macOS e na fórmula Homebrew `matiz.rb`
+- [ ] Homebrew Tap (`kirimure/homebrew-tap`), Scoop Bucket (`kirimure/scoop-bucket`), AUR (`matiz-bin`) e Winget
+- [ ] GIF `docs/assets/demo.gif`, screenshots reais e `README.md` em inglês (`README.pt-BR.md`)
 
 ### `v1.0.0` — Estabilidade
 - [ ] Contrato estável de CLI, `config.json` e `state.json`

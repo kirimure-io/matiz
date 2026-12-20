@@ -14,7 +14,7 @@ Se a ferramenta suportar recarga ao vivo (como `tmux`, `kitty`, `ghostty` ou `pl
 
 ## 3. Adicione ao autocomplete em `internal/completion/completion.go`
 
-Inclua o `ID` da ferramenta na lista `ExportFormats` em `internal/completion/completion.go` para que `matiz export --format <Tab>` passe a sugeri-la em Bash, Zsh, Fish e PowerShell.
+Inclua o `ID` da ferramenta na lista `ExportFormats` em `internal/completion/completion.go` para que `matiz export <Tab>` passe a sugeri-la em Bash, Zsh, Fish e PowerShell.
 
 ## 4. Regere e valide
 
