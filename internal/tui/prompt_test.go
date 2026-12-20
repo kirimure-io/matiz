@@ -3,8 +3,12 @@ package tui
 import (
 	"bytes"
 	"math"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/kirimure/matiz/internal/palette"
 )
 
 func TestPrompterConfirm(t *testing.T) {
@@ -82,5 +86,49 @@ func TestPrompterChooseOneAndMultiSelect(t *testing.T) {
 	}
 	if !sel[0] || sel[1] || !sel[2] {
 		t.Fatalf("unexpected MultiSelect state: %v, want [true false true]", sel)
+	}
+
+	var out3 bytes.Buffer
+	items := []string{"Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta"}
+	p3 := NewPrompter(strings.NewReader("2 5\n\n"), &out3)
+	sel3, err := p3.MultiSelectColumns("Catálogo", items, make([]bool, len(items)), 2)
+	if err != nil {
+		t.Fatalf("MultiSelectColumns failed: %v", err)
+	}
+	if !sel3[1] || !sel3[4] || sel3[0] {
+		t.Fatalf("unexpected MultiSelectColumns state: %v", sel3)
+	}
+	if !strings.Contains(out3.String(), "Alpha") || !strings.Contains(out3.String(), "Epsilon") {
+		t.Fatalf("MultiSelectColumns output missing items:\n%s", out3.String())
+	}
+}
+
+func TestRunInstallDryRunWithScriptedStdin(t *testing.T) {
+	tmp := t.TempDir()
+	t.Setenv("HOME", tmp)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(tmp, ".config"))
+	t.Setenv("PATH", t.TempDir())
+	t.Setenv("NO_COLOR", "1")
+
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	oldStdin := os.Stdin
+	os.Stdin = r
+	defer func() { os.Stdin = oldStdin }()
+
+	// pular detecção (n) -> selecionar todos (t) -> Enter -> cópia (1) -> editar config (n) -> cidade (1) -> timer (n) -> confirmar (s)
+	if _, err := w.WriteString("n\nt\n\n1\nn\n1\nn\ns\n"); err != nil {
+		t.Fatal(err)
+	}
+	_ = w.Close()
+
+	pal, err := palette.LoadDefault()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := RunInstall(pal, InstallParams{DryRun: true, Version: "test"}); err != nil {
+		t.Fatalf("RunInstall dry-run failed: %v", err)
 	}
 }

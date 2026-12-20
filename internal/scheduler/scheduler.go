@@ -195,7 +195,7 @@ func uninstallDarwin(home string, dryRun bool) ([]string, error) {
 }
 
 func installWindows(binPath string, dryRun bool) ([]string, error) {
-	tr := fmt.Sprintf(`"%s" solar`, binPath)
+	tr := fmt.Sprintf(`"%s" sync`, binPath)
 	if dryRun {
 		return []string{fmt.Sprintf("[dry-run] criaria tarefa agendada %s (/SC MINUTE /MO 5)", windowsTaskName)}, nil
 	}

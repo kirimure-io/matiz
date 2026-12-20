@@ -56,3 +56,25 @@ func TestAuditPasses52(t *testing.T) {
 		t.Fatalf("auditoria falhou:\n%s", FormatReport(results))
 	}
 }
+
+func TestAuditDetectsViolationsAndLoadErrors(t *testing.T) {
+	if _, err := LoadFromBytes([]byte("[meta]\nname = \"x\"\n")); err == nil {
+		t.Fatalf("expected error for incomplete TOML palette")
+	}
+
+	p, err := LoadDefault()
+	if err != nil {
+		t.Fatal(err)
+	}
+	noite := p.Variants["noite"]
+	noite.Surfaces["bg"] = "#000000"
+	noite.Text["fg"] = "#010101"
+	ok, results := AuditPalette(p)
+	if ok {
+		t.Fatalf("expected audit failure for pure #000000 background and low contrast fg")
+	}
+	report := FormatReport(results)
+	if len(report) == 0 {
+		t.Fatalf("expected non-empty audit report")
+	}
+}

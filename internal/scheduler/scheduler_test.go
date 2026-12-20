@@ -130,3 +130,45 @@ func TestInstallAndUninstallWithFakeSystemctl(t *testing.T) {
 		t.Fatalf("Uninstall dry-run failed: %v", err)
 	}
 }
+
+func TestDarwinAndWindowsSchedulerHelpers(t *testing.T) {
+	tmp := t.TempDir()
+	binDir := t.TempDir()
+	if runtime.GOOS != "windows" {
+		for _, name := range []string{"launchctl", "schtasks"} {
+			p := filepath.Join(binDir, name)
+			if err := os.WriteFile(p, []byte("#!/bin/sh\nexit 0\n"), 0o755); err != nil {
+				t.Fatal(err)
+			}
+		}
+		t.Setenv("PATH", binDir)
+	}
+
+	if notes, err := installDarwin(tmp, "/usr/local/bin/matiz", true); err != nil || len(notes) == 0 {
+		t.Fatalf("installDarwin dry-run failed: %v, %v", notes, err)
+	}
+	if _, err := installDarwin(tmp, "/usr/local/bin/matiz", false); err != nil {
+		t.Fatalf("installDarwin failed: %v", err)
+	}
+	if notes, err := uninstallDarwin(tmp, true); err != nil || len(notes) == 0 {
+		t.Fatalf("uninstallDarwin dry-run failed: %v, %v", notes, err)
+	}
+	if _, err := uninstallDarwin(tmp, false); err != nil {
+		t.Fatalf("uninstallDarwin failed: %v", err)
+	}
+
+	if notes, err := installWindows(`C:\matiz.exe`, true); err != nil || !strings.Contains(notes[0], "MatizSolar") {
+		t.Fatalf("installWindows dry-run failed: %v, %v", notes, err)
+	}
+	if runtime.GOOS != "windows" {
+		if _, err := installWindows(`C:\matiz.exe`, false); err != nil {
+			t.Fatalf("installWindows with stub failed: %v", err)
+		}
+		if _, err := uninstallWindows(true); err != nil {
+			t.Fatalf("uninstallWindows dry-run failed: %v", err)
+		}
+		if _, err := uninstallWindows(false); err != nil {
+			t.Fatalf("uninstallWindows with stub failed: %v", err)
+		}
+	}
+}

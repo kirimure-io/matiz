@@ -1,7 +1,9 @@
 package main
 
 import (
+	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 
 	"github.com/kirimure/matiz/internal/config"
@@ -123,5 +125,46 @@ func TestCmdBuildAndValidationErrors(t *testing.T) {
 	}
 	if err := cmdCompletion([]string{"csh"}); err == nil {
 		t.Fatalf("expected error for unsupported completion shell")
+	}
+}
+
+func TestDoctorChecksAndCompletionHelper(t *testing.T) {
+	tmp := t.TempDir()
+	t.Setenv("HOME", tmp)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(tmp, ".config"))
+
+	cfg := config.DefaultConfig()
+	cfg.Tools = []string{"kitty", "nao-existe"}
+	if err := config.Save(cfg); err != nil {
+		t.Fatal(err)
+	}
+
+	if runtime.GOOS == "linux" {
+		unitDir := filepath.Join(tmp, ".config", "systemd", "user")
+		if err := os.MkdirAll(unitDir, 0o755); err != nil {
+			t.Fatal(err)
+		}
+		// ExecStart antigo (solar)
+		if err := os.WriteFile(filepath.Join(unitDir, "matiz-solar.service"), []byte("ExecStart=/usr/bin/matiz solar\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if err := cmdDoctor(nil); err != nil {
+			t.Fatalf("cmdDoctor with old unit failed: %v", err)
+		}
+		// ExecStart novo (sync) com PassEnvironment
+		if err := os.WriteFile(filepath.Join(unitDir, "matiz-solar.service"), []byte("PassEnvironment=DISPLAY\nExecStart=/usr/bin/matiz sync\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(unitDir, "matiz-solar.timer"), []byte("[Timer]\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if err := cmdDoctor([]string{"--json"}); err != nil {
+			t.Fatalf("cmdDoctor with new unit failed: %v", err)
+		}
+	}
+
+	for _, sh := range []string{"/bin/bash", "/usr/bin/zsh", "/usr/bin/fish", "/bin/sh"} {
+		t.Setenv("SHELL", sh)
+		_, _ = checkShellCompletion(tmp)
 	}
 }

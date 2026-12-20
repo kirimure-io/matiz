@@ -1,6 +1,7 @@
 package notify
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -63,5 +64,56 @@ func TestPromptReloadWithoutBinaryDefaultsToApply(t *testing.T) {
 	t.Setenv("PATH", t.TempDir())
 	if got := PromptReload("Dia", []string{"Zed"}); got != Apply {
 		t.Fatalf("expected Apply when notify-send is absent, got %v", got)
+	}
+}
+
+func TestNotifyDarwinAndWindowsWithStubs(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("shell stubs require POSIX")
+	}
+	ctx := context.Background()
+
+	// Darwin: osascript
+	binDir := t.TempDir()
+	osa := filepath.Join(binDir, "osascript")
+	t.Setenv("PATH", binDir)
+	if err := os.WriteFile(osa, []byte("#!/bin/sh\necho 'button returned:Pular'\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if got := notifyDarwin(ctx, "T", "B"); got != Skip {
+		t.Fatalf("notifyDarwin skip got %v, want Skip", got)
+	}
+	if err := os.WriteFile(osa, []byte("#!/bin/sh\necho 'button returned:OK'\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if got := notifyDarwin(ctx, "T", "B"); got != Apply {
+		t.Fatalf("notifyDarwin ok got %v, want Apply", got)
+	}
+	if err := os.WriteFile(osa, []byte("#!/bin/sh\nexit 1\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if got := notifyDarwin(ctx, "T", "B"); got != Apply {
+		t.Fatalf("notifyDarwin error got %v, want Apply", got)
+	}
+
+	// Windows: powershell
+	ps := filepath.Join(binDir, "powershell")
+	if err := os.WriteFile(ps, []byte("#!/bin/sh\necho 2\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if got := notifyWindows(ctx, "T", "B"); got != Skip {
+		t.Fatalf("notifyWindows cancel got %v, want Skip", got)
+	}
+	if err := os.WriteFile(ps, []byte("#!/bin/sh\necho 1\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if got := notifyWindows(ctx, "T", "B"); got != Apply {
+		t.Fatalf("notifyWindows ok got %v, want Apply", got)
+	}
+	if err := os.WriteFile(ps, []byte("#!/bin/sh\nexit 1\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if got := notifyWindows(ctx, "T", "B"); got != Apply {
+		t.Fatalf("notifyWindows error got %v, want Apply", got)
 	}
 }
