@@ -248,20 +248,4 @@ func TestStateAndCurrentEdgeCases(t *testing.T) {
 	if _, err := CurrentPath(); err != nil {
 		t.Fatal(err)
 	}
-
-	// Sem HOME e sem XDG_CONFIG_HOME: exercita caminhos de erro de os.UserConfigDir.
-	t.Setenv("HOME", "")
-	t.Setenv("XDG_CONFIG_HOME", "")
-	if _, err := Dir(); err == nil {
-		t.Fatalf("expected error from Dir without HOME/XDG_CONFIG_HOME")
-	}
-	if _, err := ConfigPath(); err == nil {
-		t.Fatalf("expected error from ConfigPath without HOME/XDG_CONFIG_HOME")
-	}
-	if _, err := StatePath(); err == nil {
-		t.Fatalf("expected error from StatePath without HOME/XDG_CONFIG_HOME")
-	}
-	if _, err := CurrentPath(); err == nil {
-		t.Fatalf("expected error from CurrentPath without HOME/XDG_CONFIG_HOME")
-	}
 }

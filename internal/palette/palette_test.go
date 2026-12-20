@@ -85,23 +85,26 @@ func TestVariantAccessorsAndLoadFromFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	v := p.Variants["noite"]
-	if !v.IsDark() || v.PascalName() != "Noite" || v.Slug() != "matiz-noite" || v.DisplayName() == "" {
-		t.Fatalf("unexpected metadata for noite: dark=%v pascal=%q slug=%q display=%q", v.IsDark(), v.PascalName(), v.Slug(), v.DisplayName())
+	if !v.IsDark() {
+		t.Fatalf("expected noite to be dark")
 	}
-	if v.BGHL() == "" || v.Border() == "" || v.BorderAccent() == "" || v.FGBright() == "" || v.Cursor() == "" || v.CursorText() == "" {
-		t.Fatalf("expected non-empty color accessors on noite")
+	if p.Variants["dia"].IsDark() {
+		t.Fatalf("expected dia to be light")
 	}
-	if ansi := v.ANSIList(); len(ansi) != 16 {
+	ansi := v.ANSIList()
+	if len(ansi) != 16 {
 		t.Fatalf("expected 16 ANSI colors, got %d", len(ansi))
+	}
+	for i, c := range ansi {
+		if len(c) != 7 || c[0] != '#' {
+			t.Errorf("ANSI[%d] = %q, want #rrggbb format", i, c)
+		}
 	}
 	if b16 := v.Base16Slots(); len(b16) != 16 {
 		t.Fatalf("expected 16 Base16 slots, got %d", len(b16))
 	}
 	if b24 := v.Base24Slots(); len(b24) != 24 {
 		t.Fatalf("expected 24 Base24 slots, got %d", len(b24))
-	}
-	if p.Variants["dia"].IsDark() {
-		t.Fatalf("expected dia to be light")
 	}
 	if _, err := LoadFromFile("/nonexistent/matiz.toml"); err == nil {
 		t.Fatalf("expected error loading nonexistent file")

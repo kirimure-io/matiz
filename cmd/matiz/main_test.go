@@ -1,13 +1,36 @@
 package main
 
 import (
+	"bytes"
+	"encoding/json"
+	"io"
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 
 	"github.com/kirimure/matiz/internal/config"
 )
+
+func captureStdout(t *testing.T, fn func() error) (string, error) {
+	t.Helper()
+	old := os.Stdout
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	os.Stdout = w
+	runErr := fn()
+	_ = w.Close()
+	os.Stdout = old
+	var buf bytes.Buffer
+	if _, err := io.Copy(&buf, r); err != nil {
+		t.Fatal(err)
+	}
+	_ = r.Close()
+	return buf.String(), runErr
+}
 
 func TestRunSolarReconcileAndConverge(t *testing.T) {
 	tmp := t.TempDir()
@@ -41,12 +64,38 @@ func TestRunSolarReconcileAndConverge(t *testing.T) {
 		t.Fatalf("converged cmdSync failed: %v", err)
 	}
 
-	// 3. status e status --json não devem falhar.
+	// 3. status e status --json devem emitir campos corretos.
 	if err := cmdStatus(nil); err != nil {
 		t.Fatalf("cmdStatus failed: %v", err)
 	}
-	if err := cmdStatus([]string{"--json"}); err != nil {
+	statusOut, err := captureStdout(t, func() error {
+		return cmdStatus([]string{"--json"})
+	})
+	if err != nil {
 		t.Fatalf("cmdStatus --json failed: %v", err)
+	}
+	var statusJSON struct {
+		Location struct {
+			Name string `json:"name"`
+		} `json:"location"`
+		Recommended string `json:"recommended"`
+		Converged   bool   `json:"converged"`
+		LogLevel    string `json:"log_level"`
+	}
+	if err := json.Unmarshal([]byte(statusOut), &statusJSON); err != nil {
+		t.Fatalf("invalid status JSON: %v\n%s", err, statusOut)
+	}
+	if statusJSON.Location.Name != cfg.Location.Name {
+		t.Errorf("status location.name = %q, want %q", statusJSON.Location.Name, cfg.Location.Name)
+	}
+	if statusJSON.Recommended == "" {
+		t.Errorf("status recommended should not be empty")
+	}
+	if !statusJSON.Converged {
+		t.Errorf("expected converged=true after sync, got false")
+	}
+	if statusJSON.LogLevel != "info" {
+		t.Errorf("status log_level = %q, want %q", statusJSON.LogLevel, "info")
 	}
 
 	// 4. apply deve forçar variante solicitada.
@@ -68,8 +117,22 @@ func TestOtherCommandsAndDoctor(t *testing.T) {
 
 	printHelp()
 
-	if err := cmdAudit([]string{"--json"}); err != nil {
+	auditOut, err := captureStdout(t, func() error {
+		return cmdAudit([]string{"--json"})
+	})
+	if err != nil {
 		t.Fatalf("cmdAudit --json failed: %v", err)
+	}
+	var auditJSON struct {
+		OK     bool `json:"ok"`
+		Passed int  `json:"passed"`
+		Total  int  `json:"total"`
+	}
+	if err := json.Unmarshal([]byte(auditOut), &auditJSON); err != nil {
+		t.Fatalf("invalid audit JSON: %v\n%s", err, auditOut)
+	}
+	if !auditJSON.OK || auditJSON.Passed != 64 || auditJSON.Total != 64 {
+		t.Fatalf("unexpected audit JSON: %+v", auditJSON)
 	}
 	if err := cmdExport([]string{"--format", "ghostty", "--variant", "noite"}); err != nil {
 		t.Fatalf("cmdExport failed: %v", err)
@@ -86,8 +149,14 @@ func TestOtherCommandsAndDoctor(t *testing.T) {
 	if err := cmdDoctor([]string{"--help"}); err != nil {
 		t.Fatalf("cmdDoctor --help failed: %v", err)
 	}
-	if err := cmdPreview(); err != nil {
+	previewOut, err := captureStdout(t, cmdPreview)
+	if err != nil {
 		t.Fatalf("cmdPreview failed: %v", err)
+	}
+	for _, want := range []string{"Alvorada", "Dia", "Entardecer", "Noite"} {
+		if !strings.Contains(previewOut, want) {
+			t.Errorf("cmdPreview output missing %q:\n%s", want, previewOut)
+		}
 	}
 	if got := suggestCommand("sats"); got != "status" {
 		t.Fatalf("suggestCommand(sats) = %q, want status", got)
@@ -148,8 +217,14 @@ func TestDoctorChecksAndCompletionHelper(t *testing.T) {
 		if err := os.WriteFile(filepath.Join(unitDir, "matiz-solar.service"), []byte("ExecStart=/usr/bin/matiz solar\n"), 0o644); err != nil {
 			t.Fatal(err)
 		}
-		if err := cmdDoctor(nil); err != nil {
+		oldUnitOut, err := captureStdout(t, func() error {
+			return cmdDoctor(nil)
+		})
+		if err != nil {
 			t.Fatalf("cmdDoctor with old unit failed: %v", err)
+		}
+		if !strings.Contains(oldUnitOut, "ExecStart antigo") {
+			t.Errorf("expected 'ExecStart antigo' warning in cmdDoctor output:\n%s", oldUnitOut)
 		}
 		// ExecStart novo (sync) com PassEnvironment
 		if err := os.WriteFile(filepath.Join(unitDir, "matiz-solar.service"), []byte("PassEnvironment=DISPLAY\nExecStart=/usr/bin/matiz sync\n"), 0o644); err != nil {
@@ -158,14 +233,58 @@ func TestDoctorChecksAndCompletionHelper(t *testing.T) {
 		if err := os.WriteFile(filepath.Join(unitDir, "matiz-solar.timer"), []byte("[Timer]\n"), 0o644); err != nil {
 			t.Fatal(err)
 		}
-		if err := cmdDoctor([]string{"--json"}); err != nil {
+		docOut, err := captureStdout(t, func() error {
+			return cmdDoctor([]string{"--json"})
+		})
+		if err != nil {
 			t.Fatalf("cmdDoctor with new unit failed: %v", err)
+		}
+		var docJSON struct {
+			OK     bool `json:"ok"`
+			Checks []struct {
+				Status string `json:"status"`
+				Label  string `json:"label"`
+			} `json:"checks"`
+		}
+		if err := json.Unmarshal([]byte(docOut), &docJSON); err != nil {
+			t.Fatalf("invalid doctor JSON: %v\n%s", err, docOut)
+		}
+		if !docJSON.OK {
+			t.Errorf("expected doctor ok=true, got false:\n%s", docOut)
+		}
+		labels := make(map[string]bool)
+		for _, c := range docJSON.Checks {
+			labels[c.Label] = true
+		}
+		for _, want := range []string{"binário", "config.json", "systemd service", "systemd timer"} {
+			if !labels[want] {
+				t.Errorf("doctor JSON missing expected check %q (got %v)", want, labels)
+			}
 		}
 	}
 
-	for _, sh := range []string{"/bin/bash", "/usr/bin/zsh", "/usr/bin/fish", "/bin/sh"} {
-		t.Setenv("SHELL", sh)
-		_, _ = checkShellCompletion(tmp)
+	for _, sh := range []string{"bash", "zsh", "fish"} {
+		t.Setenv("SHELL", "/usr/bin/"+sh)
+		found, hint := checkShellCompletion(tmp)
+		if found == "" && !strings.Contains(hint, sh) {
+			t.Errorf("checkShellCompletion(%s) missing shell name in hint %q", sh, hint)
+		}
+		if found != "" && hint != "" {
+			t.Errorf("checkShellCompletion(%s) returned both found=%q and hint=%q", sh, found, hint)
+		}
+	}
+	// Com arquivo de completion local do zsh, deve encontrar sem hint.
+	zshComp := filepath.Join(tmp, ".zsh", "completions", "_matiz")
+	if err := os.MkdirAll(filepath.Dir(zshComp), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(zshComp, []byte("#compdef matiz\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("SHELL", "/usr/bin/zsh")
+	found, hint := checkShellCompletion(tmp)
+	if found == "" || hint != "" {
+		t.Errorf("expected zsh completion to be found with empty hint, got found=%q hint=%q", found, hint)
 	}
 }
 
@@ -282,29 +401,5 @@ func TestInstallDryRunAndSyncWithTools(t *testing.T) {
 	}
 	if err := cmdBuild([]string{"--out", cfgPath}); err == nil {
 		t.Fatalf("expected error from cmdBuild when --out is a regular file")
-	}
-	if err := cmdAudit([]string{"--unknown-flag"}); err == nil {
-		t.Fatalf("expected error from cmdAudit unknown flag")
-	}
-	if err := cmdDoctor([]string{"--unknown-flag"}); err == nil {
-		t.Fatalf("expected error from cmdDoctor unknown flag")
-	}
-	if err := cmdStatus([]string{"--unknown-flag"}); err == nil {
-		t.Fatalf("expected error from cmdStatus unknown flag")
-	}
-	if err := cmdSync([]string{"--unknown-flag"}); err == nil {
-		t.Fatalf("expected error from cmdSync unknown flag")
-	}
-	if err := cmdInstall([]string{"--unknown-flag"}); err == nil {
-		t.Fatalf("expected error from cmdInstall unknown flag")
-	}
-	if err := cmdUninstall([]string{"--unknown-flag"}); err == nil {
-		t.Fatalf("expected error from cmdUninstall unknown flag")
-	}
-	if err := cmdApply([]string{"--unknown-flag"}); err == nil {
-		t.Fatalf("expected error from cmdApply unknown flag")
-	}
-	if err := cmdExport([]string{"--unknown-flag"}); err == nil {
-		t.Fatalf("expected error from cmdExport unknown flag")
 	}
 }

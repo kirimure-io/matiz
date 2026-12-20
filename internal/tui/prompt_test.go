@@ -3,6 +3,7 @@ package tui
 import (
 	"bytes"
 	"fmt"
+	"io"
 	"math"
 	"os"
 	"path/filepath"
@@ -105,6 +106,25 @@ func TestPrompterChooseOneAndMultiSelect(t *testing.T) {
 	}
 }
 
+func captureStdout(t *testing.T, fn func() error) (string, error) {
+	t.Helper()
+	old := os.Stdout
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	os.Stdout = w
+	runErr := fn()
+	_ = w.Close()
+	os.Stdout = old
+	var buf bytes.Buffer
+	if _, err := io.Copy(&buf, r); err != nil {
+		t.Fatal(err)
+	}
+	_ = r.Close()
+	return buf.String(), runErr
+}
+
 func TestRunInstallDryRunWithScriptedStdin(t *testing.T) {
 	tmp := t.TempDir()
 	t.Setenv("HOME", tmp)
@@ -130,8 +150,19 @@ func TestRunInstallDryRunWithScriptedStdin(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := RunInstall(pal, InstallParams{DryRun: true, Version: "test"}); err != nil {
-		t.Fatalf("RunInstall dry-run failed: %v", err)
+	out, err := captureStdout(t, func() error {
+		return RunInstall(pal, InstallParams{DryRun: true, Version: "test"})
+	})
+	if err != nil {
+		t.Fatalf("RunInstall dry-run failed: %v\noutput:\n%s", err, out)
+	}
+	if strings.Contains(out, "Nenhuma ferramenta selecionada") {
+		t.Fatalf("RunInstall exited early with no tools selected:\n%s", out)
+	}
+	for _, want := range []string{"Etapa 1/6", "Etapa 2/6", "Etapa 3/6", "Etapa 4/6", "Etapa 5/6", "Etapa 6/6", "[dry-run]"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("RunInstall output missing %q:\n%s", want, out)
+		}
 	}
 }
 
@@ -176,7 +207,18 @@ func TestRunInstallWithDetectionHistoryAndCustomCity(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := RunInstall(pal, InstallParams{DryRun: true, Version: "test"}); err != nil {
-		t.Fatalf("RunInstall detection/history dry-run failed: %v", err)
+	out, err := captureStdout(t, func() error {
+		return RunInstall(pal, InstallParams{DryRun: true, Version: "test"})
+	})
+	if err != nil {
+		t.Fatalf("RunInstall detection/history dry-run failed: %v\noutput:\n%s", err, out)
+	}
+	if strings.Contains(out, "Nenhuma ferramenta selecionada") {
+		t.Fatalf("RunInstall exited early with no tools selected:\n%s", out)
+	}
+	for _, want := range []string{"Histórico verificado", "1 ratificada(s), 1 nova(s)", "✓", "Catálogo completo por categoria:", "MinhaCidade", "Etapa 6/6"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("RunInstall output missing %q:\n%s", want, out)
+		}
 	}
 }
