@@ -7,7 +7,7 @@ before:
     - go vet ./...
     - go test ./...
     - go run ./cmd/matiz audit
-    - ./packaging/scripts/build_assets.sh dist/pkg-assets
+    - ./packaging/scripts/build_assets.sh .pkg-assets
 
 builds:
   - id: matiz
@@ -48,10 +48,10 @@ archives:
     files:
       - LICENSE
       - README.md
-      - src: dist/pkg-assets/completions/*
+      - src: .pkg-assets/completions/*
         dst: completions
         strip_parent: true
-      - src: dist/pkg-assets/man/matiz.1.gz
+      - src: .pkg-assets/man/matiz.1.gz
         dst: man
         strip_parent: true
 
@@ -83,13 +83,13 @@ nfpms:
         dst: /usr/share/applications/io.kirimure.Matiz.desktop
       - src: packaging/linux/matiz.svg
         dst: /usr/share/icons/hicolor/scalable/apps/io.kirimure.Matiz.svg
-      - src: dist/pkg-assets/completions/matiz.bash
+      - src: .pkg-assets/completions/matiz.bash
         dst: /usr/share/bash-completion/completions/matiz
-      - src: dist/pkg-assets/completions/_matiz
+      - src: .pkg-assets/completions/_matiz
         dst: /usr/share/zsh/vendor-completions/_matiz
-      - src: dist/pkg-assets/completions/matiz.fish
+      - src: .pkg-assets/completions/matiz.fish
         dst: /usr/share/fish/vendor_completions.d/matiz.fish
-      - src: dist/pkg-assets/man/matiz.1.gz
+      - src: .pkg-assets/man/matiz.1.gz
         dst: /usr/share/man/man1/matiz.1.gz
     overrides:
       rpm:
@@ -102,13 +102,13 @@ nfpms:
             dst: /usr/share/applications/io.kirimure.Matiz.desktop
           - src: packaging/linux/matiz.svg
             dst: /usr/share/icons/hicolor/scalable/apps/io.kirimure.Matiz.svg
-          - src: dist/pkg-assets/completions/matiz.bash
+          - src: .pkg-assets/completions/matiz.bash
             dst: /usr/share/bash-completion/completions/matiz
-          - src: dist/pkg-assets/completions/_matiz
+          - src: .pkg-assets/completions/_matiz
             dst: /usr/share/zsh/site-functions/_matiz
-          - src: dist/pkg-assets/completions/matiz.fish
+          - src: .pkg-assets/completions/matiz.fish
             dst: /usr/share/fish/vendor_completions.d/matiz.fish
-          - src: dist/pkg-assets/man/matiz.1.gz
+          - src: .pkg-assets/man/matiz.1.gz
             dst: /usr/share/man/man1/matiz.1.gz
 
 changelog:

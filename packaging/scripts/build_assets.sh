@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # Gera completions estáticos e página de manual comprimida (reprodutível)
-# em dist/pkg-assets/ para empacotamento em .deb, .rpm, .tar.gz, .zip e .pkg.
-OUT_DIR="${1:-dist/pkg-assets}"
+# em .pkg-assets/ (fora de dist/) para empacotamento em .deb, .rpm, .tar.gz, .zip e .pkg.
+OUT_DIR="${1:-.pkg-assets}"
 mkdir -p "${OUT_DIR}/completions" "${OUT_DIR}/man"
 
 go run ./cmd/matiz completion bash > "${OUT_DIR}/completions/matiz.bash"

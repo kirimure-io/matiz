@@ -18,3 +18,7 @@ Thumbs.db
 # Logs de teste multi-distro
 matiz-test-*.log
 logs/
+
+# Artefatos temporários de build/empacotamento
+dist/
+.pkg-assets/
