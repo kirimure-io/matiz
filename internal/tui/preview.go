@@ -9,8 +9,8 @@ import (
 	"github.com/kirimure/matiz/internal/palette"
 )
 
-// supportsTruecolor verifica se deve emitir sequências ANSI coloridas.
-func supportsTruecolor() bool {
+// SupportsTruecolor verifica se deve emitir sequências ANSI coloridas.
+func SupportsTruecolor() bool {
 	if os.Getenv("NO_COLOR") != "" {
 		return false
 	}
@@ -18,6 +18,15 @@ func supportsTruecolor() bool {
 		return false
 	}
 	return true
+}
+
+// Colorize aplica cor truecolor ANSI usando um hex da paleta Matiz quando suportado.
+func Colorize(hex, text string, useColor bool) string {
+	if !useColor {
+		return text
+	}
+	r, g, b := color.HexToRGB(hex)
+	return fmt.Sprintf("\x1b[38;2;%d;%d;%dm%s\x1b[0m", r, g, b, text)
 }
 
 // RenderPalettePreview gera uma prévia compacta das 4 variantes circadianas

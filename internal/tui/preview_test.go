@@ -32,19 +32,26 @@ func TestRenderPalettePreviewPlainAndColor(t *testing.T) {
 func TestSupportsTruecolorRespectsEnv(t *testing.T) {
 	t.Setenv("NO_COLOR", "1")
 	t.Setenv("TERM", "xterm-256color")
-	if supportsTruecolor() {
+	if SupportsTruecolor() {
 		t.Fatalf("expected false when NO_COLOR is set")
 	}
 
 	t.Setenv("NO_COLOR", "")
 	t.Setenv("TERM", "dumb")
-	if supportsTruecolor() {
+	if SupportsTruecolor() {
 		t.Fatalf("expected false when TERM=dumb")
 	}
 
 	t.Setenv("NO_COLOR", "")
 	t.Setenv("TERM", "xterm-256color")
-	if !supportsTruecolor() {
+	if !SupportsTruecolor() {
 		t.Fatalf("expected true for standard terminal without NO_COLOR")
+	}
+
+	if got := Colorize("#74b886", "OK", false); got != "OK" {
+		t.Fatalf("expected plain text when useColor=false, got %q", got)
+	}
+	if got := Colorize("#74b886", "OK", true); !strings.Contains(got, "\x1b[38;2;") {
+		t.Fatalf("expected ANSI escape when useColor=true, got %q", got)
 	}
 }

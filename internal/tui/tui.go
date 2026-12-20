@@ -39,7 +39,7 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 	fmt.Println("║  Matiz — Instalador Interativo (4 Variantes Circadianas)   ║")
 	fmt.Println("║  Alvorada · Dia · Entardecer · Noite                       ║")
 	fmt.Println("╚════════════════════════════════════════════════════════════╝")
-	fmt.Print(RenderPalettePreview(pal, supportsTruecolor()))
+	fmt.Print(RenderPalettePreview(pal, SupportsTruecolor()))
 	if params.DryRun {
 		fmt.Println("  [modo simulação --dry-run: nenhum arquivo será alterado]")
 	}

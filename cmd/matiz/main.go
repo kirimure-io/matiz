@@ -43,7 +43,9 @@ func main() {
 	case "completion":
 		err = cmdCompletion(os.Args[2:])
 	case "doctor":
-		err = cmdDoctor()
+		err = cmdDoctor(os.Args[2:])
+	case "preview":
+		err = cmdPreview()
 	case "man":
 		fmt.Print(manpage.Generate(version))
 	case "install":
@@ -55,7 +57,11 @@ func main() {
 	case "help", "-h", "--help":
 		printHelp()
 	default:
-		fmt.Fprintf(os.Stderr, "Subcomando desconhecido: %q\n\n", os.Args[1])
+		fmt.Fprintf(os.Stderr, "Subcomando desconhecido: %q\n", os.Args[1])
+		if hint := suggestCommand(os.Args[1]); hint != "" {
+			fmt.Fprintf(os.Stderr, "Você quis dizer: matiz %s?\n", hint)
+		}
+		fmt.Fprintln(os.Stderr)
 		printHelp()
 		os.Exit(1)
 	}
@@ -80,7 +86,9 @@ func printHelp() {
 	fmt.Fprintln(w, "  \tOpções: --status, --json, --apply <variante>, --no-notify, --log-level <nível>, --dry-run")
 	fmt.Fprintln(w, "  audit\tExecuta as 64 verificações de WCAG 2.1, OKLCH e ergonomia OLED")
 	fmt.Fprintln(w, "  \tOpções: --json")
-	fmt.Fprintln(w, "  doctor\tDiagnostica config, convergência, ferramentas, timer e sessão gráfica")
+	fmt.Fprintln(w, "  doctor\tDiagnostica config, convergência, ferramentas, timer e autocomplete")
+	fmt.Fprintln(w, "  \tOpções: --json")
+	fmt.Fprintln(w, "  preview\tMostra uma prévia truecolor das 4 variantes no terminal")
 	fmt.Fprintln(w, "  build\tGera os 246 arquivos em themes/ e docs/ (index.html, ciencia.html e favicon.svg)")
 	fmt.Fprintln(w, "  \tOpções: --out <diretório> (padrão: .)")
 	fmt.Fprintln(w, "  export\tExporta um formato/variante específico para stdout")
@@ -90,6 +98,60 @@ func printHelp() {
 	fmt.Fprintln(w, "  version\tExibe a versão do binário")
 	fmt.Fprintln(w, "  help\tExibe esta ajuda")
 	_ = w.Flush()
+}
+
+func cmdPreview() error {
+	pal, err := palette.LoadDefault()
+	if err != nil {
+		return err
+	}
+	fmt.Println("Matiz — Prévia das 4 variantes circadianas")
+	fmt.Println()
+	fmt.Print(tui.RenderPalettePreview(pal, tui.SupportsTruecolor()))
+	return nil
+}
+
+func suggestCommand(input string) string {
+	candidates := []string{"install", "solar", "audit", "doctor", "preview", "build", "export", "completion", "man", "version", "help"}
+	s := strings.ToLower(strings.TrimPrefix(strings.TrimPrefix(input, "--"), "-"))
+	best, bestDist := "", 3
+	for _, c := range candidates {
+		d := editDistance(s, c)
+		if d < bestDist {
+			best = c
+			bestDist = d
+		}
+	}
+	return best
+}
+
+func editDistance(a, b string) int {
+	ra, rb := []rune(a), []rune(b)
+	dp := make([]int, len(rb)+1)
+	for j := range dp {
+		dp[j] = j
+	}
+	for i := 1; i <= len(ra); i++ {
+		prev := dp[0]
+		dp[0] = i
+		for j := 1; j <= len(rb); j++ {
+			cur := dp[j]
+			cost := 0
+			if ra[i-1] != rb[j-1] {
+				cost = 1
+			}
+			m := dp[j] + 1
+			if dp[j-1]+1 < m {
+				m = dp[j-1] + 1
+			}
+			if prev+cost < m {
+				m = prev + cost
+			}
+			dp[j] = m
+			prev = cur
+		}
+	}
+	return dp[len(rb)]
 }
 
 func cmdAudit(args []string) error {
@@ -344,6 +406,9 @@ func cmdSolar(args []string) error {
 			return fmt.Errorf("variante inválida: %q (use alvorada, dia, entardecer ou noite)", *applyVar)
 		}
 		solarLog(logLevel, "info", "reconciliando manualmente (--apply=%s)", *applyVar)
+		if len(cfg.Tools) == 0 {
+			solarLog(logLevel, "warn", "nenhuma ferramenta configurada em config.json — execute 'matiz install' para aplicar nos seus apps")
+		}
 		return applyTransition(cfg, pal, *applyVar, info.PeriodID, cfgHash, true, logLevel, *dryRun)
 	}
 

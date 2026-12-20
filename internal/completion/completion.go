@@ -61,7 +61,7 @@ _matiz_completions() {
   cmd="${COMP_WORDS[1]:-}"
 
   if [[ ${COMP_CWORD} -eq 1 ]]; then
-    COMPREPLY=( $(compgen -W "install solar audit doctor build export completion man version help" -- "${cur}") )
+    COMPREPLY=( $(compgen -W "install solar audit doctor preview build export completion man version help" -- "${cur}") )
     return 0
   fi
 
@@ -91,7 +91,7 @@ _matiz_completions() {
     solar)
       COMPREPLY=( $(compgen -W "--status --json --apply --no-notify --log-level --dry-run" -- "${cur}") )
       ;;
-    audit)
+    audit|doctor)
       COMPREPLY=( $(compgen -W "--json" -- "${cur}") )
       ;;
     build)
@@ -126,6 +126,7 @@ _matiz() {
     'solar:Ajusta as cores conforme o nascer e pôr do sol'
     'audit:Executa as verificações WCAG 2.1, OKLCH e OLED'
     'doctor:Diagnostica config, convergência, ferramentas e timer solar'
+    'preview:Exibe prévia truecolor das 4 variantes circadianas'
     'build:Gera todos os arquivos em themes/ e docs/'
     'export:Exporta um formato e variante para stdout'
     'completion:Gera script de autocomplete para o shell'
@@ -159,7 +160,7 @@ _matiz() {
             '--log-level[Nível de log do serviço]:nível:(%s)' \
             '--dry-run[Simula a troca sem alterar arquivos]'
           ;;
-        audit)
+        audit|doctor)
           _arguments \
             '--json[Emite resultado em JSON]'
           ;;
@@ -199,6 +200,7 @@ func fishScript() string {
 		"complete -c matiz -n '__fish_use_subcommand' -a solar -d 'Ajusta as cores conforme o horário solar'",
 		"complete -c matiz -n '__fish_use_subcommand' -a audit -d 'Executa verificações WCAG 2.1, OKLCH e OLED'",
 		"complete -c matiz -n '__fish_use_subcommand' -a doctor -d 'Diagnostica config, convergência e timer'",
+		"complete -c matiz -n '__fish_use_subcommand' -a preview -d 'Mostra prévia truecolor das 4 variantes'",
 		"complete -c matiz -n '__fish_use_subcommand' -a build -d 'Gera todos os arquivos em themes/ e docs/'",
 		"complete -c matiz -n '__fish_use_subcommand' -a export -d 'Exporta um formato e variante para stdout'",
 		"complete -c matiz -n '__fish_use_subcommand' -a completion -d 'Gera script de autocomplete para o shell'",
@@ -219,8 +221,9 @@ func fishScript() string {
 		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from solar' -l log-level -xa '%s' -d 'Nível de log'", strings.Join(LogLevels, " ")),
 		"complete -c matiz -n '__fish_seen_subcommand_from solar' -l dry-run -d 'Simula sem alterar arquivos'",
 		"",
-		"# audit",
+		"# audit / doctor",
 		"complete -c matiz -n '__fish_seen_subcommand_from audit' -l json -d 'Emite resultado em JSON'",
+		"complete -c matiz -n '__fish_seen_subcommand_from doctor' -l json -d 'Emite diagnóstico em JSON'",
 		"",
 		"# build",
 		"complete -c matiz -n '__fish_seen_subcommand_from build' -l out -r -d 'Diretório raiz de saída'",
@@ -250,7 +253,7 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
     param($wordToComplete, $commandAst, $cursorPosition)
 
     $tokens = $commandAst.CommandElements | ForEach-Object { $_.Extent.Text }
-    $subcommands = @('install', 'solar', 'audit', 'doctor', 'build', 'export', 'completion', 'man', 'version', 'help')
+    $subcommands = @('install', 'solar', 'audit', 'doctor', 'preview', 'build', 'export', 'completion', 'man', 'version', 'help')
     $variants = @(%s)
     $formats = @(%s)
     $shells = @(%s)
@@ -288,6 +291,7 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
         'install'    { @('--dry-run', '--uninstall', '--themes-dir') }
         'solar'      { @('--status', '--json', '--apply', '--no-notify', '--log-level', '--dry-run') }
         'audit'      { @('--json') }
+        'doctor'     { @('--json') }
         'build'      { @('--out') }
         'export'     { @('--format', '--variant') }
         'completion' { $shells }

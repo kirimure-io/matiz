@@ -34,8 +34,14 @@ Abre o instalador interativo TUI em 6 etapas (variantes, ferramentas, cópia ou 
 .B solar \fR[\fB--status\fR] [\fB--apply\fR \fIvariante\fR] [\fB--no-notify\fR] [\fB--log-level\fR \fInível\fR] [\fB--dry-run\fR]
 Reconcilia as ferramentas configuradas conforme o horário solar local e \fI~/.config/matiz/config.json\fR.
 .TP
-.B audit
+.B audit \fR[\fB--json\fR]
 Executa todas as verificações de contraste WCAG 2.1, ergonomia OLED e harmonia OKLCH nas 4 variantes.
+.TP
+.B doctor \fR[\fB--json\fR]
+Diagnostica configuração, convergência, ferramentas instaladas, timer \fBsystemd --user\fR, sessão gráfica e autocomplete do shell.
+.TP
+.B preview
+Exibe uma prévia truecolor ANSI das 4 variantes circadianas no terminal (respeita \fBNO_COLOR\fR).
 .TP
 .B build \fR[\fB--out\fR \fIdiretório\fR]
 Gera todos os arquivos de tema em \fIthemes/\fR e a vitrine HTML em \fIdocs/\fR.

@@ -72,8 +72,26 @@ func TestOtherCommandsAndDoctor(t *testing.T) {
 	if err := cmdCompletion([]string{"zsh"}); err != nil {
 		t.Fatalf("cmdCompletion zsh failed: %v", err)
 	}
-	if err := cmdDoctor(); err != nil {
+	if err := cmdDoctor(nil); err != nil {
 		t.Fatalf("cmdDoctor failed: %v", err)
+	}
+	if err := cmdDoctor([]string{"--json"}); err != nil {
+		t.Fatalf("cmdDoctor --json failed: %v", err)
+	}
+	if err := cmdDoctor([]string{"--help"}); err != nil {
+		t.Fatalf("cmdDoctor --help failed: %v", err)
+	}
+	if err := cmdPreview(); err != nil {
+		t.Fatalf("cmdPreview failed: %v", err)
+	}
+	if got := suggestCommand("soral"); got != "solar" {
+		t.Fatalf("suggestCommand(soral) = %q, want solar", got)
+	}
+	if got := suggestCommand("doctr"); got != "doctor" {
+		t.Fatalf("suggestCommand(doctr) = %q, want doctor", got)
+	}
+	if got := suggestCommand("zzzzzzzz"); got != "" {
+		t.Fatalf("suggestCommand(zzzzzzzz) = %q, want empty", got)
 	}
 }
 
