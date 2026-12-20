@@ -55,3 +55,24 @@ func TestSupportsTruecolorRespectsEnv(t *testing.T) {
 		t.Fatalf("expected ANSI escape when useColor=true, got %q", got)
 	}
 }
+
+func TestRenderPalettePreviewColumnsAligned(t *testing.T) {
+	pal, err := palette.LoadDefault()
+	if err != nil {
+		t.Fatalf("LoadDefault failed: %v", err)
+	}
+	out := RenderPalettePreview(pal, false)
+	lines := strings.Split(strings.TrimSuffix(out, "\n"), "\n")
+	if len(lines) != 4 {
+		t.Fatalf("expected 4 variant lines, got %d:\n%s", len(lines), out)
+	}
+	wantCol := strings.Index(lines[0], "bg=#")
+	if wantCol < 0 {
+		t.Fatalf("expected 'bg=#' in line %q", lines[0])
+	}
+	for i, line := range lines[1:] {
+		if col := strings.Index(line, "bg=#"); col != wantCol {
+			t.Errorf("line %d (%q) has 'bg=#' at col %d, want %d", i+1, line, col, wantCol)
+		}
+	}
+}

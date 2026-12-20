@@ -204,3 +204,33 @@ func TestDarwinAndWindowsSchedulerHelpers(t *testing.T) {
 		}
 	}
 }
+
+func TestInstallWindowsUsesSyncCommand(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("stub shell requer POSIX")
+	}
+	tmp := t.TempDir()
+	binDir := t.TempDir()
+	argsFile := filepath.Join(tmp, "args.txt")
+	stub := filepath.Join(binDir, "schtasks")
+	script := "#!/bin/sh\nprintf '%s\\n' \"$@\" > '" + argsFile + "'\nexit 0\n"
+	if err := os.WriteFile(stub, []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", binDir)
+
+	if _, err := installWindows(`C:\matiz.exe`, false); err != nil {
+		t.Fatalf("installWindows failed: %v", err)
+	}
+	data, err := os.ReadFile(argsFile)
+	if err != nil {
+		t.Fatalf("failed reading captured schtasks args: %v", err)
+	}
+	args := string(data)
+	if !strings.Contains(args, "sync") {
+		t.Fatalf("expected schtasks args to contain 'sync', got:\n%s", args)
+	}
+	if strings.Contains(args, "solar") {
+		t.Fatalf("expected schtasks args NOT to contain legacy 'solar', got:\n%s", args)
+	}
+}

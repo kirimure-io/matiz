@@ -76,3 +76,23 @@ func TestRunReloadCmd(t *testing.T) {
 		t.Fatalf("expected no note for missing binary, got %v", n)
 	}
 }
+
+func TestReloadPlasma6LogsFailureWarning(t *testing.T) {
+	if runtime.GOOS != "linux" {
+		t.Skip("teste específico de plasma-apply-colorscheme no Linux")
+	}
+	binDir := t.TempDir()
+	stub := filepath.Join(binDir, "plasma-apply-colorscheme")
+	if err := os.WriteFile(stub, []byte("#!/bin/sh\necho 'no display' >&2\nexit 1\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", binDir)
+
+	notes := Reload([]Tool{{ID: "plasma6", Name: "KDE Plasma 6"}}, "noite", "", false)
+	if len(notes) != 1 {
+		t.Fatalf("expected 1 warning note, got %v", notes)
+	}
+	if !strings.Contains(notes[0], "aviso: plasma-apply-colorscheme MatizNoite falhou:") || !strings.Contains(notes[0], "no display") {
+		t.Fatalf("unexpected plasma6 failure note: %q", notes[0])
+	}
+}

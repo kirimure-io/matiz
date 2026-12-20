@@ -9,8 +9,10 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/kirimure/matiz/internal/config"
+	"github.com/kirimure/matiz/internal/solar"
 )
 
 func captureStdout(t *testing.T, fn func() error) (string, error) {
@@ -401,5 +403,47 @@ func TestInstallDryRunAndSyncWithTools(t *testing.T) {
 	}
 	if err := cmdBuild([]string{"--out", cfgPath}); err == nil {
 		t.Fatalf("expected error from cmdBuild when --out is a regular file")
+	}
+}
+
+func TestSyncReconcilesWhenConfigChangesOnSameVariant(t *testing.T) {
+	tmp := t.TempDir()
+	cfgDir := filepath.Join(tmp, ".config")
+	t.Setenv("HOME", tmp)
+	t.Setenv("XDG_CONFIG_HOME", cfgDir)
+	t.Setenv("PATH", t.TempDir())
+
+	cfg := config.DefaultConfig()
+	cfg.Tools = []string{"ghostty"}
+	cfg.EditConfigs = true
+	cfg.NotifyHydration = false
+	if err := config.Save(cfg); err != nil {
+		t.Fatal(err)
+	}
+
+	variant := solar.CurrentPeriod(time.Now(), cfg.Location.Latitude, cfg.Location.Longitude).Variant
+	if err := config.WriteCurrent(variant); err != nil {
+		t.Fatal(err)
+	}
+	// Simula upgrade de versão antiga: mesma variante ativa, mas sem ConfigHash.
+	if err := config.SaveState(config.State{LastApplied: variant, ConfigHash: ""}); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := cmdSync([]string{"--no-notify"}); err != nil {
+		t.Fatalf("cmdSync failed: %v", err)
+	}
+
+	themePath := filepath.Join(cfgDir, "ghostty", "themes", "matiz-noite")
+	if _, err := os.Stat(themePath); err != nil {
+		t.Fatalf("expected ghostty theme %s to be installed during reconcile: %v", themePath, err)
+	}
+	st, err := config.LoadState()
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantHash := config.ConfigHash(version, cfg)
+	if st.ConfigHash != wantHash {
+		t.Fatalf("state.ConfigHash = %q, want %q", st.ConfigHash, wantHash)
 	}
 }
