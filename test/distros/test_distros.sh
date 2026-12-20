@@ -15,17 +15,29 @@ run_all() {
     echo "[${DISTRO_NAME}] Instalando pacote: ${PKG}"
     dpkg -i "${PKG}"
     test -f /usr/share/bash-completion/completions/matiz
+    grep -q "_matiz_completions" /usr/share/bash-completion/completions/matiz
     test -f /usr/share/zsh/vendor-completions/_matiz
+    grep -q "#compdef matiz" /usr/share/zsh/vendor-completions/_matiz
     test -f /usr/share/fish/vendor_completions.d/matiz.fish
+    grep -q "complete -c matiz" /usr/share/fish/vendor_completions.d/matiz.fish
     test -f /usr/share/man/man1/matiz.1.gz
+    gzip -t /usr/share/man/man1/matiz.1.gz
+    test -f /usr/share/applications/io.kirimure.Matiz.desktop
+    test -f /usr/share/icons/hicolor/scalable/apps/io.kirimure.Matiz.svg
   elif command -v rpm >/dev/null 2>&1 && ls /dist/*.rpm >/dev/null 2>&1; then
     PKG="$(ls /dist/*.rpm | head -n1)"
     echo "[${DISTRO_NAME}] Instalando pacote: ${PKG}"
     rpm -ivh "${PKG}"
     test -f /usr/share/bash-completion/completions/matiz
+    grep -q "_matiz_completions" /usr/share/bash-completion/completions/matiz
     test -f /usr/share/zsh/site-functions/_matiz
+    grep -q "#compdef matiz" /usr/share/zsh/site-functions/_matiz
     test -f /usr/share/fish/vendor_completions.d/matiz.fish
+    grep -q "complete -c matiz" /usr/share/fish/vendor_completions.d/matiz.fish
     test -f /usr/share/man/man1/matiz.1.gz
+    gzip -t /usr/share/man/man1/matiz.1.gz
+    test -f /usr/share/applications/io.kirimure.Matiz.desktop
+    test -f /usr/share/icons/hicolor/scalable/apps/io.kirimure.Matiz.svg
   elif [ -x /out/matiz ]; then
     echo "[${DISTRO_NAME}] Usando binário estático /out/matiz"
     cp /out/matiz /usr/local/bin/matiz
@@ -62,9 +74,14 @@ EOF
   cat >> /tmp/run_matiz_tests.sh <<'EOF'
 echo "-> matiz version: $(matiz version)"
 matiz audit >/dev/null
+matiz audit --json | grep -q '"passed": 64'
 matiz status >/dev/null
+matiz status --json | grep -q '"recommended"'
+matiz doctor --json | grep -q '"checks"'
+matiz preview | grep -q "Matiz Noite"
+matiz man | grep -q ".TH MATIZ 1"
 matiz export --format alacritty --variant alvorada | grep -q "Matiz"
-matiz export --format ghostty --variant noite | grep -q "background"
+matiz export ghostty --variant noite | grep -q "background"
 matiz completion bash | grep -q "_matiz_completions"
 matiz completion zsh | grep -q "#compdef matiz"
 
