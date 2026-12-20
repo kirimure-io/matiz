@@ -216,7 +216,7 @@ func TestRunInstallWithDetectionHistoryAndCustomCity(t *testing.T) {
 	if strings.Contains(out, "Nenhuma ferramenta selecionada") {
 		t.Fatalf("RunInstall exited early with no tools selected:\n%s", out)
 	}
-	for _, want := range []string{"Histórico verificado", "1 ratificada(s), 1 nova(s)", "✓", "Catálogo completo por categoria:", "MinhaCidade", "Etapa 6/6"} {
+	for _, want := range []string{"Histórico verificado", "1 ratificada(s), 1 ignorada(s) por não estarem instaladas", "✓", "Catálogo completo por categoria:", "MinhaCidade", "Etapa 6/6"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("RunInstall output missing %q:\n%s", want, out)
 		}

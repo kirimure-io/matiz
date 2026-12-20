@@ -259,4 +259,19 @@ func TestSymlinkInstallDetectAndErrors(t *testing.T) {
 	if err := RemoveBlock(filepath.Join(tmp, "dry.conf"), "#", true, rep); err != nil {
 		t.Fatalf("RemoveBlock dry-run failed: %v", err)
 	}
+
+	// Existência de ~/.config/matiz não deve gerar falso positivo para starship, delta ou fzf.
+	matizCfgDir := filepath.Join(cfgDir, "matiz")
+	if err := os.MkdirAll(matizCfgDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(matizCfgDir, "config.json"), []byte("{}"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	detectedAfterMatiz := Detect(all)
+	for _, id := range []string{"starship", "delta", "fzf"} {
+		if detectedAfterMatiz[id] {
+			t.Errorf("did not expect %q to be detected just because ~/.config/matiz exists", id)
+		}
+	}
 }

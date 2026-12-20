@@ -73,14 +73,14 @@ func isSharedDir(dir, home, cfgDir, localData string) bool {
 	if clean == "." || clean == string(filepath.Separator) {
 		return true
 	}
-	for _, shared := range []string{home, cfgDir, localData} {
+	for _, shared := range []string{home, cfgDir, localData, filepath.Join(cfgDir, "matiz")} {
 		if shared != "" && clean == filepath.Clean(shared) {
 			return true
 		}
 	}
 	base := strings.ToLower(filepath.Base(clean))
 	switch base {
-	case "themes", "colors", "color-schemes", "extensions", "snippets", "styles", "config", ".config", "share", "applications":
+	case "themes", "colors", "color-schemes", "extensions", "snippets", "styles", "config", ".config", "share", "applications", "matiz":
 		return true
 	}
 	return false

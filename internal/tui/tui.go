@@ -70,16 +70,19 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 			}
 			if allowHist {
 				fromHistory = tools.DetectFromHistory(allTools, histFiles)
-				ratified, extras := 0, 0
+				ratified, ignored := 0, 0
 				for id := range fromHistory {
 					if detected[id] {
 						ratified++
 					} else {
-						detected[id] = true
-						extras++
+						ignored++
 					}
 				}
-				fmt.Printf("  Histórico verificado (%d arquivo(s)): %d ratificada(s), %d nova(s) encontrada(s).\n", len(histFiles), ratified, extras)
+				fmt.Printf("  Histórico verificado (%d arquivo(s)): %d ratificada(s)", len(histFiles), ratified)
+				if ignored > 0 {
+					fmt.Printf(", %d ignorada(s) por não estarem instaladas", ignored)
+				}
+				fmt.Println(".")
 			}
 		}
 		fmt.Println()
@@ -100,6 +103,12 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 
 	showFullList := len(detectedList) == 0
 	if len(detectedList) > 0 {
+		maxName := 0
+		for _, t := range detectedList {
+			if n := len([]rune(t.Name)); n > maxName {
+				maxName = n
+			}
+		}
 		labels := make([]string, len(detectedList))
 		pre := make([]bool, len(detectedList))
 		for i, t := range detectedList {
@@ -107,7 +116,7 @@ func RunInstall(pal *palette.Palette, params InstallParams) error {
 			if fromHistory[t.ID] {
 				origin = " ✓"
 			}
-			labels[i] = fmt.Sprintf("%-19s [%-9s]%s", t.Name, t.Category, origin)
+			labels[i] = fmt.Sprintf("%-*s [%-9s]%s", maxName, t.Name, t.Category, origin)
 			pre[i] = true
 		}
 		chosenDetected, err := pr.MultiSelectColumns("Ferramentas detectadas no seu sistema:", labels, pre, 2)
