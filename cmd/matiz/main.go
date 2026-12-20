@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"text/tabwriter"
 	"time"
 
 	"github.com/kirimure/matiz/internal/completion"
@@ -60,24 +61,26 @@ func main() {
 }
 
 func printHelp() {
-	fmt.Println(`Matiz — Cores da Baía de Todos-os-Santos para o seu dia inteiro.
-
-Uso:
-  matiz <comando> [opções]
-
-Comandos:
-  install   Instalador interativo TUI (4 variantes + localidade + timer solar)
-            Opções: --dry-run, --uninstall, --themes-dir <caminho>
-  solar     Ajusta as cores conforme o nascer/pôr do sol (100% offline)
-            Opções: --status, --apply <variante>, --no-notify, --dry-run
-  audit     Executa as 52 verificações de WCAG 2.1, OKLCH e ergonomia OLED
-  build     Gera os 246 arquivos em themes/ e docs/ (index.html, ciencia.html e favicon.svg)
-            Opções: --out <diretório> (padrão: .)
-  export      Exporta um formato/variante específico para stdout
-              Opções: --format <ferramenta> --variant <alvorada|dia|entardecer|noite>
-  completion  Gera script de autocomplete para o shell (bash|zsh|fish|powershell)
-  version   Exibe a versão do binário
-  help      Exibe esta ajuda`)
+	fmt.Println("Matiz — Cores da Baía de Todos-os-Santos para o seu dia inteiro.")
+	fmt.Println()
+	fmt.Println("Uso:")
+	fmt.Println("  matiz <comando> [opções]")
+	fmt.Println()
+	fmt.Println("Comandos:")
+	w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
+	fmt.Fprintln(w, "  install\tInstalador interativo TUI (4 variantes + localidade + timer solar)")
+	fmt.Fprintln(w, "  \tOpções: --dry-run, --uninstall, --themes-dir <caminho>")
+	fmt.Fprintln(w, "  solar\tAjusta as cores conforme o nascer/pôr do sol (100% offline)")
+	fmt.Fprintln(w, "  \tOpções: --status, --apply <variante>, --no-notify, --log-level <nível>, --dry-run")
+	fmt.Fprintln(w, "  audit\tExecuta as 64 verificações de WCAG 2.1, OKLCH e ergonomia OLED")
+	fmt.Fprintln(w, "  build\tGera os 246 arquivos em themes/ e docs/ (index.html, ciencia.html e favicon.svg)")
+	fmt.Fprintln(w, "  \tOpções: --out <diretório> (padrão: .)")
+	fmt.Fprintln(w, "  export\tExporta um formato/variante específico para stdout")
+	fmt.Fprintln(w, "  \tOpções: --format <ferramenta> --variant <alvorada|dia|entardecer|noite>")
+	fmt.Fprintln(w, "  completion\tGera script de autocomplete para o shell (bash|zsh|fish|powershell)")
+	fmt.Fprintln(w, "  version\tExibe a versão do binário")
+	fmt.Fprintln(w, "  help\tExibe esta ajuda")
+	_ = w.Flush()
 }
 
 func cmdAudit() error {

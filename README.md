@@ -1,10 +1,15 @@
 # Matiz
 
+[![Release](https://img.shields.io/github/v/release/kirimure/matiz?style=flat-square&color=d3a859)](https://github.com/kirimure/matiz/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/kirimure/matiz/ci.yml?style=flat-square&branch=main)](https://github.com/kirimure/matiz/actions/workflows/ci.yml)
+[![Go](https://img.shields.io/github/go-mod/go-version/kirimure/matiz?style=flat-square&color=56b6b2)](go.mod)
+[![Licença MIT](https://img.shields.io/github/license/kirimure/matiz?style=flat-square&color=6496c2)](LICENSE)
+
 Uma **família de esquemas de cores costeira e circadiana**, inspirada no equilíbrio do Solarized e nascida do mesmo horizonte de luz, areia e mar que dá vida à [`kirimure.io`](https://kirimure.io) — em Salvador, na Baía de Todos-os-Santos.
 
 Vitrine interativa: **[matiz.kirimure.io](https://matiz.kirimure.io)**
 
-Tudo vive em um **binário único em Go (`100% stdlib`, zero dependências externas)** com a fonte única da paleta (`palette/matiz.toml`) embutida: instalador interativo TUI, ajuste solar 100% offline com aviso de reinício quando necessário, auditoria WCAG 2.1 / OKLCH / OLED e geração determinística de **237 arquivos** para terminais, shells, editores, IDEs, CLI, apps, desktop Linux, navegadores e web.
+Tudo vive em um **binário único em Go (`100% stdlib`, zero dependências externas)** com a fonte única da paleta (`palette/matiz.toml`) embutida: instalador interativo TUI, ajuste solar 100% offline com aviso de reinício quando necessário, auditoria WCAG 2.1 / OKLCH / OLED (**64/64 verificações**) e geração determinística de **246 arquivos** para terminais, shells, editores, IDEs, CLI, apps, desktop Linux, navegadores e web.
 
 ---
 
@@ -36,10 +41,13 @@ Tudo vive em um **binário único em Go (`100% stdlib`, zero dependências exter
 
 ## Início Rápido (Binário Único em Go)
 
-Baixe o pacote para seu sistema na página de **Releases** (`.deb`, `.rpm`, `.AppImage`, `.flatpak`, `.dmg`/`.pkg` universal, `.zip`, `matiz.rb`, `matiz.json`, Winget e Chocolatey `.nupkg`) ou compile direto com Go:
+Baixe o pacote para seu sistema na página de **Releases** (`.deb`, `.rpm`, `.AppImage`, `.flatpak`, `.dmg`/`.pkg` universal, `.zip`, `matiz.rb`, `matiz.json`, Winget e Chocolatey `.nupkg`), instale via Go ou compile direto:
 
 ```bash
-# Compilar o binário único (zero dependências externas)
+# Instalar direto com Go (binário único, zero dependências externas)
+go install github.com/kirimure/matiz/cmd/matiz@latest
+
+# Ou compilar localmente a partir do repositório
 go build -o matiz ./cmd/matiz
 
 # Abrir o instalador interativo TUI (4 variantes + localidade + timer solar)
@@ -97,15 +105,15 @@ go test -v ./...
 
 ---
 
-## Ecossistema Suportado (237 arquivos gerados)
+## Ecossistema Suportado (246 arquivos gerados)
 
 - **Terminais** (`themes/terminals/`): Ghostty, Kitty, Alacritty, WezTerm, Foot, GNOME Terminal, Konsole, Windows Terminal, iTerm2, Terminal.app, Termux, Terminator
 - **Shells** (`themes/shells/`): Fish, Zsh (`zsh-syntax-highlighting`), Oh My Posh
 - **Editores e IDEs** (`themes/editors/`): Neovim, Vim clássico, VS Code, Helix, Zed, JetBrains IDEs, Sublime Text, Emacs, Notepad++, Xcode, Kate, Geany
-- **CLI / TUI** (`themes/cli/`): tmux, fzf, bat (`.tmTheme`), git-delta, lazygit, Starship, btop, glow, Zellij, Yazi
+- **CLI / TUI** (`themes/cli/`): tmux, fzf, bat (`.tmTheme`), git-delta, lazygit, Starship, btop, glow, Zellij, Yazi, Antigravity CLI (`agy`)
 - **Apps e Comunicação** (`themes/apps/`): Obsidian, Typora, Insomnia, DBeaver, Discord, Slack, Telegram Desktop
-- **Desktop Linux e Navegadores** (`themes/desktop/`, `themes/browsers/`): Rofi, Fuzzel, Wofi, Waybar, Polybar, i3, Sway, Hyprland, Dunst, Mako, GTK 3/4, Firefox, Chrome
-- **Web e Padrões** (`themes/web/`, `themes/base16/`, `themes/base24/`): variáveis CSS (`[data-theme]`), Tailwind CSS v4 (`@theme`), W3C DTCG `tokens.json`, Base16, Base24, `docs/index.html` e `docs/ciencia.html`
+- **Desktop Linux e Navegadores** (`themes/desktop/`, `themes/browsers/`): KDE Plasma 6, Rofi, Fuzzel, Wofi, Waybar, Polybar, i3, Sway, Hyprland, Dunst, Mako, GTK 3/4, Firefox, Chrome
+- **Web e Padrões** (`themes/web/`, `themes/base16/`, `themes/base24/`): variáveis CSS (`[data-theme]`), Tailwind CSS v4 (`@theme`), W3C DTCG `tokens.json`, Base16, Base24, `docs/index.html`, `docs/ciencia.html` e `docs/favicon.svg`
 
 > Veja também `matiz export --format <ferramenta> --variant <variante>` e o guia [docs/COMUNIDADE.md](docs/COMUNIDADE.md) para integrar com `tinted-theming`, `stylix` e `flavours`.
 

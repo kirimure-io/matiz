@@ -4,6 +4,70 @@ Todas as mudanças relevantes do **Matiz** são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e este projeto segue [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+- Reconciliação declarativa no `matiz solar` (estilo Kubernetes) usando `config_hash` em `state.json`.
+- Suporte a `log_level` (`error`, `warn`, `info`, `debug`) em `~/.config/matiz/config.json` e flag `matiz solar --log-level`.
+- Status de convergência e `log_level` ativo na saída de `matiz solar --status`.
+- `PassEnvironment=DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP DBUS_SESSION_BUS_ADDRESS` no `matiz-solar.service`.
+- Avisos uniformes de falha em `tools.Reload` para `tmux`, `plasma6` e hook `on_switch`.
+- Testes unitários para `cmdSolar` em `cmd/matiz/main_test.go`.
+
+### Documentação
+- Instruções detalhadas e revisadas de autocomplete (Bash, Zsh, Fish e PowerShell) em `README.md` e `docs/INSTALACAO.md`.
+- Documentação de `log_level`, reconciliação declarativa e fluxo de adição de novas ferramentas (`docs/ADICIONAR-FERRAMENTA.md`).
+
+## [0.6.0] — 2026-12-19
+
+### Alterado
+- Geradores reorganizados por categoria de ferramentas (em substituição a `wave1..wave4`).
+- Testes `*_extra_test.go` mesclados nos arquivos de teste principais.
+
+### Adicionado
+- Suíte de testes E2E multi-distro com Podman (`test/distros/`).
+- Race detector (`-race`), validação de scripts e smoke E2E multi-distro no CI.
+
+## [0.5.1] — 2026-12-19
+
+### Adicionado
+- Gerador `matiz completion` para `bash`, `zsh`, `fish` e `powershell`.
+
+### Corrigido
+- `matiz version` passa a exibir apenas a versão SemVer.
+- Instalador substitui symlinks quebrados ao copiar temas.
+
+## [0.5.0] — 2026-12-19
+
+### Adicionado
+- Suporte a **KDE Plasma 6** (`.colors` e troca automática via `plasma-apply-colorscheme`).
+- Template de issue para solicitação de novas apps (`.github/ISSUE_TEMPLATE/solicitar-app.yml`).
+- CTAs de instalação e download na vitrine HTML.
+
+## [0.4.2] — 2026-12-19
+
+### Adicionado
+- Suporte a **Antigravity CLI (`agy`)** com temas JSON nativos.
+- Ícone do Farol da Barra e lista filtrável de apps na vitrine.
+
+### Corrigido
+- Calibração de contraste em `elev`/`vis`, $\Delta H$ e oceano noturno (`64/64` verificações aprovadas).
+
+## [0.4.1] — 2026-12-19
+
+### Adicionado
+- Gerenciamento automático de bloco demarcado no `init.lua` do Neovim.
+
+### Corrigido
+- Contraste ANSI aprimorado nos temas claros e sintaxe enriquecida no Neovim.
+
+## [0.4.0] — 2026-12-19
+
+### Adicionado
+- Ondas 1–4 integradas: terminais, shells, editores/IDEs, produtividade, desktop Linux, navegadores, Discord, Slack e Telegram.
+- Subcomando `matiz export --format <ferramenta> --variant <variante>`.
+- Guia da comunidade (`docs/COMUNIDADE.md`) para `tinted-theming`, `stylix` e `flavours`.
+
 ## [0.1.0] — 2026-12-19
 
 ### Adicionado
