@@ -414,12 +414,9 @@ func glow(v *palette.Variant) (string, error) {
 
 func agyTheme(v *palette.Variant) (string, error) {
 	a := v.Accents
-	ab := v.AccentsBright
 	base := "solarized dark"
-	chromaStyle := "solarized-dark"
 	if !v.IsDark() {
 		base = "solarized light"
-		chromaStyle = "solarized-light"
 	}
 	doc := map[string]any{
 		"name":        v.DisplayName(),
@@ -427,36 +424,42 @@ func agyTheme(v *palette.Variant) (string, error) {
 		"light":       !v.IsDark(),
 		"paintScreen": false,
 		"cursor":      v.Cursor(),
-		"chromaStyle": chromaStyle,
 		"colors": map[string]string{
 			"bg":           v.BG(),
 			"fg":           v.FG(),
 			"accent":       v.UI["accent"],
 			"border":       v.Border(),
 			"userFg":       a["oceano"],
-			"success":      v.Semantic["ok"],
-			"agent":        a["lagoa"],
-			"error":        v.Semantic["error"],
-			"warning":      v.Semantic["warn"],
+			"agentFg":      v.Semantic["ok"],
 			"addBg":        color.Mix(v.BG(), v.Semantic["diff_add"], 0.14),
 			"addWordBg":    color.Mix(v.BG(), v.Semantic["diff_add"], 0.28),
 			"addFg":        v.Semantic["diff_add"],
 			"removeBg":     color.Mix(v.BG(), v.Semantic["diff_delete"], 0.14),
 			"removeWordBg": color.Mix(v.BG(), v.Semantic["diff_delete"], 0.28),
 			"removeFg":     v.Semantic["diff_delete"],
+			"lineNumFg":    v.FGSubtle(),
+			"toolFg":       a["lagoa"],
+			"taskFg":       a["oceano"],
+			"errorFg":      v.Semantic["error"],
+			"warningFg":    v.Semantic["warn"],
+			"linkFg":       a["lagoa"],
+			"mutedFg":      v.FGMuted(),
+			"dimFg":        v.FGSubtle(),
 		},
 		"code": map[string]string{
-			"comment":  v.FGSubtle(),
 			"keyword":  a["hibisco"],
 			"string":   a["coqueiro"],
+			"comment":  v.FGSubtle(),
 			"number":   a["dende"],
-			"boolean":  ab["pitanga"],
-			"function": a["oceano"],
-			"method":   ab["oceano"],
-			"variable": v.FG(),
-			"property": a["lagoa"],
 			"type":     a["farol"],
-			"class":    ab["farol"],
+			"func":     a["oceano"],
+			"atom":     a["pitanga"],
+			"variable": v.FG(),
+			"builtin":  a["pitanga"],
+			"operator": a["lagoa"],
+			"meta":     a["jacaranda"],
+			"property": a["lagoa"],
+			"tag":      a["oceano"],
 		},
 	}
 	return marshalPretty(doc)

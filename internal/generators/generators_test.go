@@ -88,3 +88,48 @@ func TestBuildAllOutputsAndSyntax(t *testing.T) {
 		t.Fatal("ciencia.html não contém link de retorno para index.html")
 	}
 }
+
+func TestAgyThemeSchemaKeys(t *testing.T) {
+	validColors := map[string]bool{
+		"bg": true, "fg": true, "accent": true, "border": true,
+		"userFg": true, "agentFg": true,
+		"addFg": true, "addBg": true, "addWordBg": true,
+		"removeFg": true, "removeBg": true, "removeWordBg": true,
+		"lineNumFg": true, "toolFg": true, "taskFg": true,
+		"errorFg": true, "warningFg": true, "linkFg": true,
+		"mutedFg": true, "dimFg": true,
+		"hoverBg": true, "searchBg": true, "searchActiveBg": true,
+	}
+	validCode := map[string]bool{
+		"keyword": true, "string": true, "comment": true, "number": true,
+		"type": true, "func": true, "atom": true, "variable": true,
+		"builtin": true, "operator": true, "meta": true, "property": true, "tag": true,
+	}
+	p, err := palette.LoadDefault()
+	if err != nil {
+		t.Fatalf("LoadDefault() erro: %v", err)
+	}
+	for _, v := range p.OrderedVariants() {
+		raw, err := agyTheme(v)
+		if err != nil {
+			t.Fatalf("agyTheme(%s) erro: %v", v.Key, err)
+		}
+		var doc struct {
+			Colors map[string]string `json:"colors"`
+			Code   map[string]string `json:"code"`
+		}
+		if err := json.Unmarshal([]byte(raw), &doc); err != nil {
+			t.Fatalf("JSON inválido em agy/%s: %v", v.Key, err)
+		}
+		for k := range doc.Colors {
+			if !validColors[k] {
+				t.Errorf("agy/%s: chave inválida em colors: %q", v.Key, k)
+			}
+		}
+		for k := range doc.Code {
+			if !validCode[k] {
+				t.Errorf("agy/%s: chave inválida em code: %q", v.Key, k)
+			}
+		}
+	}
+}
