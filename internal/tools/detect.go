@@ -21,9 +21,11 @@ func Detect(list []Tool) map[string]bool {
 			continue
 		}
 		if t.ConfigFile != "" {
-			if _, err := os.Stat(t.ConfigFile); err == nil {
-				found[t.ID] = true
-				continue
+			if !isSharedConfigFile(t.ConfigFile, home) {
+				if _, err := os.Stat(t.ConfigFile); err == nil {
+					found[t.ID] = true
+					continue
+				}
 			}
 			dir := filepath.Dir(t.ConfigFile)
 			if !isSharedDir(dir, home, cfgDir, localData) {
@@ -63,6 +65,16 @@ func hasBinary(primary string, alts []string) bool {
 			if _, err := exec.LookPath(alt); err == nil {
 				return true
 			}
+		}
+	}
+	return false
+}
+
+func isSharedConfigFile(path, home string) bool {
+	clean := filepath.Clean(path)
+	for _, name := range []string{".bashrc", ".zshrc", ".profile", ".bash_profile", ".gitconfig"} {
+		if home != "" && clean == filepath.Join(home, name) {
+			return true
 		}
 	}
 	return false

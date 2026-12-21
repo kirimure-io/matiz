@@ -704,3 +704,38 @@ func TestIsInteractiveInputExcludesNonTTYAndDevNull(t *testing.T) {
 		t.Fatalf("expected isInteractiveInput(pipe) to be false")
 	}
 }
+
+func TestExtractExecStartBinAndDoctorMismatchWarning(t *testing.T) {
+	if got := extractExecStartBin("ExecStart=\"/usr/bin/matiz\" sync\n"); got != "/usr/bin/matiz" {
+		t.Fatalf("quoted ExecStart got %q, want /usr/bin/matiz", got)
+	}
+	if got := extractExecStartBin("ExecStart=/usr/bin/matiz sync\n"); got != "/usr/bin/matiz" {
+		t.Fatalf("unquoted ExecStart got %q, want /usr/bin/matiz", got)
+	}
+	if runtime.GOOS != "linux" {
+		return
+	}
+	tmp := t.TempDir()
+	t.Setenv("HOME", tmp)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(tmp, ".config"))
+	if err := config.Save(config.DefaultConfig()); err != nil {
+		t.Fatal(err)
+	}
+	unitDir := filepath.Join(tmp, ".config", "systemd", "user")
+	if err := os.MkdirAll(unitDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	unit := "PassEnvironment=DISPLAY\nExecStart=\"/nonexistent/old/matiz\" sync\n"
+	if err := os.WriteFile(filepath.Join(unitDir, "matiz-solar.service"), []byte(unit), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	out, err := captureStdout(t, func() error {
+		return cmdDoctor(nil)
+	})
+	if err != nil {
+		t.Fatalf("cmdDoctor failed: %v", err)
+	}
+	if !strings.Contains(out, "ExecStart aponta para") {
+		t.Errorf("expected doctor warning about ExecStart binary mismatch:\n%s", out)
+	}
+}

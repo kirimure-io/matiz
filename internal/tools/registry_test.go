@@ -252,3 +252,27 @@ func TestInstallSymlinkModeDetectAndBackupPreservation(t *testing.T) {
 		t.Fatalf("expected original .bak preserved (%q), got %q (err=%v)", originalCfg, string(bakData), err)
 	}
 }
+
+func TestDetectIgnoresSharedConfigFiles(t *testing.T) {
+	home := t.TempDir()
+	cfgDir := filepath.Join(home, ".config")
+	if err := os.MkdirAll(cfgDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range []string{".bashrc", ".gitconfig"} {
+		if err := os.WriteFile(filepath.Join(home, f), []byte("# shared\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	t.Setenv("HOME", home)
+	t.Setenv("XDG_CONFIG_HOME", cfgDir)
+	t.Setenv("PATH", t.TempDir())
+
+	detected := Detect(All(home, cfgDir))
+	if detected["fzf"] {
+		t.Errorf("fzf should not be detected solely from ~/.bashrc")
+	}
+	if detected["delta"] {
+		t.Errorf("delta should not be detected solely from ~/.gitconfig")
+	}
+}

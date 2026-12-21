@@ -42,10 +42,11 @@ func cmdDoctor(args []string) error {
 		checks = append(checks, doctorCheck{Status: status, Label: label, Detail: detail})
 	}
 
-	if exe, err := os.Executable(); err == nil {
+	exe, exeErr := os.Executable()
+	if exeErr == nil {
 		record("ok", "binário", exe)
 	} else {
-		record("warn", "binário", fmt.Sprintf("não foi possível detectar: %v", err))
+		record("warn", "binário", fmt.Sprintf("não foi possível detectar: %v", exeErr))
 	}
 
 	cfgPath, _ := config.ConfigPath()
@@ -101,11 +102,14 @@ func cmdDoctor(args []string) error {
 			tmrPath := filepath.Join(home, ".config", "systemd", "user", "matiz-solar.timer")
 			if data, err := os.ReadFile(svcPath); err == nil {
 				content := string(data)
+				execBin := extractExecStartBin(content)
 				switch {
 				case !strings.Contains(content, " sync"):
 					record("warn", "systemd service", "ExecStart antigo (re-execute 'matiz install' para usar 'matiz sync')")
 				case !strings.Contains(content, "PassEnvironment="):
 					record("warn", "systemd service", "sem PassEnvironment= (re-execute 'matiz install' para atualizar)")
+				case exe != "" && execBin != "" && !sameExecutable(execBin, exe):
+					record("warn", "systemd service", fmt.Sprintf("ExecStart aponta para %s, mas o binário atual é %s (re-execute 'matiz install')", execBin, exe))
 				default:
 					record("ok", "systemd service", svcPath)
 				}
@@ -181,6 +185,39 @@ func cmdDoctor(args []string) error {
 		return fmt.Errorf("diagnóstico encontrou %d erro(s)", issues)
 	}
 	return nil
+}
+
+func extractExecStartBin(content string) string {
+	for _, line := range strings.Split(content, "\n") {
+		line = strings.TrimSpace(line)
+		if !strings.HasPrefix(line, "ExecStart=") {
+			continue
+		}
+		val := strings.TrimSpace(strings.TrimPrefix(line, "ExecStart="))
+		if strings.HasPrefix(val, "\"") {
+			rest := val[1:]
+			if end := strings.Index(rest, "\""); end >= 0 {
+				return rest[:end]
+			}
+			return rest
+		}
+		fields := strings.Fields(val)
+		if len(fields) > 0 {
+			return fields[0]
+		}
+	}
+	return ""
+}
+
+func sameExecutable(a, b string) bool {
+	ca, cb := filepath.Clean(a), filepath.Clean(b)
+	if ra, err := filepath.EvalSymlinks(ca); err == nil {
+		ca = ra
+	}
+	if rb, err := filepath.EvalSymlinks(cb); err == nil {
+		cb = rb
+	}
+	return ca == cb
 }
 
 func checkShellCompletion(home string) (foundPath string, hint string) {
