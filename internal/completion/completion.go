@@ -16,6 +16,9 @@ var Variants = []string{"alvorada", "dia", "entardecer", "noite"}
 // LogLevels lista os níveis de log aceitos por `matiz sync --log-level` e `matiz apply --log-level`.
 var LogLevels = []string{"error", "warn", "info", "debug"}
 
+// DelayOptions lista sugestões de valores aceitos por `matiz apply --delay`.
+var DelayOptions = []string{"1h", "2h", "4h", "8h", "indefinite", "0"}
+
 // ExportFormats lista os principais formatos aceitos por `matiz export --format`.
 var ExportFormats = []string{
 	"agy", "alacritty", "bat", "btop", "chrome", "dbeaver", "delta", "discord",
@@ -50,6 +53,7 @@ func bashScript() string {
 	formats := strings.Join(ExportFormats, " ")
 	shells := strings.Join(Shells, " ")
 	logLevels := strings.Join(LogLevels, " ")
+	delayOpts := strings.Join(DelayOptions, " ")
 	return fmt.Sprintf(`# Autocomplete bash para matiz
 # Uso: source <(matiz completion bash)
 
@@ -78,6 +82,10 @@ _matiz_completions() {
       COMPREPLY=( $(compgen -W "%s" -- "${cur}") )
       return 0
       ;;
+    --delay)
+      COMPREPLY=( $(compgen -W "%s" -- "${cur}") )
+      return 0
+      ;;
     completion)
       COMPREPLY=( $(compgen -W "%s" -- "${cur}") )
       return 0
@@ -92,13 +100,13 @@ _matiz_completions() {
       COMPREPLY=( $(compgen -W "--dry-run" -- "${cur}") )
       ;;
     apply)
-      COMPREPLY=( $(compgen -W "%s --dry-run --no-notify --log-level" -- "${cur}") )
+      COMPREPLY=( $(compgen -W "%s --dry-run --no-notify --log-level --delay" -- "${cur}") )
       ;;
     status)
       COMPREPLY=( $(compgen -W "--json" -- "${cur}") )
       ;;
     sync)
-      COMPREPLY=( $(compgen -W "--no-notify --log-level --dry-run" -- "${cur}") )
+      COMPREPLY=( $(compgen -W "--no-notify --log-level --dry-run --force" -- "${cur}") )
       ;;
     audit|doctor)
       COMPREPLY=( $(compgen -W "--json" -- "${cur}") )
@@ -116,7 +124,7 @@ _matiz_completions() {
 }
 
 complete -F _matiz_completions matiz
-`, variants, formats, logLevels, shells, variants, shells)
+`, variants, formats, logLevels, delayOpts, shells, variants, shells)
 }
 
 func zshScript() string {
@@ -124,6 +132,7 @@ func zshScript() string {
 	formats := strings.Join(ExportFormats, " ")
 	shells := strings.Join(Shells, " ")
 	logLevels := strings.Join(LogLevels, " ")
+	delayOpts := strings.Join(DelayOptions, " ")
 	return fmt.Sprintf(`#compdef matiz
 # Autocomplete zsh para matiz
 # Uso: source <(matiz completion zsh)
@@ -171,7 +180,8 @@ _matiz() {
             '1:variante:(%s)' \
             '--dry-run[Simula a troca sem alterar arquivos]' \
             '--no-notify[Não exibe notificação ao trocar]' \
-            '--log-level[Nível de log]:nível:(%s)'
+            '--log-level[Nível de log]:nível:(%s)' \
+            '--delay[Adia a sincronização automática]:duração:(%s)'
           ;;
         status)
           _arguments \
@@ -181,7 +191,8 @@ _matiz() {
           _arguments \
             '--no-notify[Não exibe notificação ao trocar]' \
             '--log-level[Nível de log do serviço]:nível:(%s)' \
-            '--dry-run[Simula a troca sem alterar arquivos]'
+            '--dry-run[Simula a troca sem alterar arquivos]' \
+            '--force[Ignora pausa de sincronização automática]'
           ;;
         audit|doctor)
           _arguments \
@@ -209,7 +220,7 @@ if [ "$funcstack[1]" = "_matiz" ]; then
 else
   compdef _matiz matiz
 fi
-`, variants, logLevels, logLevels, formats, variants, shells)
+`, variants, logLevels, delayOpts, logLevels, formats, variants, shells)
 }
 
 func fishScript() string {
@@ -242,12 +253,14 @@ func fishScript() string {
 		"complete -c matiz -n '__fish_seen_subcommand_from apply' -l dry-run -d 'Simula sem alterar arquivos'",
 		"complete -c matiz -n '__fish_seen_subcommand_from apply' -l no-notify -d 'Não exibe notificação'",
 		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from apply' -l log-level -xa '%s' -d 'Nível de log'", strings.Join(LogLevels, " ")),
+		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from apply' -l delay -xa '%s' -d 'Adia sincronização automática'", strings.Join(DelayOptions, " ")),
 		"",
 		"# status / sync",
 		"complete -c matiz -n '__fish_seen_subcommand_from status' -l json -d 'Emite status em JSON'",
 		"complete -c matiz -n '__fish_seen_subcommand_from sync' -l no-notify -d 'Não exibe notificação'",
 		fmt.Sprintf("complete -c matiz -n '__fish_seen_subcommand_from sync' -l log-level -xa '%s' -d 'Nível de log'", strings.Join(LogLevels, " ")),
 		"complete -c matiz -n '__fish_seen_subcommand_from sync' -l dry-run -d 'Simula sem alterar arquivos'",
+		"complete -c matiz -n '__fish_seen_subcommand_from sync' -l force -d 'Ignora pausa de sincronização automática'",
 		"",
 		"# audit / doctor",
 		"complete -c matiz -n '__fish_seen_subcommand_from audit' -l json -d 'Emite resultado em JSON'",
@@ -286,6 +299,7 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
     $formats = @(%s)
     $shells = @(%s)
     $logLevels = @(%s)
+    $delayOpts = @(%s)
 
     if ($tokens.Count -le 2 -and ($tokens.Count -eq 1 -or $wordToComplete -eq $tokens[1])) {
         $subcommands | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
@@ -313,14 +327,20 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
         }
         return
     }
+    if ($prev -eq '--delay') {
+        $delayOpts | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {
+            [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
+        }
+        return
+    }
 
     $cmd = $tokens[1]
     $opts = switch ($cmd) {
         'install'    { @('--dry-run', '--themes-dir') }
         'uninstall'  { @('--dry-run') }
-        'apply'      { $variants + @('--dry-run', '--no-notify', '--log-level') }
+        'apply'      { $variants + @('--dry-run', '--no-notify', '--log-level', '--delay') }
         'status'     { @('--json') }
-        'sync'       { @('--no-notify', '--log-level', '--dry-run') }
+        'sync'       { @('--no-notify', '--log-level', '--dry-run', '--force') }
         'audit'      { @('--json') }
         'doctor'     { @('--json') }
         'build'      { @('--out') }
@@ -333,5 +353,5 @@ Register-ArgumentCompleter -Native -CommandName matiz -ScriptBlock {
         [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)
     }
 }
-`, quoteList(Variants), quoteList(ExportFormats), quoteList(Shells), quoteList(LogLevels))
+`, quoteList(Variants), quoteList(ExportFormats), quoteList(Shells), quoteList(LogLevels), quoteList(DelayOptions))
 }

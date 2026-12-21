@@ -11,7 +11,7 @@ func TestGenerateAllShells(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Generate(%q) erro: %v", sh, err)
 		}
-		for _, must := range []string{"install", "status", "sync", "audit", "build", "export", "completion", "alvorada", "noite"} {
+		for _, must := range []string{"install", "status", "sync", "audit", "build", "export", "completion", "alvorada", "noite", "delay", "force"} {
 			if !strings.Contains(out, must) {
 				t.Fatalf("script %s não contém %q", sh, must)
 			}

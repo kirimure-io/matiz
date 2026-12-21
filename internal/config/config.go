@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
 )
 
 // Location representa a localidade geográfica do usuário para o cálculo solar.
@@ -34,10 +35,36 @@ type Config struct {
 
 // State representa ~/.config/matiz/state.json.
 type State struct {
-	LastApplied   string `json:"last_applied"`
-	LastPeriodID  string `json:"last_period_id"`
-	SkippedPeriod string `json:"skipped_period"`
-	ConfigHash    string `json:"config_hash,omitempty"`
+	LastApplied            string `json:"last_applied"`
+	LastPeriodID           string `json:"last_period_id"`
+	SkippedPeriod          string `json:"skipped_period"`
+	ConfigHash             string `json:"config_hash,omitempty"`
+	SyncPausedIndefinitely bool   `json:"sync_paused_indefinitely,omitempty"`
+	SyncPausedUntil        string `json:"sync_paused_until,omitempty"` // RFC3339
+}
+
+// SyncPauseUntilTime interpreta SyncPausedUntil como time.Time (RFC3339).
+func (s State) SyncPauseUntilTime() (time.Time, bool) {
+	raw := strings.TrimSpace(s.SyncPausedUntil)
+	if raw == "" {
+		return time.Time{}, false
+	}
+	t, err := time.Parse(time.RFC3339, raw)
+	if err != nil {
+		return time.Time{}, false
+	}
+	return t, true
+}
+
+// IsSyncPaused informa se a sincronização automática está pausada em now.
+func (s State) IsSyncPaused(now time.Time) bool {
+	if s.SyncPausedIndefinitely {
+		return true
+	}
+	if t, ok := s.SyncPauseUntilTime(); ok {
+		return now.Before(t)
+	}
+	return false
 }
 
 // ConfigHash gera uma assinatura determinística da especificação desejada

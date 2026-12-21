@@ -27,6 +27,8 @@ func TestGenerateContainsRequiredSections(t *testing.T) {
 		"export",
 		"completion",
 		"--log-level",
+		"--delay",
+		"--force",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("man page missing %q", want)

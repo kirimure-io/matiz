@@ -61,13 +61,21 @@ func cmdDoctor(args []string) error {
 
 		st, _ := config.LoadState()
 		current := config.ReadCurrent()
-		info := solar.CurrentPeriod(time.Now(), cfg.Location.Latitude, cfg.Location.Longitude)
+		now := time.Now()
+		info := solar.CurrentPeriod(now, cfg.Location.Latitude, cfg.Location.Longitude)
 		cfgHash := config.ConfigHash(version, cfg)
 		if st.ConfigHash == cfgHash && st.LastApplied == info.Variant && current == info.Variant {
 			record("ok", "convergência", fmt.Sprintf("convergido em '%s' (hash=%s)", info.Variant, cfgHash))
 		} else {
 			record("warn", "convergência", fmt.Sprintf("pendente (recomendada=%s, current=%q, last_applied=%q, hash=%s/%s)",
 				info.Variant, current, st.LastApplied, st.ConfigHash, cfgHash))
+		}
+		if st.IsSyncPaused(now) {
+			if st.SyncPausedIndefinitely {
+				record("warn", "sync automático", "pausado indefinidamente (use 'matiz sync --force' para retomar)")
+			} else if until, ok := st.SyncPauseUntilTime(); ok {
+				record("warn", "sync automático", fmt.Sprintf("pausado até %s (use 'matiz sync --force' para retomar)", until.Local().Format("2006-01-02 15:04")))
+			}
 		}
 
 		home, _ := os.UserHomeDir()

@@ -13,6 +13,7 @@ import (
 
 	"github.com/kirimure/matiz/internal/config"
 	"github.com/kirimure/matiz/internal/solar"
+	"github.com/kirimure/matiz/internal/tui"
 )
 
 func captureStdout(t *testing.T, fn func() error) (string, error) {
@@ -445,5 +446,261 @@ func TestSyncReconcilesWhenConfigChangesOnSameVariant(t *testing.T) {
 	wantHash := config.ConfigHash(version, cfg)
 	if st.ConfigHash != wantHash {
 		t.Fatalf("state.ConfigHash = %q, want %q", st.ConfigHash, wantHash)
+	}
+}
+
+func TestParseSyncDelay(t *testing.T) {
+	valid := []struct {
+		raw        string
+		indefinite bool
+		duration   time.Duration
+	}{
+		{"0", false, 0},
+		{"0h", false, 0},
+		{"none", false, 0},
+		{"não", false, 0},
+		{"2", false, 2 * time.Hour},
+		{"1.5", false, 90 * time.Minute},
+		{"2,5", false, 150 * time.Minute},
+		{"2h", false, 2 * time.Hour},
+		{"30m", false, 30 * time.Minute},
+		{"indefinite", true, 0},
+		{"indefinidamente", true, 0},
+		{"forever", true, 0},
+	}
+	for _, tc := range valid {
+		got, err := parseSyncDelay(tc.raw)
+		if err != nil {
+			t.Errorf("parseSyncDelay(%q) unexpected error: %v", tc.raw, err)
+			continue
+		}
+		if got.indefinite != tc.indefinite || got.duration != tc.duration {
+			t.Errorf("parseSyncDelay(%q) = %+v, want {indefinite:%t duration:%v}", tc.raw, got, tc.indefinite, tc.duration)
+		}
+	}
+
+	for _, bad := range []string{"-1", "-2h", "abc", ""} {
+		if _, err := parseSyncDelay(bad); err == nil {
+			t.Errorf("parseSyncDelay(%q) expected error, got nil", bad)
+		}
+	}
+}
+
+func TestPromptSyncDelay(t *testing.T) {
+	cases := []struct {
+		name       string
+		input      string
+		indefinite bool
+		duration   time.Duration
+	}{
+		{"default_enter", "\n", false, 0},
+		{"explicit_no", "1\n", false, 0},
+		{"hours_retry_then_valid", "2\n0\n-1\n3\n", false, 3 * time.Hour},
+		{"indefinite", "3\n", true, 0},
+	}
+	for _, tc := range cases {
+		var out bytes.Buffer
+		pr := tui.NewPrompter(strings.NewReader(tc.input), &out)
+		got, err := promptSyncDelay(pr)
+		if err != nil {
+			t.Fatalf("%s: unexpected error: %v", tc.name, err)
+		}
+		if got.indefinite != tc.indefinite || got.duration != tc.duration {
+			t.Errorf("%s: got %+v, want {indefinite:%t duration:%v}", tc.name, got, tc.indefinite, tc.duration)
+		}
+	}
+}
+
+func TestApplyDelaySyncForceStatusAndDoctor(t *testing.T) {
+	tmp := t.TempDir()
+	t.Setenv("HOME", tmp)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(tmp, ".config"))
+
+	cfg := config.DefaultConfig()
+	cfg.NotifyHydration = false
+	cfg.LogLevel = "info"
+	if err := config.Save(cfg); err != nil {
+		t.Fatal(err)
+	}
+	recommended := solar.CurrentPeriod(time.Now(), cfg.Location.Latitude, cfg.Location.Longitude).Variant
+	manual := "alvorada"
+	if recommended == "alvorada" {
+		manual = "noite"
+	}
+
+	// 1. Invalid --delay fails fast without changing current.
+	if err := config.WriteCurrent(recommended); err != nil {
+		t.Fatal(err)
+	}
+	if err := cmdApply([]string{manual, "--delay", "xyz", "--no-notify"}); err == nil {
+		t.Fatalf("expected error for invalid --delay")
+	}
+	if cur := config.ReadCurrent(); cur != recommended {
+		t.Fatalf("expected current to remain %q on invalid --delay, got %q", recommended, cur)
+	}
+
+	// 2. Timed delay (--delay 2h) persists SyncPausedUntil and pauses sync.
+	if err := cmdApply([]string{manual, "--delay", "2h", "--no-notify"}); err != nil {
+		t.Fatalf("cmdApply --delay 2h failed: %v", err)
+	}
+	st, err := config.LoadState()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st.SyncPausedIndefinitely || st.SyncPausedUntil == "" {
+		t.Fatalf("expected timed pause in state, got %+v", st)
+	}
+	if err := cmdSync([]string{"--no-notify"}); err != nil {
+		t.Fatalf("cmdSync while paused failed: %v", err)
+	}
+	if cur := config.ReadCurrent(); cur != manual {
+		t.Fatalf("expected sync to keep manual variant %q while paused, got %q", manual, cur)
+	}
+
+	// status --json reports sync_paused: true
+	statusOut, err := captureStdout(t, func() error {
+		return cmdStatus([]string{"--json"})
+	})
+	if err != nil {
+		t.Fatalf("cmdStatus --json failed: %v", err)
+	}
+	var stJSON struct {
+		SyncPaused             bool   `json:"sync_paused"`
+		SyncPausedIndefinitely bool   `json:"sync_paused_indefinitely"`
+		SyncPausedUntil        string `json:"sync_paused_until"`
+	}
+	if err := json.Unmarshal([]byte(statusOut), &stJSON); err != nil {
+		t.Fatalf("invalid status JSON: %v\n%s", err, statusOut)
+	}
+	if !stJSON.SyncPaused || stJSON.SyncPausedIndefinitely || stJSON.SyncPausedUntil == "" {
+		t.Fatalf("unexpected status JSON for timed pause: %+v", stJSON)
+	}
+
+	// doctor reports sync automático warning
+	docOut, err := captureStdout(t, func() error {
+		return cmdDoctor(nil)
+	})
+	if err != nil {
+		t.Fatalf("cmdDoctor failed: %v", err)
+	}
+	if !strings.Contains(docOut, "sync automático") {
+		t.Errorf("expected doctor output to include 'sync automático':\n%s", docOut)
+	}
+
+	// 3. Indefinite delay (--delay indefinite) pauses sync until --force.
+	if err := cmdApply([]string{manual, "--delay", "indefinite", "--no-notify"}); err != nil {
+		t.Fatalf("cmdApply --delay indefinite failed: %v", err)
+	}
+	st, err = config.LoadState()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !st.SyncPausedIndefinitely {
+		t.Fatalf("expected SyncPausedIndefinitely=true, got %+v", st)
+	}
+	if err := cmdSync([]string{"--no-notify"}); err != nil {
+		t.Fatalf("cmdSync while indefinitely paused failed: %v", err)
+	}
+	if cur := config.ReadCurrent(); cur != manual {
+		t.Fatalf("expected sync to keep manual variant %q, got %q", manual, cur)
+	}
+	if err := cmdSync([]string{"--force", "--no-notify"}); err != nil {
+		t.Fatalf("cmdSync --force failed: %v", err)
+	}
+	if cur := config.ReadCurrent(); cur != recommended {
+		t.Fatalf("expected sync --force to restore %q, got %q", recommended, cur)
+	}
+	st, err = config.LoadState()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st.SyncPausedIndefinitely || st.SyncPausedUntil != "" {
+		t.Fatalf("expected pause cleared after sync --force, got %+v", st)
+	}
+
+	// 4. Expired SyncPausedUntil reconciles normally and clears the expired field.
+	expired := st
+	expired.LastApplied = recommended
+	expired.SyncPausedUntil = time.Now().Add(-5 * time.Minute).Format(time.RFC3339)
+	if err := config.SaveState(expired); err != nil {
+		t.Fatal(err)
+	}
+	if err := cmdSync([]string{"--no-notify"}); err != nil {
+		t.Fatalf("cmdSync with expired pause failed: %v", err)
+	}
+	st, err = config.LoadState()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st.SyncPausedUntil != "" {
+		t.Fatalf("expected expired SyncPausedUntil to be cleared, got %+v", st)
+	}
+
+	// 5. --delay 0 clears any previous pause.
+	if err := cmdApply([]string{manual, "--delay", "2h", "--no-notify"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := cmdApply([]string{manual, "--delay", "0", "--no-notify"}); err != nil {
+		t.Fatal(err)
+	}
+	st, err = config.LoadState()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if st.SyncPausedIndefinitely || st.SyncPausedUntil != "" {
+		t.Fatalf("expected --delay 0 to clear pause, got %+v", st)
+	}
+
+	// 6. Interactive prompt via stdin when --delay is omitted.
+	origInteractive := isInteractiveInput
+	isInteractiveInput = func(_ *os.File) bool { return true }
+	defer func() { isInteractiveInput = origInteractive }()
+
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	oldStdin := os.Stdin
+	os.Stdin = r
+	defer func() { os.Stdin = oldStdin }()
+	if _, err := w.WriteString("3\n"); err != nil {
+		t.Fatal(err)
+	}
+	_ = w.Close()
+
+	if err := cmdApply([]string{"noite"}); err != nil {
+		t.Fatalf("interactive cmdApply failed: %v", err)
+	}
+	st, err = config.LoadState()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !st.SyncPausedIndefinitely {
+		t.Fatalf("expected interactive choice 3 to set SyncPausedIndefinitely=true, got %+v", st)
+	}
+}
+
+func TestIsInteractiveInputExcludesNonTTYAndDevNull(t *testing.T) {
+	if isInteractiveInput(nil) {
+		t.Fatalf("expected isInteractiveInput(nil) to be false")
+	}
+	devNull, err := os.Open(os.DevNull)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = devNull.Close() }()
+	if isInteractiveInput(devNull) {
+		t.Fatalf("expected isInteractiveInput(%s) to be false", os.DevNull)
+	}
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		_ = r.Close()
+		_ = w.Close()
+	}()
+	if isInteractiveInput(r) {
+		t.Fatalf("expected isInteractiveInput(pipe) to be false")
 	}
 }

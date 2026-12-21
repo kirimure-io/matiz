@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestDefaultConfigAndCities(t *testing.T) {
@@ -247,5 +248,65 @@ func TestStateAndCurrentEdgeCases(t *testing.T) {
 	}
 	if _, err := CurrentPath(); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestStateSyncPauseHelpersAndRoundTrip(t *testing.T) {
+	now := time.Date(2026, 12, 21, 15, 0, 0, 0, time.UTC)
+
+	empty := State{}
+	if empty.IsSyncPaused(now) {
+		t.Fatalf("empty state should not be paused")
+	}
+	if _, ok := empty.SyncPauseUntilTime(); ok {
+		t.Fatalf("empty state should not return a pause timestamp")
+	}
+
+	indef := State{SyncPausedIndefinitely: true}
+	if !indef.IsSyncPaused(now) {
+		t.Fatalf("indefinite state should be paused")
+	}
+
+	futureStr := now.Add(2 * time.Hour).Format(time.RFC3339)
+	future := State{SyncPausedUntil: futureStr}
+	if !future.IsSyncPaused(now) {
+		t.Fatalf("future pause should be active")
+	}
+	if got, ok := future.SyncPauseUntilTime(); !ok || !got.Equal(now.Add(2*time.Hour)) {
+		t.Fatalf("SyncPauseUntilTime() = (%v, %t), want (%v, true)", got, ok, now.Add(2*time.Hour))
+	}
+
+	expired := State{SyncPausedUntil: now.Add(-1 * time.Minute).Format(time.RFC3339)}
+	if expired.IsSyncPaused(now) {
+		t.Fatalf("expired pause should not be active")
+	}
+
+	invalid := State{SyncPausedUntil: "not-a-timestamp"}
+	if invalid.IsSyncPaused(now) {
+		t.Fatalf("invalid pause timestamp should not be active")
+	}
+	if _, ok := invalid.SyncPauseUntilTime(); ok {
+		t.Fatalf("invalid pause timestamp should return ok=false")
+	}
+
+	// JSON roundtrip via SaveState/LoadState
+	tmp := t.TempDir()
+	t.Setenv("HOME", tmp)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(tmp, ".config"))
+	want := State{
+		LastApplied:            "noite",
+		LastPeriodID:           "2026-12-21:noite",
+		SyncPausedIndefinitely: true,
+		SyncPausedUntil:        futureStr,
+	}
+	if err := SaveState(want); err != nil {
+		t.Fatalf("SaveState failed: %v", err)
+	}
+	got, err := LoadState()
+	if err != nil {
+		t.Fatalf("LoadState failed: %v", err)
+	}
+	if got != want {
+		t.Fatalf("state roundtrip mismatch: got %+v, want %+v", got, want)
 	}
 }

@@ -34,14 +34,16 @@ Abre o instalador interativo TUI em 6 etapas (variantes, ferramentas, cópia ou 
 .B uninstall \fR[\fB--dry-run\fR]
 Remove temas instalados, blocos demarcados e o timer solar (preservando backups \fI.bak\fR).
 .TP
-.B apply \fIvariante\fR \fR[\fB--dry-run\fR] [\fB--no-notify\fR] [\fB--log-level\fR \fInível\fR]
+.B apply \fIvariante\fR \fR[\fB--dry-run\fR] [\fB--no-notify\fR] [\fB--log-level\fR \fInível\fR] [\fB--delay\fR \fIhoras|indefinite|0\fR]
 Aplica imediatamente uma das variantes (\fBalvorada\fR, \fBdia\fR, \fBentardecer\fR ou \fBnoite\fR).
+Em terminal interativo, pergunta se deseja adiar a sincronização automática por X horas ou indefinidamente.
 .TP
 .B status \fR[\fB--json\fR]
 Exibe variante ativa, recomendada, horários do nascer/pôr do sol, convergência e \fBlog_level\fR.
 .TP
-.B sync \fR[\fB--no-notify\fR] [\fB--log-level\fR \fInível\fR] [\fB--dry-run\fR]
+.B sync \fR[\fB--no-notify\fR] [\fB--log-level\fR \fInível\fR] [\fB--dry-run\fR] [\fB--force\fR]
 Reconcilia as ferramentas configuradas conforme o horário solar local e \fI~/.config/matiz/config.json\fR.
+Use \fB--force\fR para ignorar uma pausa de sincronização automática e reconciliar imediatamente.
 .TP
 .B audit \fR[\fB--json\fR]
 Executa todas as verificações de contraste WCAG 2.1, ergonomia OLED e harmonia OKLCH nas 4 variantes.

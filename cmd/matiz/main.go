@@ -6,7 +6,9 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"math"
 	"os"
+	"strconv"
 	"strings"
 	"text/tabwriter"
 	"time"
@@ -91,11 +93,11 @@ func printHelp() {
 	fmt.Fprintln(w, "  uninstall\tRemove temas, blocos demarcados e timer (preserva backups .bak)")
 	fmt.Fprintln(w, "  \tOpções: --dry-run")
 	fmt.Fprintln(w, "  apply <variante>\tAplica uma variante imediatamente (alvorada|dia|entardecer|noite)")
-	fmt.Fprintln(w, "  \tOpções: --dry-run, --no-notify, --log-level <nível>")
+	fmt.Fprintln(w, "  \tOpções: --dry-run, --no-notify, --log-level <nível>, --delay <horas|indefinite|0>")
 	fmt.Fprintln(w, "  status\tExibe variante ativa, horários do sol, convergência e log_level")
 	fmt.Fprintln(w, "  \tOpções: --json")
 	fmt.Fprintln(w, "  sync\tReconcilia as ferramentas com config.json e o horário solar (100% offline)")
-	fmt.Fprintln(w, "  \tOpções: --dry-run, --no-notify, --log-level <nível>")
+	fmt.Fprintln(w, "  \tOpções: --dry-run, --no-notify, --log-level <nível>, --force")
 	fmt.Fprintln(w, "  preview\tMostra uma prévia truecolor das 4 variantes no terminal")
 	fmt.Fprintln(w, "  export <ferramenta>\tExporta um tema para stdout (aceita --variant <variante>)")
 	fmt.Fprintln(w, "")
@@ -303,30 +305,121 @@ func cmdUninstall(args []string) error {
 	return runUninstall(*dryRun)
 }
 
+type syncDelay struct {
+	indefinite bool
+	duration   time.Duration
+}
+
+var isInteractiveInput = func(f *os.File) bool {
+	if f == nil {
+		return false
+	}
+	fi, err := f.Stat()
+	if err != nil {
+		return false
+	}
+	if (fi.Mode() & os.ModeCharDevice) == 0 {
+		return false
+	}
+	if devNull, err := os.Stat(os.DevNull); err == nil && os.SameFile(fi, devNull) {
+		return false
+	}
+	return true
+}
+
+func parseSyncDelay(raw string) (syncDelay, error) {
+	s := strings.ToLower(strings.TrimSpace(raw))
+	switch s {
+	case "0", "0h", "0m", "0s", "none", "off", "nao", "não", "no":
+		return syncDelay{}, nil
+	case "indefinite", "indefinitely", "indefinido", "indefinidamente", "forever", "inf":
+		return syncDelay{indefinite: true}, nil
+	}
+	if d, err := time.ParseDuration(s); err == nil {
+		if d < 0 {
+			return syncDelay{}, fmt.Errorf("valor inválido para --delay: %q (não pode ser negativo)", raw)
+		}
+		return syncDelay{duration: d}, nil
+	}
+	if h, err := strconv.ParseFloat(strings.ReplaceAll(s, ",", "."), 64); err == nil && !math.IsNaN(h) && !math.IsInf(h, 0) && h >= 0 {
+		return syncDelay{duration: time.Duration(h * float64(time.Hour))}, nil
+	}
+	return syncDelay{}, fmt.Errorf("valor inválido para --delay: %q (use horas ex.: 2 ou 2h, 'indefinite' ou '0')", raw)
+}
+
+func promptSyncDelay(pr *tui.Prompter) (syncDelay, error) {
+	choice, err := pr.ChooseOne("Adiar a sincronização automática (matiz sync)?", []string{
+		"Não adiar (retoma no próximo matiz sync)",
+		"Adiar por X horas",
+		"Adiar indefinidamente (até 'matiz sync --force' ou 'matiz apply')",
+	}, 0)
+	if err != nil {
+		return syncDelay{}, err
+	}
+	switch choice {
+	case 0:
+		return syncDelay{}, nil
+	case 2:
+		return syncDelay{indefinite: true}, nil
+	default:
+		for {
+			hours, err := pr.Float("Quantas horas adiar?", 2)
+			if err != nil {
+				return syncDelay{}, err
+			}
+			if hours <= 0 || math.IsNaN(hours) || math.IsInf(hours, 0) {
+				fmt.Fprintln(pr.Out, "  Informe um número maior que zero.")
+				continue
+			}
+			return syncDelay{duration: time.Duration(hours * float64(time.Hour))}, nil
+		}
+	}
+}
+
 func cmdApply(args []string) error {
 	fs := flag.NewFlagSet("apply", flag.ContinueOnError)
 	dryRun := fs.Bool("dry-run", false, "simula a troca sem alterar arquivos")
 	noNotify := fs.Bool("no-notify", false, "não exibe notificação de hidratação")
 	logLevelFlag := fs.String("log-level", "", "nível de log (error|warn|info|debug); sobrescreve config.json")
+	delayFlag := fs.String("delay", "", "adia a sincronização automática (ex.: 2, 2h, indefinite, 0)")
+
+	var variant string
+	var parseArgs []string
 	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
-		variant := args[0]
-		if err := fs.Parse(args[1:]); err != nil {
-			return err
-		}
-		return applyVariantNow(variant, *logLevelFlag, *noNotify, *dryRun)
+		variant = args[0]
+		parseArgs = args[1:]
+	} else {
+		parseArgs = args
 	}
-	if err := fs.Parse(args); err != nil {
+	if err := fs.Parse(parseArgs); err != nil {
 		return err
 	}
-	if fs.NArg() == 0 {
-		return fmt.Errorf("uso: matiz apply <alvorada|dia|entardecer|noite> [--dry-run]")
+	if variant == "" {
+		if fs.NArg() == 0 {
+			return fmt.Errorf("uso: matiz apply <alvorada|dia|entardecer|noite> [--dry-run] [--delay <horas|indefinite|0>]")
+		}
+		variant = fs.Arg(0)
 	}
-	return applyVariantNow(fs.Arg(0), *logLevelFlag, *noNotify, *dryRun)
+	delaySet := false
+	fs.Visit(func(f *flag.Flag) {
+		if f.Name == "delay" {
+			delaySet = true
+		}
+	})
+	return applyVariantNow(variant, *logLevelFlag, *noNotify, *dryRun, *delayFlag, delaySet)
 }
 
-func applyVariantNow(variant, logLevelFlag string, _ bool, dryRun bool) error {
+func applyVariantNow(variant, logLevelFlag string, _ bool, dryRun bool, delayFlag string, delaySet bool) error {
 	if !tools.ValidVariant(variant) {
 		return fmt.Errorf("variante inválida: %q (use alvorada, dia, entardecer ou noite)", variant)
+	}
+	var delay syncDelay
+	var err error
+	if delaySet {
+		delay, err = parseSyncDelay(delayFlag)
+		if err != nil {
+			return err
+		}
 	}
 	cfg, err := config.Load()
 	if err != nil {
@@ -346,7 +439,51 @@ func applyVariantNow(variant, logLevelFlag string, _ bool, dryRun bool) error {
 	if len(cfg.Tools) == 0 {
 		solarLog(logLevel, "warn", "nenhuma ferramenta configurada em config.json — execute 'matiz install' para aplicar nos seus apps")
 	}
-	return applyTransition(cfg, pal, variant, info.PeriodID, cfgHash, true, logLevel, dryRun)
+	if err := applyTransition(cfg, pal, variant, info.PeriodID, cfgHash, true, logLevel, dryRun); err != nil {
+		return err
+	}
+	if !delaySet && isInteractiveInput(os.Stdin) {
+		delay, err = promptSyncDelay(tui.NewPrompter(os.Stdin, os.Stdout))
+		if err != nil {
+			return err
+		}
+	}
+	if delay.indefinite || delay.duration > 0 {
+		if dryRun {
+			if delay.indefinite {
+				solarLog(logLevel, "info", "  [dry-run] pausaria sincronização automática indefinidamente")
+			} else {
+				until := time.Now().Add(delay.duration)
+				solarLog(logLevel, "info", "  [dry-run] pausaria sincronização automática até %s", until.Local().Format("2006-01-02 15:04"))
+			}
+			return nil
+		}
+		st, loadErr := config.LoadState()
+		if loadErr != nil {
+			st = config.State{
+				LastApplied:  variant,
+				LastPeriodID: info.PeriodID,
+				ConfigHash:   cfgHash,
+			}
+		}
+		st.SyncPausedIndefinitely = delay.indefinite
+		if delay.indefinite {
+			st.SyncPausedUntil = ""
+		} else {
+			until := time.Now().Add(delay.duration)
+			st.SyncPausedUntil = until.Format(time.RFC3339)
+		}
+		if err := config.SaveState(st); err != nil {
+			solarLog(logLevel, "warn", "falha ao gravar pausa em state.json: %v", err)
+			return err
+		}
+		if delay.indefinite {
+			solarLog(logLevel, "info", "sincronização automática pausada indefinidamente (use 'matiz sync --force' para retomar)")
+		} else if until, ok := st.SyncPauseUntilTime(); ok {
+			solarLog(logLevel, "info", "sincronização automática pausada até %s (use 'matiz sync --force' para retomar)", until.Local().Format("2006-01-02 15:04"))
+		}
+	}
+	return nil
 }
 
 func runUninstall(dryRun bool) error {
@@ -412,20 +549,29 @@ func cmdStatus(args []string) error {
 	s := info.Schedule
 	st, _ := config.LoadState()
 	converged := st.ConfigHash == cfgHash && st.LastApplied == info.Variant && current == info.Variant
+	paused := st.IsSyncPaused(now)
+	pausedIndef := st.SyncPausedIndefinitely
+	pausedUntil := ""
+	if paused && !pausedIndef {
+		pausedUntil = st.SyncPausedUntil
+	}
 
 	if *asJSON {
 		payload := map[string]any{
-			"location":       cfg.Location,
-			"timestamp":      now.Format(time.RFC3339),
-			"sunrise":        s.Sunrise.Format("15:04"),
-			"sunset":         s.Sunset.Format("15:04"),
-			"recommended":    info.Variant,
-			"current":        current,
-			"last_applied":   st.LastApplied,
-			"config_hash":    cfgHash,
-			"converged":      converged,
-			"log_level":      logLevel,
-			"polar_fallback": s.PolarFallback,
+			"location":                 cfg.Location,
+			"timestamp":                now.Format(time.RFC3339),
+			"sunrise":                  s.Sunrise.Format("15:04"),
+			"sunset":                   s.Sunset.Format("15:04"),
+			"recommended":              info.Variant,
+			"current":                  current,
+			"last_applied":             st.LastApplied,
+			"config_hash":              cfgHash,
+			"converged":                converged,
+			"log_level":                logLevel,
+			"polar_fallback":           s.PolarFallback,
+			"sync_paused":              paused,
+			"sync_paused_indefinitely": pausedIndef,
+			"sync_paused_until":        pausedUntil,
 		}
 		enc := json.NewEncoder(os.Stdout)
 		enc.SetIndent("", "  ")
@@ -449,6 +595,13 @@ func cmdStatus(args []string) error {
 	} else {
 		fmt.Printf("  Estado (state)   : não reconciliado\n")
 	}
+	if paused {
+		if pausedIndef {
+			fmt.Println("  Sync automático  : pausado indefinidamente (use 'matiz sync --force' para retomar)")
+		} else if until, ok := st.SyncPauseUntilTime(); ok {
+			fmt.Printf("  Sync automático  : pausado até %s (use 'matiz sync --force' para retomar)\n", until.Local().Format("2006-01-02 15:04"))
+		}
+	}
 	fmt.Printf("  Log level        : %s\n", logLevel)
 	if s.PolarFallback {
 		fmt.Println("  Nota             : latitude polar extrema (fallback 06:00/18:00)")
@@ -461,6 +614,7 @@ func cmdSync(args []string) error {
 	noNotify := fs.Bool("no-notify", false, "não exibe notificação de hidratação")
 	logLevelFlag := fs.String("log-level", "", "nível de log (error|warn|info|debug); sobrescreve config.json")
 	dryRun := fs.Bool("dry-run", false, "simula a troca sem alterar arquivos")
+	force := fs.Bool("force", false, "ignora pausa de sincronização automática e reconcilia imediatamente")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -491,11 +645,29 @@ func cmdSync(args []string) error {
 		os.Getenv("DISPLAY"), os.Getenv("WAYLAND_DISPLAY"), os.Getenv("DBUS_SESSION_BUS_ADDRESS") != "")
 
 	st, _ := config.LoadState()
-	solarLog(logLevel, "debug", "state last_applied=%q last_period=%q skipped_period=%q config_hash=%q current=%q",
-		st.LastApplied, st.LastPeriodID, st.SkippedPeriod, st.ConfigHash, current)
+	solarLog(logLevel, "debug", "state last_applied=%q last_period=%q skipped_period=%q config_hash=%q sync_paused_indefinitely=%t sync_paused_until=%q current=%q",
+		st.LastApplied, st.LastPeriodID, st.SkippedPeriod, st.ConfigHash, st.SyncPausedIndefinitely, st.SyncPausedUntil, current)
+
+	if !*force && st.IsSyncPaused(now) {
+		if st.SyncPausedIndefinitely {
+			solarLog(logLevel, "info", "sincronização automática pausada indefinidamente (use 'matiz sync --force' para retomar)")
+		} else if until, ok := st.SyncPauseUntilTime(); ok {
+			solarLog(logLevel, "info", "sincronização automática pausada até %s (use 'matiz sync --force' para retomar)", until.Local().Format("2006-01-02 15:04"))
+		}
+		return nil
+	}
 
 	configChanged := st.ConfigHash != cfgHash
 	if !configChanged && st.LastApplied == info.Variant && current == info.Variant {
+		if (st.SyncPausedIndefinitely || st.SyncPausedUntil != "") && !*dryRun {
+			st.SyncPausedIndefinitely = false
+			st.SyncPausedUntil = ""
+			_ = config.SaveState(st)
+			if *force {
+				solarLog(logLevel, "info", "sincronização automática retomada (estado já convergido em %s)", info.Variant)
+				return nil
+			}
+		}
 		solarLog(logLevel, "info", "estado já convergido (variante=%s, janela=%s)", info.Variant, info.PeriodID)
 		return nil
 	}
