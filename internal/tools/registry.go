@@ -345,10 +345,23 @@ func All(home, configDir string) []Tool {
 			Name:       "Antigravity CLI (agy)",
 			Category:   "CLI / TUI",
 			Binary:     "agy",
+			ConfigFile: filepath.Join(home, ".gemini", "antigravity-cli", "settings.json"),
 			ThemeDir:   filepath.Join(home, ".gemini", "antigravity-cli", "themes"),
 			ThemeFiles: variants("cli/agy", ".json"),
 			HintFn: func(variant, _ string) string {
 				return fmt.Sprintf("No agy, use /theme e selecione 'Matiz %s' (ou /config).", pascal(variant))
+			},
+		},
+		{
+			ID:         "eza",
+			Name:       "eza",
+			Category:   "CLI / TUI",
+			Binary:     "eza",
+			ConfigFile: filepath.Join(configDir, "eza", "theme.yml"),
+			ThemeDir:   filepath.Join(configDir, "eza", "themes"),
+			ThemeFiles: variants("cli/eza", ".yml"),
+			HintFn: func(variant, dest string) string {
+				return fmt.Sprintf("Execute:\n  ln -sf %s ~/.config/eza/theme.yml", filepath.Join(dest, "matiz-"+variant+".yml"))
 			},
 		},
 		{

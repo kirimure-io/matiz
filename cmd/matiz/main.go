@@ -110,7 +110,7 @@ func printHelp() {
 	fmt.Fprintln(w, "Desenvolvimento:")
 	fmt.Fprintln(w, "  audit\tExecuta as 64 verificações de WCAG 2.1, OKLCH e ergonomia OLED")
 	fmt.Fprintln(w, "  \tOpções: --json")
-	fmt.Fprintln(w, "  build\tGera os 246 arquivos em themes/ e docs/")
+	fmt.Fprintln(w, "  build\tGera os 250 arquivos em themes/ e docs/")
 	fmt.Fprintln(w, "  \tOpções: --out <diretório> (padrão: .)")
 	fmt.Fprintln(w, "")
 	fmt.Fprintln(w, "Outros:")

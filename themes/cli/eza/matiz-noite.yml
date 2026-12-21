@@ -1,0 +1,104 @@
+# Matiz Noite — Noite — Oceano profundo Noite Profunda
+# Uso: ln -sf /caminho/para/matiz-noite.yml ~/.config/eza/theme.yml
+colourful: false
+
+filekinds:
+  normal: {foreground: "#d2dde5"}
+  directory: {foreground: "#76a6cf", is_bold: true}
+  symlink: {foreground: "#56b6b2"}
+  pipe: {foreground: "#d3a859"}
+  block_device: {foreground: "#e28b54"}
+  char_device: {foreground: "#e28b54"}
+  socket: {foreground: "#d083be"}
+  special: {foreground: "#a395d6"}
+  executable: {foreground: "#74b886"}
+  mount_point: {foreground: "#76a6cf"}
+
+perms:
+  user_read: {foreground: "#d3a859"}
+  user_write: {foreground: "#e57c84"}
+  user_execute_file: {foreground: "#74b886"}
+  user_execute_other: {foreground: "#74b886"}
+  group_read: {foreground: "#a8bac8"}
+  group_write: {foreground: "#e28b54"}
+  group_execute: {foreground: "#74b886"}
+  other_read: {foreground: "#7e95a8"}
+  other_write: {foreground: "#e57c84"}
+  other_execute: {foreground: "#56b6b2"}
+  special_user_file: {foreground: "#d083be"}
+  special_other: {foreground: "#d083be"}
+  attribute: {foreground: "#7e95a8"}
+
+size:
+  major: {foreground: "#a8bac8"}
+  minor: {foreground: "#a8bac8"}
+  number_byte: {foreground: "#d2dde5"}
+  number_kilo: {foreground: "#d2dde5"}
+  number_mega: {foreground: "#d3a859"}
+  number_giga: {foreground: "#e57c84"}
+  number_huge: {foreground: "#e57c84"}
+  unit_byte: {foreground: "#a8bac8"}
+  unit_kilo: {foreground: "#74b886"}
+  unit_mega: {foreground: "#d3a859"}
+  unit_giga: {foreground: "#e28b54"}
+  unit_huge: {foreground: "#e57c84"}
+
+users:
+  user_you: {foreground: "#f5f8fa"}
+  user_root: {foreground: "#df7c7e"}
+  user_other: {foreground: "#a8bac8"}
+  group_yours: {foreground: "#d2dde5"}
+  group_other: {foreground: "#7e95a8"}
+  group_root: {foreground: "#df7c7e"}
+
+links:
+  normal: {foreground: "#56b6b2"}
+  multi_link_file: {foreground: "#d3a859"}
+
+git:
+  new: {foreground: "#74b886"}
+  modified: {foreground: "#d3a859"}
+  deleted: {foreground: "#df7c7e"}
+  renamed: {foreground: "#56b6b2"}
+  typechange: {foreground: "#a395d6"}
+  ignored: {foreground: "#7e95a8"}
+  conflicted: {foreground: "#df7c7e"}
+
+git_repo:
+  branch_main: {foreground: "#76a6cf"}
+  branch_other: {foreground: "#a395d6"}
+  git_clean: {foreground: "#74b886"}
+  git_dirty: {foreground: "#d3a859"}
+
+security_context:
+  colon: {foreground: "#7e95a8"}
+  user: {foreground: "#d2dde5"}
+  role: {foreground: "#56b6b2"}
+  typ: {foreground: "#76a6cf"}
+  range: {foreground: "#a395d6"}
+
+file_type:
+  image: {foreground: "#d083be"}
+  video: {foreground: "#a395d6"}
+  music: {foreground: "#56b6b2"}
+  lossless: {foreground: "#56b6b2"}
+  crypto: {foreground: "#d3a859"}
+  document: {foreground: "#d2dde5"}
+  compressed: {foreground: "#e57c84"}
+  temp: {foreground: "#7e95a8"}
+  compiled: {foreground: "#e28b54"}
+  build: {foreground: "#d3a859"}
+  source: {foreground: "#74b886"}
+
+punctuation: {foreground: "#7e95a8"}
+date: {foreground: "#a8bac8"}
+inode: {foreground: "#7e95a8"}
+blocks: {foreground: "#7e95a8"}
+header: {foreground: "#f5f8fa"}
+octal: {foreground: "#56b6b2"}
+flags: {foreground: "#a8bac8"}
+
+symlink_path: {foreground: "#56b6b2"}
+control_char: {foreground: "#df7c7e"}
+broken_symlink: {foreground: "#df7c7e"}
+broken_path_overlay: {foreground: "#df7c7e"}

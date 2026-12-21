@@ -19,7 +19,7 @@ var LogLevels = []string{"error", "warn", "info", "debug"}
 // ExportFormats lista os principais formatos aceitos por `matiz export --format`.
 var ExportFormats = []string{
 	"agy", "alacritty", "bat", "btop", "chrome", "dbeaver", "delta", "discord",
-	"dunst", "emacs", "firefox", "fish", "foot", "fuzzel", "fzf", "geany",
+	"dunst", "emacs", "eza", "firefox", "fish", "foot", "fuzzel", "fzf", "geany",
 	"ghostty", "glow", "gnome-terminal", "gtk", "helix", "hyprland", "i3",
 	"insomnia", "iterm2", "jetbrains", "kate", "kitty", "konsole", "lazygit",
 	"mako", "neovim", "notepadpp", "obsidian", "oh-my-posh", "plasma6",

@@ -1,6 +1,7 @@
 package tools
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -273,5 +274,161 @@ func TestSymlinkInstallDetectAndErrors(t *testing.T) {
 		if detectedAfterMatiz[id] {
 			t.Errorf("did not expect %q to be detected just because ~/.config/matiz exists", id)
 		}
+	}
+}
+
+func TestAgySettingsJSONInstallSwitchUninstall(t *testing.T) {
+	p, err := palette.LoadDefault()
+	if err != nil {
+		t.Fatalf("LoadDefault erro: %v", err)
+	}
+	home := filepath.Join(t.TempDir(), "home")
+	cfgDir := filepath.Join(home, ".config")
+	agy, ok := Find(All(home, cfgDir), "agy")
+	if !ok {
+		t.Fatal("agy não encontrado no registry")
+	}
+	if err := os.MkdirAll(filepath.Dir(agy.ConfigFile), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	original := "{\n  \"colorScheme\": \"adaptive\",\n  \"model\": \"test-model\",\n  \"notifications\": true\n}\n"
+	if err := os.WriteFile(agy.ConfigFile, []byte(original), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	// Dry-run não deve modificar settings.json nem criar .bak.
+	if _, err := Install(p, []Tool{agy}, Options{
+		Mode:        "copy",
+		EditConfigs: true,
+		DryRun:      true,
+		Variant:     "dia",
+	}); err != nil {
+		t.Fatalf("dry-run agy erro: %v", err)
+	}
+	if _, err := os.Stat(agy.ConfigFile + ".bak"); !os.IsNotExist(err) {
+		t.Fatal("dry-run agy não deveria criar .bak")
+	}
+
+	// Instalação real atualiza colorScheme e preserva demais chaves.
+	if _, err := Install(p, []Tool{agy}, Options{
+		Mode:        "copy",
+		EditConfigs: true,
+		Variant:     "dia",
+	}); err != nil {
+		t.Fatalf("Install agy erro: %v", err)
+	}
+	bakData, err := os.ReadFile(agy.ConfigFile + ".bak")
+	if err != nil || string(bakData) != original {
+		t.Fatalf("backup .bak inválido: %q (%v)", string(bakData), err)
+	}
+	readJSON := func() map[string]any {
+		t.Helper()
+		raw, err := os.ReadFile(agy.ConfigFile)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var obj map[string]any
+		if err := json.Unmarshal(raw, &obj); err != nil {
+			t.Fatalf("JSON inválido em settings.json: %v\n%s", err, string(raw))
+		}
+		return obj
+	}
+	obj := readJSON()
+	if obj["colorScheme"] != "Matiz Dia" || obj["model"] != "test-model" || obj["notifications"] != true {
+		t.Fatalf("settings.json inesperado após Install: %#v", obj)
+	}
+
+	// SwitchVariant troca para Matiz Noite preservando as demais chaves.
+	if _, err := SwitchVariant([]Tool{agy}, "noite", false); err != nil {
+		t.Fatalf("SwitchVariant agy erro: %v", err)
+	}
+	obj = readJSON()
+	if obj["colorScheme"] != "Matiz Noite" || obj["model"] != "test-model" || obj["notifications"] != true {
+		t.Fatalf("settings.json inesperado após SwitchVariant: %#v", obj)
+	}
+
+	// Uninstall remove apenas colorScheme, preservando demais chaves e .bak.
+	if _, err := Uninstall([]Tool{agy}, false); err != nil {
+		t.Fatalf("Uninstall agy erro: %v", err)
+	}
+	obj = readJSON()
+	if _, has := obj["colorScheme"]; has {
+		t.Fatalf("colorScheme deveria ter sido removido após Uninstall: %#v", obj)
+	}
+	if obj["model"] != "test-model" || obj["notifications"] != true {
+		t.Fatalf("outras chaves perdidas após Uninstall: %#v", obj)
+	}
+	if _, err := os.Stat(agy.ConfigFile + ".bak"); err != nil {
+		t.Fatal("Uninstall agy deve preservar o backup .bak")
+	}
+}
+
+func TestEzaThemeYMLInstallSwitchUninstall(t *testing.T) {
+	p, err := palette.LoadDefault()
+	if err != nil {
+		t.Fatalf("LoadDefault erro: %v", err)
+	}
+	home := filepath.Join(t.TempDir(), "home")
+	cfgDir := filepath.Join(home, ".config")
+	eza, ok := Find(All(home, cfgDir), "eza")
+	if !ok {
+		t.Fatal("eza não encontrado no registry")
+	}
+	if err := os.MkdirAll(filepath.Dir(eza.ConfigFile), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	original := "filekinds:\n  normal: {foreground: \"#E0F7FA\"}\n"
+	if err := os.WriteFile(eza.ConfigFile, []byte(original), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	// Dry-run não deve modificar theme.yml nem criar .bak.
+	if _, err := Install(p, []Tool{eza}, Options{
+		Mode:        "copy",
+		EditConfigs: true,
+		DryRun:      true,
+		Variant:     "dia",
+	}); err != nil {
+		t.Fatalf("dry-run eza erro: %v", err)
+	}
+	if _, err := os.Stat(eza.ConfigFile + ".bak"); !os.IsNotExist(err) {
+		t.Fatal("dry-run eza não deveria criar .bak")
+	}
+
+	// Instalação real cria .bak e symlink theme.yml -> themes/matiz-dia.yml.
+	if _, err := Install(p, []Tool{eza}, Options{
+		Mode:        "copy",
+		EditConfigs: true,
+		Variant:     "dia",
+	}); err != nil {
+		t.Fatalf("Install eza erro: %v", err)
+	}
+	bakData, err := os.ReadFile(eza.ConfigFile + ".bak")
+	if err != nil || string(bakData) != original {
+		t.Fatalf("backup .bak inválido: %q (%v)", string(bakData), err)
+	}
+	wantDia := filepath.Join(eza.ThemeDir, "matiz-dia.yml")
+	if link, err := os.Readlink(eza.ConfigFile); err != nil || filepath.Clean(link) != filepath.Clean(wantDia) {
+		t.Fatalf("symlink inesperado após Install: link=%q err=%v want=%q", link, err, wantDia)
+	}
+
+	// SwitchVariant atualiza symlink para matiz-noite.yml.
+	if _, err := SwitchVariant([]Tool{eza}, "noite", false); err != nil {
+		t.Fatalf("SwitchVariant eza erro: %v", err)
+	}
+	wantNoite := filepath.Join(eza.ThemeDir, "matiz-noite.yml")
+	if link, err := os.Readlink(eza.ConfigFile); err != nil || filepath.Clean(link) != filepath.Clean(wantNoite) {
+		t.Fatalf("symlink inesperado após SwitchVariant: link=%q err=%v want=%q", link, err, wantNoite)
+	}
+
+	// Uninstall remove o symlink e preserva .bak.
+	if _, err := Uninstall([]Tool{eza}, false); err != nil {
+		t.Fatalf("Uninstall eza erro: %v", err)
+	}
+	if _, err := os.Lstat(eza.ConfigFile); !os.IsNotExist(err) {
+		t.Fatalf("symlink %s deveria ter sido removido após Uninstall", eza.ConfigFile)
+	}
+	if _, err := os.Stat(eza.ConfigFile + ".bak"); err != nil {
+		t.Fatal("Uninstall eza deve preservar o backup .bak")
 	}
 }

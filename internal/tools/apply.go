@@ -1,9 +1,11 @@
 package tools
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 
 	"github.com/kirimure/matiz/internal/generators"
@@ -57,6 +59,10 @@ func Install(p *palette.Palette, selected []Tool, opts Options) (*Report, error)
 		if opts.EditConfigs && t.SupportsBlock && t.ConfigFile != "" && t.BlockFn != nil {
 			block := t.BlockFn(active, t.ThemeDir)
 			if err := UpsertBlock(t.ConfigFile, t.CommentPrefix, block, opts.DryRun, rep); err != nil {
+				return rep, fmt.Errorf("%s (config): %w", t.Name, err)
+			}
+		} else if opts.EditConfigs && isManagedConfig(t.ID) {
+			if err := applyManagedConfig(t, active, opts.DryRun, rep); err != nil {
 				return rep, fmt.Errorf("%s (config): %w", t.Name, err)
 			}
 		} else if t.HintFn != nil {
@@ -137,6 +143,12 @@ func SwitchVariant(selected []Tool, variant string, dryRun bool) (*Report, error
 	}
 	rep := &Report{}
 	for _, t := range selected {
+		if isManagedConfig(t.ID) {
+			if err := applyManagedConfig(t, variant, dryRun, rep); err != nil {
+				return rep, fmt.Errorf("%s: %w", t.Name, err)
+			}
+			continue
+		}
 		if !t.SupportsBlock || t.ConfigFile == "" || t.BlockFn == nil {
 			continue
 		}
@@ -152,7 +164,11 @@ func SwitchVariant(selected []Tool, variant string, dryRun bool) (*Report, error
 func Uninstall(selected []Tool, dryRun bool) (*Report, error) {
 	rep := &Report{}
 	for _, t := range selected {
-		if t.SupportsBlock && t.ConfigFile != "" {
+		if isManagedConfig(t.ID) {
+			if err := removeManagedConfig(t, dryRun, rep); err != nil {
+				return rep, fmt.Errorf("%s (config): %w", t.Name, err)
+			}
+		} else if t.SupportsBlock && t.ConfigFile != "" {
 			if err := RemoveBlock(t.ConfigFile, t.CommentPrefix, dryRun, rep); err != nil {
 				return rep, fmt.Errorf("%s (config): %w", t.Name, err)
 			}
@@ -353,4 +369,241 @@ func removePath(path string, dryRun bool, rep *Report) {
 	if err := os.RemoveAll(path); err == nil {
 		rep.log("removido: %s", path)
 	}
+}
+
+func isManagedConfig(id string) bool {
+	return id == "agy" || id == "eza"
+}
+
+func applyManagedConfig(t Tool, variant string, dryRun bool, rep *Report) error {
+	if t.ConfigFile == "" {
+		return nil
+	}
+	switch t.ID {
+	case "agy":
+		return applyAgyConfig(t.ConfigFile, "Matiz "+pascal(variant), dryRun, rep)
+	case "eza":
+		target := filepath.Join(t.ThemeDir, "matiz-"+variant+".yml")
+		return applyEzaConfig(t.ConfigFile, target, dryRun, rep)
+	default:
+		return nil
+	}
+}
+
+func removeManagedConfig(t Tool, dryRun bool, rep *Report) error {
+	if t.ConfigFile == "" {
+		return nil
+	}
+	switch t.ID {
+	case "agy":
+		return removeAgyConfig(t.ConfigFile, dryRun, rep)
+	case "eza":
+		return removeEzaConfig(t.ConfigFile, t.ThemeDir, dryRun, rep)
+	default:
+		return nil
+	}
+}
+
+func applyAgyConfig(path, scheme string, dryRun bool, rep *Report) error {
+	data := map[string]any{}
+	existingBytes, err := os.ReadFile(path)
+	existed := err == nil
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	if existed && len(strings.TrimSpace(string(existingBytes))) > 0 {
+		if err := json.Unmarshal(existingBytes, &data); err != nil {
+			return fmt.Errorf("JSON inválido em %s: %w", path, err)
+		}
+	}
+	if cur, ok := data["colorScheme"].(string); ok && cur == scheme {
+		rep.log("inalterado: %s", path)
+		return nil
+	}
+	if dryRun {
+		if existed {
+			rep.log("[dry-run] atualizaria colorScheme para %q em %s (backup .bak se ainda não existir)", scheme, path)
+		} else {
+			rep.log("[dry-run] criaria %s com colorScheme=%q", path, scheme)
+		}
+		return nil
+	}
+	data["colorScheme"] = scheme
+	encoded, err := json.MarshalIndent(data, "", "  ")
+	if err != nil {
+		return err
+	}
+	encoded = append(encoded, '\n')
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	if existed {
+		bak := path + ".bak"
+		if _, err := os.Stat(bak); os.IsNotExist(err) {
+			if err := os.WriteFile(bak, existingBytes, 0o644); err != nil {
+				return fmt.Errorf("backup %s: %w", bak, err)
+			}
+			rep.log("backup criado: %s", bak)
+		}
+	}
+	if err := os.WriteFile(path, encoded, 0o644); err != nil {
+		return err
+	}
+	rep.log("config atualizada: %s (colorScheme=%s)", path, scheme)
+	return nil
+}
+
+func removeAgyConfig(path string, dryRun bool, rep *Report) error {
+	existingBytes, err := os.ReadFile(path)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+	data := map[string]any{}
+	if err := json.Unmarshal(existingBytes, &data); err != nil {
+		return fmt.Errorf("JSON inválido em %s: %w", path, err)
+	}
+	cur, ok := data["colorScheme"].(string)
+	if !ok || !strings.HasPrefix(cur, "Matiz ") {
+		return nil
+	}
+	if dryRun {
+		rep.log("[dry-run] removeria colorScheme de %s", path)
+		return nil
+	}
+	delete(data, "colorScheme")
+	encoded, err := json.MarshalIndent(data, "", "  ")
+	if err != nil {
+		return err
+	}
+	encoded = append(encoded, '\n')
+	if err := os.WriteFile(path, encoded, 0o644); err != nil {
+		return err
+	}
+	rep.log("colorScheme removido: %s", path)
+	return nil
+}
+
+func applyEzaConfig(path, target string, dryRun bool, rep *Report) error {
+	fi, err := os.Lstat(path)
+	exists := err == nil
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	if runtime.GOOS == "windows" {
+		srcBytes, err := os.ReadFile(target)
+		if err != nil {
+			return err
+		}
+		if exists && fi.Mode().IsRegular() {
+			cur, _ := os.ReadFile(path)
+			if string(cur) == string(srcBytes) {
+				rep.log("inalterado: %s", path)
+				return nil
+			}
+		}
+		if dryRun {
+			rep.log("[dry-run] copiaria %s para %s (backup .bak se ainda não existir)", target, path)
+			return nil
+		}
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			return err
+		}
+		if exists && fi.Mode().IsRegular() {
+			if err := backupOnce(path, rep); err != nil {
+				return err
+			}
+		}
+		if err := os.WriteFile(path, srcBytes, 0o644); err != nil {
+			return err
+		}
+		rep.log("config atualizada: %s", path)
+		return nil
+	}
+	if exists && fi.Mode()&os.ModeSymlink != 0 {
+		if link, err := os.Readlink(path); err == nil && filepath.Clean(link) == filepath.Clean(target) {
+			rep.log("inalterado: %s", path)
+			return nil
+		}
+	}
+	if dryRun {
+		if exists && fi.Mode().IsRegular() {
+			rep.log("[dry-run] faria backup de %s e criaria symlink -> %s", path, target)
+		} else {
+			rep.log("[dry-run] criaria symlink %s -> %s", path, target)
+		}
+		return nil
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	if exists && fi.Mode().IsRegular() {
+		if err := backupOnce(path, rep); err != nil {
+			return err
+		}
+	}
+	if exists {
+		if err := os.Remove(path); err != nil {
+			return err
+		}
+	}
+	if err := os.Symlink(target, path); err != nil {
+		return err
+	}
+	rep.log("symlink: %s -> %s", path, target)
+	return nil
+}
+
+func removeEzaConfig(path, themeDir string, dryRun bool, rep *Report) error {
+	fi, err := os.Lstat(path)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+	managed := false
+	if fi.Mode()&os.ModeSymlink != 0 {
+		if link, err := os.Readlink(path); err == nil {
+			cleanLink := filepath.Clean(link)
+			cleanDir := filepath.Clean(themeDir) + string(filepath.Separator)
+			if strings.HasPrefix(cleanLink, cleanDir) {
+				managed = true
+			}
+		}
+	} else if fi.Mode().IsRegular() {
+		if data, err := os.ReadFile(path); err == nil && strings.Contains(string(data), "Matiz ") {
+			managed = true
+		}
+	}
+	if !managed {
+		return nil
+	}
+	if dryRun {
+		rep.log("[dry-run] removeria %s", path)
+		return nil
+	}
+	if err := os.Remove(path); err != nil {
+		return err
+	}
+	rep.log("removido: %s", path)
+	return nil
+}
+
+func backupOnce(path string, rep *Report) error {
+	bak := path + ".bak"
+	if _, err := os.Stat(bak); !os.IsNotExist(err) {
+		return nil
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	if err := os.WriteFile(bak, data, 0o644); err != nil {
+		return fmt.Errorf("backup %s: %w", bak, err)
+	}
+	rep.log("backup criado: %s", bak)
+	return nil
 }

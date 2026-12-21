@@ -220,7 +220,7 @@ const supportedAppsJSON = `[
   {"cat":"Terminais","apps":["Ghostty","Kitty","Alacritty","WezTerm","Foot","GNOME Terminal","Konsole","Windows Terminal","iTerm2","Terminal.app (macOS)","Termux","Terminator"]},
   {"cat":"Shells","apps":["Fish","Zsh (zsh-syntax-highlighting)","Oh My Posh"]},
   {"cat":"Editores e IDEs","apps":["Neovim","Vim clássico","VS Code","Helix","Zed","JetBrains IDEs","Sublime Text","Emacs","Notepad++","Xcode","Kate / KDE","Geany"]},
-  {"cat":"CLI / TUI","apps":["tmux","fzf","bat","git-delta","lazygit","Starship","btop","glow","Antigravity CLI (agy)","Zellij","Yazi"]},
+  {"cat":"CLI / TUI","apps":["tmux","fzf","bat","git-delta","lazygit","Starship","btop","glow","Antigravity CLI (agy)","eza","Zellij","Yazi"]},
   {"cat":"Apps e Comunicação","apps":["Obsidian","Typora","Insomnia","DBeaver","Discord (Vesktop / BetterDiscord)","Slack","Telegram Desktop"]},
   {"cat":"Desktop Linux","apps":["KDE Plasma 6","Rofi","Fuzzel","Wofi","Waybar","Polybar","i3","Sway","Hyprland","Dunst","Mako","GTK 3/4"]},
   {"cat":"Navegadores","apps":["Firefox","Google Chrome (MV3)"]},
